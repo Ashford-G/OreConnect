@@ -670,6 +670,7 @@ function App() {
     ["rfqs", "Requests for quotation", ClipboardList],
     ["workspace", "My workspace", Activity],
     ["dealbook", "Dealbook", FileSpreadsheet],
+    ["subscriptions", "Subscriptions", ShieldCheck],
   ];
 
   return (
@@ -911,6 +912,12 @@ function App() {
                   busy={busy}
                 />
               )}
+              {tab === "subscriptions" && (
+                <Suspense fallback={<div className="loading-state">Loading subscriptions…</div>}>
+                  <SubscriptionCenter session={session} company={activeCompany} />
+                </Suspense>
+              )}
+
               {tab === "dealbook" && (
                 <Suspense fallback={<div className="loading-inline">Loading Dealbook…</div>}>
                   <Dealbook activeCompany={activeCompany} session={session} onNotice={(type, text) => flash(text, type)} />
