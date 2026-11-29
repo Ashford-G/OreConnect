@@ -10,6 +10,7 @@ import {
 import { hasSupabaseConfig, supabase } from "./lib/supabase";
 import "./app.css";
 import PublicMarketplaceHome from "./components/PublicMarketplaceHome";
+import WorkspaceErrorBoundary from "./components/WorkspaceErrorBoundary";
 const MessagingPanel = lazy(() => import("./MessagingPanel"));
 const CompanyManagement = lazy(() => import("./components/CompanyManagement"));
 const CompanyGovernance = lazy(() => import("./components/CompanyGovernance"));
@@ -910,24 +911,26 @@ function App() {
               )}
 
               {tab === "workspace" && (
-                <Workspace
-                  session={session}
-                  profile={profile}
-                  companies={companies}
-                  activeCompany={activeCompany}
-                  quotes={quotes}
-                  orders={orders}
-                  orderEvents={orderEvents}
-                  rfqs={rfqs}
-                  onRespondToQuote={respondToQuote}
-                  onUpdateOrder={updateOrderStatus}
-                  onUpdateRfq={updateRfqStatus}
-                  onAddCompany={() => setShowCompany(true)}
-                  onAcceptQuote={acceptQuote}
-                  onNotice={(type, text) => flash(text, type)}
-                  onRefreshCompanies={() => Promise.all([loadPrivate(session?.user?.id), loadPublic()])}
-                  busy={busy}
-                />
+                <WorkspaceErrorBoundary section="My workspace">
+                  <Workspace
+                    session={session}
+                    profile={profile}
+                    companies={companies}
+                    activeCompany={activeCompany}
+                    quotes={quotes}
+                    orders={orders}
+                    orderEvents={orderEvents}
+                    rfqs={rfqs}
+                    onRespondToQuote={respondToQuote}
+                    onUpdateOrder={updateOrderStatus}
+                    onUpdateRfq={updateRfqStatus}
+                    onAddCompany={() => setShowCompany(true)}
+                    onAcceptQuote={acceptQuote}
+                    onNotice={(type, text) => flash(text, type)}
+                    onRefreshCompanies={() => Promise.all([loadPrivate(session?.user?.id), loadPublic()])}
+                    busy={busy}
+                  />
+                </WorkspaceErrorBoundary>
               )}
               {tab === "subscriptions" && (
                 <Suspense fallback={<div className="loading-state">Loading subscriptions…</div>}>
@@ -1651,18 +1654,22 @@ function Workspace({ session, profile, companies, activeCompany, quotes, orders,
       />
 
       <Suspense fallback={<div className="loading-inline">Loading company tools…</div>}>
-        <CompanyManagement
-          company={activeCompany}
-          session={session}
-          onNotice={onNotice}
-          onRefreshCompanies={onRefreshCompanies}
-        />
-        <CompanyGovernance
-          company={activeCompany}
-          session={session}
-          onNotice={onNotice}
-          onRefreshCompanies={onRefreshCompanies}
-        />
+        <WorkspaceErrorBoundary section="Company management">
+          <CompanyManagement
+            company={activeCompany}
+            session={session}
+            onNotice={onNotice}
+            onRefreshCompanies={onRefreshCompanies}
+          />
+        </WorkspaceErrorBoundary>
+        <WorkspaceErrorBoundary section="Company verification">
+          <CompanyGovernance
+            company={activeCompany}
+            session={session}
+            onNotice={onNotice}
+            onRefreshCompanies={onRefreshCompanies}
+          />
+        </WorkspaceErrorBoundary>
       </Suspense>
 
       <div className="workspace-grid">
