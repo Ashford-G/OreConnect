@@ -1,0 +1,263 @@
+/* OreConnect unified brand system — Gray / Silver / Yellow + General Sans */
+@import url("https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap");
+
+:root {
+  --oc-gray: #282D31;
+  --oc-silver: #D9DADC;
+  --oc-yellow: #FFC93C;
+  --oc-yellow-hover: #F2B91F;
+  --oc-paper: #F4F5F5;
+  --oc-white: #FFFFFF;
+  --oc-muted: #697178;
+  --oc-border: #BEC2C5;
+  --oc-shadow: 0 12px 34px rgba(40,45,49,.09);
+
+  --font-serif: "General Sans", sans-serif;
+  --font-sans: "General Sans", sans-serif;
+  --font-display: "General Sans", sans-serif;
+  --sx-serif: "General Sans", sans-serif;
+  --sx-sans: "General Sans", sans-serif;
+
+  --bg-ivory: var(--oc-silver);
+  --bg-surface: var(--oc-paper);
+  --bg-subtle: #E7E8E9;
+  --bg-hover: #ECEDEE;
+  --ink-primary: var(--oc-gray);
+  --ink-secondary: #454C52;
+  --ink-muted: var(--oc-muted);
+  --forest-deep: var(--oc-gray);
+  --forest-mid: #394047;
+  --forest-soft: #ECEDEE;
+  --forest-text: var(--oc-gray);
+  --gold: var(--oc-yellow);
+  --gold-hover: var(--oc-yellow-hover);
+  --gold-light: var(--oc-yellow);
+  --gold-soft: #FFF4D1;
+  --border: var(--oc-border);
+  --border-strong: #92999F;
+  --sx-ink: var(--oc-gray);
+  --sx-charcoal: var(--oc-gray);
+  --sx-forest: var(--oc-gray);
+  --sx-ivory: var(--oc-silver);
+  --sx-paper: var(--oc-paper);
+  --sx-line: var(--oc-border);
+  --sx-muted: var(--oc-muted);
+  --sx-gold: var(--oc-yellow);
+  --sx-gold-ink: var(--oc-gray);
+}
+
+html, body, #root, #root *, #root *::before, #root *::after,
+button, input, select, textarea, option, label, a, table, th, td {
+  font-family: "General Sans", sans-serif !important;
+}
+
+html, body {
+  background: var(--oc-silver) !important;
+  color: var(--oc-gray);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body { margin: 0; }
+#root { min-height: 100vh; background: var(--oc-silver); }
+h1, h2, h3, h4, h5, h6, strong, b, .page-heading h1, .panel-heading h2 {
+  font-family: "General Sans", sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em;
+  color: var(--oc-gray);
+}
+p, span, label, input, textarea, select, button, a, li, td, th {
+  font-family: "General Sans", sans-serif !important;
+}
+::selection { background: var(--oc-yellow); color: var(--oc-gray); }
+
+/* Application shell and navigation — the same after sign-in */
+.app-shell, .app-body, .main-content, .workspace, .workspace-page {
+  background: var(--oc-silver) !important;
+  color: var(--oc-gray) !important;
+}
+.topbar, .sidebar, .mobile-brand-row, .sidebar-card, .sidebar-foot {
+  background: var(--oc-gray) !important;
+  color: var(--oc-paper) !important;
+  border-color: rgba(217,218,220,.18) !important;
+}
+.topbar *, .sidebar *, .mobile-brand-row *, .sidebar-card *, .sidebar-foot * {
+  color: inherit;
+}
+.sidebar .active, .sidebar a.active, .sidebar button.active,
+.nav-link.active, .topbar .active {
+  background: var(--oc-yellow) !important;
+  color: var(--oc-gray) !important;
+  border-color: var(--oc-yellow) !important;
+}
+.sidebar a:hover, .sidebar button:hover, .nav-link:hover {
+  background: rgba(255,201,60,.14);
+  color: var(--oc-yellow) !important;
+}
+.oc-public-header, .oc-public-header-inner {
+  background: rgba(40,45,49,.97) !important;
+  color: var(--oc-paper) !important;
+  border-color: rgba(217,218,220,.18) !important;
+}
+.oc-public-header *, .oc-public-header a, .oc-public-nav a,
+.oc-public-brand { color: var(--oc-paper) !important; }
+.oc-public-brand em, .oc-public-brand-mark { color: var(--oc-yellow) !important; }
+.oc-public-brand-mark { background: var(--oc-gray) !important; }
+
+/* Core surfaces and cards */
+.panel, .metric-card, .action-card, .company-card, .listing-card, .rfq-card,
+.welcome-panel, .config-card, .modal-card, .modal-content, .cm-shell, .cg-shell,
+.sa-section, .sa-stats article, .dealbook-metric, .dealbook-table-wrap,
+.dealbook-modal, .cm-profile-top, .cm-form, .cm-private-form,
+.cm-gallery-section, .cm-team-section, .cg-content {
+  background: var(--oc-paper) !important;
+  color: var(--oc-gray) !important;
+  border-color: var(--oc-border) !important;
+  box-shadow: var(--oc-shadow);
+}
+.panel, .metric-card, .action-card, .company-card, .listing-card, .rfq-card,
+.cm-shell, .cg-shell, .sa-section, .dealbook-table-wrap {
+  border-radius: 14px !important;
+}
+.panel-heading, .section-heading, .page-heading, .cm-tabs, .cg-tabs {
+  border-color: var(--oc-border) !important;
+}
+.page-heading h1, .section-heading h2, .panel-heading h2,
+.welcome-panel h2, .cm-heading h2, .cg-heading h3,
+.sa-head h1, .dealbook-head h1, .dealbook-modal-head h2 {
+  color: var(--oc-gray) !important;
+  font-weight: 700 !important;
+}
+.eyebrow, .sidebar-label, .oc-overline, .sa-eyebrow {
+  color: #626A70 !important;
+  font-weight: 700 !important;
+  letter-spacing: .12em;
+}
+.oc-hero-new, .sx-hero, .welcome-panel, .public-cta,
+.sa-head, .oc-public-footer, .sx-footer {
+  background-color: var(--oc-gray) !important;
+  color: var(--oc-paper) !important;
+}
+.oc-hero-new *, .sx-hero *, .public-cta *, .oc-public-footer *,
+.sx-footer *, .welcome-panel * { color: inherit; }
+.oc-hero-new h1, .sx-hero h1, .public-cta h2, .welcome-panel h2 {
+  color: var(--oc-paper) !important;
+  font-weight: 700 !important;
+}
+.oc-hero-new em, .sx-hero em, .oc-overline, .sx-pill-gold {
+  color: var(--oc-yellow) !important;
+}
+
+/* Buttons and controls */
+.btn-primary, .btn.btn-primary, .btn-primary:hover:not(:disabled),
+.btn-primary:focus-visible, .btn-primary:active,
+button.primary, .cm-btn.primary, .cg-btn.primary,
+.sa-head-actions .sa-primary, .sx-pill-gold, .oc-btn-primary,
+button[type="submit"], .dealbook-actions .btn-primary {
+  background: var(--oc-yellow) !important;
+  color: var(--oc-gray) !important;
+  border-color: var(--oc-yellow) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+.btn-primary *, .cm-btn.primary *, .cg-btn.primary *, .sx-pill-gold * {
+  color: var(--oc-gray) !important;
+}
+.btn-secondary, .btn.btn-secondary, .cm-btn, .cg-btn,
+.sa-head-actions button, .sa-table-wrap button,
+.dealbook-actions button, .oc-btn-link {
+  background: var(--oc-gray) !important;
+  color: var(--oc-paper) !important;
+  border-color: var(--oc-gray) !important;
+  font-weight: 600 !important;
+}
+button, .btn, .cm-btn, .cg-btn, input, select, textarea {
+  border-radius: 9px;
+}
+button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, a:focus-visible {
+  outline: 3px solid rgba(255,201,60,.72) !important;
+  outline-offset: 2px;
+}
+input, select, textarea, .field input, .field select, .field textarea,
+.cm-form-grid input, .cm-form-grid select, .cm-form-grid textarea,
+.cg-upload select, .dealbook-field input, .dealbook-field select,
+.dealbook-field textarea {
+  background: #FFFFFF !important;
+  color: var(--oc-gray) !important;
+  border-color: var(--oc-border) !important;
+}
+input::placeholder, textarea::placeholder { color: #7C8389 !important; }
+
+/* Tabs, chips, statuses and tables */
+.cm-tabs, .cg-tabs, .dealbook-table th, .sa-table-wrap th,
+.table-panel th, .responsive-table th {
+  background: #E7E8E9 !important;
+  color: var(--oc-gray) !important;
+}
+.cm-tabs button.active, .cg-tabs button.active,
+.cm-tabs button[aria-selected="true"], .cg-tabs button[aria-selected="true"] {
+  background: var(--oc-yellow) !important;
+  color: var(--oc-gray) !important;
+}
+.category-tag, .status-pill, .cg-status, .cg-count, .cm-count,
+.sa-pill, .dealbook-status {
+  background: #E7E8E9;
+  color: var(--oc-gray);
+  border-color: var(--oc-border);
+}
+.status-pill.status-verified, .status-pill.status-approved,
+.cg-status.verified, .cg-status.approved {
+  background: #E7E8E9 !important;
+  color: var(--oc-gray) !important;
+  border: 1px solid #9BA2A7;
+}
+.table-panel td, .dealbook-table td, .sa-table-wrap td {
+  border-color: #D2D4D6 !important;
+}
+.table-panel tbody tr:hover, .dealbook-table tbody tr:hover {
+  background: #ECEDEE !important;
+}
+
+/* Company management and governance */
+.cm-cover {
+  background: linear-gradient(115deg, #282D31, #454D53 68%, #FFC93C) !important;
+}
+.cm-cover-copy h2, .cm-cover-copy p, .cm-cover-copy *,
+.cm-image-action, .cm-profile-title strong, .cm-form-heading h3,
+.cg-heading h3, .cg-doc-info strong { font-family: "General Sans", sans-serif !important; }
+.cm-btn.primary, .cg-btn.primary {
+  background: var(--oc-yellow) !important;
+  color: var(--oc-gray) !important;
+  border-color: var(--oc-yellow) !important;
+}
+.cg-step-note, .cg-upload, .cm-tabs, .cg-tabs {
+  background: #ECEDEE !important;
+  border-color: var(--oc-border) !important;
+}
+
+/* Messaging and legal / consent surfaces */
+.ore-message-panel, .message-panel, .conversation-list, .message-composer,
+.cookie-banner, .cookie-consent, .legal-page, .legal-content {
+  font-family: "General Sans", sans-serif !important;
+}
+.cookie-banner, .cookie-consent {
+  background: var(--oc-gray) !important;
+  color: var(--oc-paper) !important;
+  border-color: var(--oc-yellow) !important;
+}
+.cookie-banner button, .cookie-consent button {
+  background: var(--oc-yellow) !important;
+  color: var(--oc-gray) !important;
+  font-weight: 700 !important;
+}
+
+/* Mobile: preserve usable navigation and readable dense panels */
+@media (max-width: 760px) {
+  .main-content { padding-left: 14px !important; padding-right: 14px !important; }
+  .panel, .cm-shell, .cg-shell, .sa-section { border-radius: 12px !important; }
+  .topbar { padding-left: 14px !important; padding-right: 14px !important; }
+  .oc-public-header-inner { padding-left: 16px !important; padding-right: 16px !important; }
+  .cm-content, .cg-content { padding: 16px !important; }
+}
