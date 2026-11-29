@@ -45,7 +45,7 @@ export default function Hero() {
               Dig deep.<br /><span className="text-gold">Trade verified.</span>
             </h1>
             <p className="mt-5 max-w-xl text-white/70">
-              Minerals, machinery, supplies, services and jobs — one marketplace where every seller is checked and every deal is escrow-protected, from pit to port.
+              Equipment, PPE, logistics, rentals and mining services — one structured marketplace connecting mining companies with suppliers and transport providers.
             </p>
             <div className="mt-8 flex items-center gap-2">
               <a href="#" className="rounded-full border border-white/15 bg-white/10 px-6 py-3 text-sm font-medium backdrop-blur hover:bg-white/20">Start trading</a>

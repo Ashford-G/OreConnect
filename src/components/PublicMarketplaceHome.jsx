@@ -15,7 +15,6 @@ const CATEGORIES = [
   ["logistics", "Transport & logistics"],
   ["services", "Mining services"],
   ["rentals", "Equipment rentals"],
-  ["jobs", "Jobs & recruitment"],
 ];
 
 const companyName = (company) =>
