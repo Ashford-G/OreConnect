@@ -11,6 +11,7 @@ import { hasSupabaseConfig, supabase } from "./lib/supabase";
 import "./app.css";
 import PublicMarketplaceHome from "./components/PublicMarketplaceHome";
 import WorkspaceErrorBoundary from "./components/WorkspaceErrorBoundary";
+import CookieConsent from "./components/CookieConsent";
 const MessagingPanel = lazy(() => import("./MessagingPanel"));
 const CompanyManagement = lazy(() => import("./components/CompanyManagement"));
 const CompanyGovernance = lazy(() => import("./components/CompanyGovernance"));
@@ -87,6 +88,7 @@ function App() {
   const [rfqCategory, setRfqCategory] = useState("equipment");
   const [showQuote, setShowQuote] = useState(null);
   const [mobileNav, setMobileNav] = useState(false);
+  const [focusConversationId, setFocusConversationId] = useState("");
 
   useEffect(() => {
     if (!mobileNav) return undefined;
@@ -105,6 +107,27 @@ function App() {
   const flash = (text, type = "success") => {
     setNotice({ text, type });
     window.setTimeout(() => setNotice({ text: "", type: "" }), 5500);
+  };
+
+  const startCompanyChat = async (otherCompanyId, listingId = null) => {
+    if (!session?.user?.id) {
+      setAuthMode("signin"); setConfirmationPending(false); setShowAuth(true); return;
+    }
+    if (!activeCompany?.id) {
+      flash("Create or join a company workspace before contacting another business.", "error");
+      setShowCompany(true); return;
+    }
+    if (!otherCompanyId || otherCompanyId === activeCompany.id) {
+      flash("Choose another company to start a conversation.", "error"); return;
+    }
+    try {
+      const { data, error } = await supabase.rpc("start_company_conversation", {
+        p_my_company_id: activeCompany.id, p_other_company_id: otherCompanyId, p_listing_id: listingId,
+      });
+      if (error) throw error;
+      setFocusConversationId(data); setTab("messages");
+      flash("Conversation ready. Send your first message.");
+    } catch (error) { flash(messageOf(error), "error"); }
   };
 
   const loadPublic = useCallback(async () => {
@@ -685,6 +708,7 @@ function App() {
     ["directory", "Company directory", Building2],
     ["listings", "Marketplace listings", Package],
     ["rfqs", "Requests for quotation", ClipboardList],
+    ["messages", "Messages", MessageSquare],
     ["workspace", "My workspace", Activity],
     ["dealbook", "Dealbook", FileSpreadsheet],
     ["subscriptions", "Subscriptions", ShieldCheck],
@@ -882,6 +906,7 @@ function App() {
                   categoryFilter={categoryFilter}
                   setCategoryFilter={setCategoryFilter}
                   onRefresh={loadPublic}
+                  onMessageCompany={(company) => startCompanyChat(company.id)}
                 />
               )}
 
@@ -894,6 +919,7 @@ function App() {
                   setCategoryFilter={setCategoryFilter}
                   onCreate={() => setShowListing(true)}
                   onRefresh={loadPublic}
+                  onMessageListing={(item) => startCompanyChat(item.company_id, item.id)}
                 />
               )}
 
@@ -908,6 +934,19 @@ function App() {
                   onQuote={setShowQuote}
                   activeCompany={activeCompany}
                 />
+              )}
+
+              {tab === "messages" && (
+                <div className="page">
+                  <PageHeading eyebrow="BUSINESS COMMUNICATION" title="Messages" subtitle="Communicate directly with mining companies, suppliers and service providers." />
+                  {activeCompany ? (
+                    <Suspense fallback={<div className="loading-inline">Loading messages…</div>}>
+                      <MessagingPanel session={session} companies={companies} activeCompany={activeCompany} rfqs={rfqs} quotes={quotes} flash={(text, type) => flash(text, type)} initialConversationId={focusConversationId} />
+                    </Suspense>
+                  ) : (
+                    <div className="panel"><p>Create or join a company workspace to start business conversations.</p><button className="btn btn-primary" onClick={() => setShowCompany(true)}>Add company</button></div>
+                  )}
+                </div>
               )}
 
               {tab === "workspace" && (
@@ -1290,6 +1329,15 @@ function App() {
           )}
         </Modal>
       )}
+      <footer className="ore-legal-footer">
+        <span>© {new Date().getFullYear()} OreConnect</span>
+        <nav aria-label="Legal">
+          <a href="/legal/privacy.html">Privacy Policy</a>
+          <a href="/legal/terms.html">Terms & Conditions</a>
+          <button type="button" onClick={() => window.dispatchEvent(new Event("oreconnect:cookie-settings"))}>Cookie settings</button>
+        </nav>
+      </footer>
+      <CookieConsent />
     </div>
   );
 }
@@ -1509,7 +1557,7 @@ function Overview({
   );
 }
 
-function Directory({ companies, query, setQuery, categoryFilter, setCategoryFilter, onRefresh }) {
+function Directory({ companies, query, setQuery, categoryFilter, setCategoryFilter, onRefresh, onMessageCompany }) {
   return (
     <div className="page">
       <PageHeading
@@ -1536,7 +1584,7 @@ function Directory({ companies, query, setQuery, categoryFilter, setCategoryFilt
       </div>
 
       <div className="company-grid">
-        {companies.map((company) => <CompanyCard key={company.id} company={company} />)}
+        {companies.map((company) => <CompanyCard key={company.id} company={company} onMessage={() => onMessageCompany?.(company)} />)}
       </div>
 
       {companies.length === 0 && (
@@ -1546,7 +1594,7 @@ function Directory({ companies, query, setQuery, categoryFilter, setCategoryFilt
   );
 }
 
-function ListingsPage({ listings, query, setQuery, categoryFilter, setCategoryFilter, onCreate, onRefresh }) {
+function ListingsPage({ listings, query, setQuery, categoryFilter, setCategoryFilter, onCreate, onRefresh, onMessageListing }) {
   return (
     <div className="page">
       <PageHeading
@@ -1577,7 +1625,7 @@ function ListingsPage({ listings, query, setQuery, categoryFilter, setCategoryFi
       </div>
 
       <div className="listing-grid">
-        {listings.map((item) => <ListingCard key={item.id} item={item} large />)}
+        {listings.map((item) => <ListingCard key={item.id} item={item} large onMessage={() => onMessageListing?.(item)} />)}
       </div>
 
       {listings.length === 0 && (
@@ -1864,7 +1912,7 @@ function Workspace({ session, profile, companies, activeCompany, quotes, orders,
   );
 }
 
-function CompanyCard({ company }) {
+function CompanyCard({ company, onMessage }) {
   const type = BUSINESS_TYPES.find(([v]) => v === company.business_type)?.[1] || company.business_type;
   const logoUrl = company.logo_path ? supabase.storage.from("company-media").getPublicUrl(company.logo_path).data.publicUrl : "";
   const gallery = (company.gallery || []).slice(0, 3).map((photo) => ({ ...photo, url: supabase.storage.from("company-media").getPublicUrl(photo.storage_path).data.publicUrl }));
@@ -1885,11 +1933,12 @@ function CompanyCard({ company }) {
       </div>
       {gallery.length > 0 && <div className="company-card-gallery">{gallery.map((photo) => <img key={photo.id} src={photo.url} alt={photo.alt_text || photo.caption || `${companyLabel(company)} company photo`} loading="lazy" />)}</div>}
       {company.public_contact && <div className="company-card-contact">{company.public_contact.contact_person && <span>{company.public_contact.contact_person}</span>}{company.public_contact.contact_email && <a href={`mailto:${company.public_contact.contact_email}`}>{company.public_contact.contact_email}</a>}{company.public_contact.phone && <a href={`tel:${company.public_contact.phone}`}>{company.public_contact.phone}</a>}{company.public_contact.whatsapp && <a href={`https://wa.me/${company.public_contact.whatsapp.replace(/[^0-9]/g, '')}`} target="_blank" rel="noreferrer">WhatsApp</a>}</div>}
+      {onMessage && <button type="button" className="btn btn-primary btn-small ore-card-message" onClick={onMessage}><MessageSquare size={14}/> Message company</button>}
     </article>
   );
 }
 
-function ListingCard({ item, large = false }) {
+function ListingCard({ item, large = false, onMessage }) {
   return (
     <article className={`listing-card ${large ? "listing-card-large" : ""}`}>
       <div className="listing-card-head">
@@ -1910,6 +1959,7 @@ function ListingCard({ item, large = false }) {
         <span>{item.quantity ? `${item.quantity} ${item.unit || ""}` : "Quantity on request"}</span>
         <span>{niceDate(item.created_at)}</span>
       </div>
+      {onMessage && <button type="button" className="btn btn-secondary btn-small ore-card-message" onClick={onMessage}><MessageSquare size={14}/> Message supplier</button>}
     </article>
   );
 }

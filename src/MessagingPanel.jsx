@@ -5,7 +5,7 @@ import { supabase } from "./lib/supabase";
 const label = (c) => c?.trading_name || c?.legal_name || "Mining company";
 const dateTime = (v) => v ? new Date(v).toLocaleString() : "";
 
-export default function MessagingPanel({ session, companies, activeCompany, rfqs, quotes, flash }) {
+export default function MessagingPanel({ session, companies, activeCompany, rfqs, quotes, flash, initialConversationId = "" }) {
   const [conversations, setConversations] = useState([]);
   const [partners, setPartners] = useState({});
   const [messages, setMessages] = useState([]);
@@ -23,7 +23,7 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
     setLoading(true);
     try {
       const { data, error } = await supabase.from("conversations")
-        .select("id,rfq_id,company_one_id,company_two_id,created_at")
+        .select("id,rfq_id,listing_id,company_one_id,company_two_id,created_at")
         .or(`company_one_id.eq.${activeCompany.id},company_two_id.eq.${activeCompany.id}`)
         .order("created_at", { ascending: false }).limit(60);
       if (error) throw error;
@@ -38,13 +38,13 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
         setPartners(Object.fromEntries((result.data || []).map((c) => [c.id, c])));
       } else setPartners({});
       if (selected && !rows.some((c) => c.id === selected)) setSelected("");
-      if (!selected && rows.length) setSelected(rows[0].id);
+      if (!selected && rows.length && !initialConversationId) setSelected(rows[0].id);
     } catch (e) {
       flash?.(e.message || "Unable to load conversations.", "error");
     } finally {
       setLoading(false);
     }
-  }, [activeCompany?.id, selected, flash]);
+  }, [activeCompany?.id, selected, flash, initialConversationId]);
 
   const loadMessages = useCallback(async () => {
     if (!selected) { setMessages([]); return; }
@@ -56,6 +56,7 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
   }, [selected, flash]);
 
   useEffect(() => { loadConversations(); }, [loadConversations]);
+  useEffect(() => { if (initialConversationId) setSelected(initialConversationId); }, [initialConversationId]);
   useEffect(() => { loadMessages(); }, [loadMessages]);
 
   useEffect(() => {
