@@ -14,6 +14,8 @@ const MessagingPanel = lazy(() => import("./MessagingPanel"));
 const CompanyManagement = lazy(() => import("./components/CompanyManagement"));
 const CompanyGovernance = lazy(() => import("./components/CompanyGovernance"));
 const Dealbook = lazy(() => import("./components/Dealbook"));
+const SubscriptionCenter = lazy(() => import("./components/SubscriptionCenter"));
+const SuperAdminDashboard = lazy(() => import("./components/SuperAdminDashboard"));
 import "./oreconnect-home.css";
 import "./oreconnect-design.css";
 import "./oreconnect-shipx.css";
@@ -57,6 +59,7 @@ const statusLabel = (value) => (value || "unknown").replaceAll("_", " ");
 function App() {
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
+  const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
   const [companies, setCompanies] = useState([]);
   const [pendingInvitations, setPendingInvitations] = useState([]);
   const [activeCompanyId, setActiveCompanyId] = useState("");
@@ -240,7 +243,11 @@ function App() {
       setSession(data.session);
 
       if (data.session?.user) {
+        const adminCheck = await supabase.rpc("is_platform_admin");
+        if (mounted) setIsPlatformAdmin(!adminCheck.error && adminCheck.data === true);
         await loadPrivate(data.session.user.id);
+      } else {
+        setIsPlatformAdmin(false);
       }
 
       await loadPublic();
@@ -252,8 +259,13 @@ function App() {
       setSession(nextSession);
 
       if (nextSession?.user) {
-        Promise.resolve().then(() => loadPrivate(nextSession.user.id));
+        Promise.resolve().then(async () => {
+          const adminCheck = await supabase.rpc("is_platform_admin");
+          setIsPlatformAdmin(!adminCheck.error && adminCheck.data === true);
+          await loadPrivate(nextSession.user.id);
+        });
       } else {
+        setIsPlatformAdmin(false);
         setProfile(null);
         setCompanies([]);
         setActiveCompanyId("");
@@ -313,6 +325,8 @@ function App() {
 
         if (data.session) {
           setSession(data.session);
+          const adminCheck = await supabase.rpc("is_platform_admin");
+          setIsPlatformAdmin(!adminCheck.error && adminCheck.data === true);
           await loadPrivate(data.user.id);
           setConfirmationPending(false);
           flash("Account created. Welcome to OreConnect.");
@@ -335,6 +349,8 @@ function App() {
         if (error) throw error;
 
         setSession(data.session);
+        const adminCheck = await supabase.rpc("is_platform_admin");
+        setIsPlatformAdmin(!adminCheck.error && adminCheck.data === true);
         await loadPrivate(data.user.id);
         setConfirmationPending(false);
         flash("Welcome back.");
@@ -671,6 +687,7 @@ function App() {
     ["workspace", "My workspace", Activity],
     ["dealbook", "Dealbook", FileSpreadsheet],
     ["subscriptions", "Subscriptions", ShieldCheck],
+    ...(isPlatformAdmin ? [["super_admin", "Super Admin", ShieldCheck]] : []),
   ];
 
   return (
@@ -915,6 +932,12 @@ function App() {
               {tab === "subscriptions" && (
                 <Suspense fallback={<div className="loading-state">Loading subscriptions…</div>}>
                   <SubscriptionCenter session={session} company={activeCompany} />
+                </Suspense>
+              )}
+
+              {tab === "super_admin" && isPlatformAdmin && (
+                <Suspense fallback={<div className="loading-state">Loading Super Admin…</div>}>
+                  <SuperAdminDashboard onNavigate={setTab} onNotice={(type, text) => flash(text, type)} />
                 </Suspense>
               )}
 
