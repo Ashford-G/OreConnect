@@ -1,0 +1,4 @@
+This is the integrated OreConnect source snapshot. The subscription component imports ../lib/supabase and uses the existing Supabase client.
+The navigation item is Subscriptions.
+For company managers it shows plans, current subscription, EcoCash instructions, payment reference submission, and optional proof upload.
+For platform admins it shows the payment queue, status filters, proof links, and Approve/Reject actions.
