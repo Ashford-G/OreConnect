@@ -1488,3 +1488,116 @@ textarea {
     padding: 24px 20px;
   }
 }
+
+/* Procurement workflow additions */
+.ore-inline-actions { display:flex; flex-wrap:wrap; gap:6px; min-width:190px; }
+.ore-order-history summary { cursor:pointer; color:var(--sx-forest, #24483d); font-weight:600; }
+.ore-order-history p { font-size:12px; line-height:1.5; margin:8px 0; min-width:180px; }
+.ore-message-panel { margin-top:24px; }
+.ore-message-panel .panel-heading h2 { display:flex; align-items:center; gap:8px; }
+.ore-start-chat { display:grid; grid-template-columns:minmax(180px,1fr) minmax(180px,1fr) auto; gap:12px; align-items:end; padding:14px 0 18px; border-bottom:1px solid var(--sx-border, #e7e4dd); }
+.ore-start-chat label { display:grid; gap:6px; font-size:12px; font-weight:600; color:var(--sx-muted, #777); }
+.ore-start-chat select { width:100%; min-height:42px; border:1px solid var(--sx-border, #ddd); border-radius:8px; background:#fff; padding:8px 10px; color:var(--sx-ink, #242824); }
+.ore-chat-layout { display:grid; grid-template-columns:minmax(190px, 30%) 1fr; min-height:320px; border:1px solid var(--sx-border, #e7e4dd); border-radius:10px; overflow:hidden; margin-top:16px; }
+.ore-chat-list { background:#faf9f6; border-right:1px solid var(--sx-border, #e7e4dd); padding:8px; }
+.ore-chat-item { width:100%; display:grid; gap:4px; text-align:left; padding:12px; border:0; border-radius:8px; background:transparent; cursor:pointer; color:inherit; }
+.ore-chat-item.active { background:#eeece5; }
+.ore-chat-item small,.ore-message small { color:var(--sx-muted, #777); font-size:11px; }
+.ore-chat-thread { display:flex; flex-direction:column; min-width:0; }
+.ore-chat-messages { flex:1; min-height:250px; max-height:440px; overflow:auto; padding:14px; display:flex; flex-direction:column; gap:10px; }
+.ore-message { align-self:flex-start; max-width:82%; background:#f2f1ec; border-radius:10px 10px 10px 2px; padding:10px 12px; }
+.ore-message.mine { align-self:flex-end; background:#e8efe9; border-radius:10px 10px 2px 10px; }
+.ore-message p { margin:0 0 6px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.ore-chat-compose { display:flex; gap:8px; padding:12px; border-top:1px solid var(--sx-border, #e7e4dd); }
+.ore-chat-compose input { flex:1; min-width:0; border:1px solid var(--sx-border, #ddd); border-radius:8px; padding:10px 12px; }
+.ore-chat-empty { display:grid; place-items:center; flex:1; min-height:250px; color:var(--sx-muted, #777); }
+.ore-message-note { margin:10px 0 0; font-size:11px; }
+@media (max-width:700px) {
+  .ore-start-chat { grid-template-columns:1fr; }
+  .ore-chat-layout { grid-template-columns:1fr; }
+  .ore-chat-list { border-right:0; border-bottom:1px solid var(--sx-border, #e7e4dd); max-height:180px; overflow:auto; }
+  .ore-chat-messages { min-height:220px; }
+  .ore-inline-actions { min-width:0; }
+}
+
+/* Company profile media in the public directory */
+.company-card-cover{height:92px;margin:-1px -1px 0;border-radius:12px 12px 0 0;background-size:cover;background-position:center;background-color:#e9eee8}
+.company-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.company-card-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+.company-card-gallery img{width:100%;height:66px;object-fit:cover;border-radius:7px;background:#edf0eb}
+.company-card-contact{display:flex;flex-wrap:wrap;gap:7px 12px;margin-top:12px;padding-top:10px;border-top:1px solid #edf0eb;font-size:10px;color:#68756c}.company-card-contact a{color:#385640;text-decoration:none}.company-card-contact a:hover{text-decoration:underline}
+
+/* Mobile workspace navigation: accessible drawer and compact account controls */
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 68px 0 0;
+    z-index: 40;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    background: rgba(17, 25, 21, 0.42);
+    cursor: pointer;
+  }
+
+  .sidebar {
+    z-index: 50;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sidebar.sidebar-open {
+    box-shadow: 18px 0 48px rgba(17, 25, 21, 0.18);
+  }
+
+  .mobile-menu {
+    flex: 0 0 38px;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-right {
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .company-switch {
+    width: min(38vw, 150px);
+    max-width: min(38vw, 150px);
+    min-width: 88px;
+    padding: 0 7px;
+    font-size: 11px;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-right > .icon-btn {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+  }
+
+  .mobile-menu {
+    margin-left: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
+}
+
+.loading-inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
+  padding: 18px;
+  color: var(--ink-muted);
+  font-size: 13px;
+}

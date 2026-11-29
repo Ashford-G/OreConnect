@@ -2,7 +2,7 @@ export const prices = [
   ["LITH", "13,450", "t", -1.92], ["CHRM", "298", "t", 0.31], ["COPR", "9,612", "t", 1.12],
   ["COAL", "132.5", "t", -0.44], ["PLAT", "1,004", "oz", 2.05], ["NICK", "17,320", "t", -0.18], ["DIAM", "118.2", "pt", 0.6],
 ];
-export const nav = ["Minerals", "Buyers", "Equipment", "Suppliers", "Services", "Jobs", "Map", "Prices"];
+export const nav = ["Minerals", "Buyers", "Equipment", "Suppliers", "Services", "Map", "Prices"];
 export const img = {
   hero: "/oreconnect-hero.jpg",
   slides: [
@@ -14,7 +14,7 @@ export const img = {
 export const categories = [
   ["Minerals", "Gold, lithium, chrome, copper & more"], ["Buyer requests", "Live purchase requests & RFQs"],
   ["Equipment", "Crushers, mills, drills, trucks"], ["Suppliers", "PPE, chemicals, consumables"],
-  ["Services", "Logistics, labs, rentals, contractors"], ["Jobs", "Operators, blasters, geologists"],
+  ["Services", "Logistics, labs, rentals, contractors"],
   ["Mines & projects", "Claims, concessions, partnerships"], ["Tenders", "Procurement & supplier bids"],
 ];
 export const lots = [
@@ -31,7 +31,7 @@ export const steps = [
 ];
 export const footer = {
   Marketplace: ["Minerals", "Buyer requests", "Equipment", "Suppliers", "Services", "Mines & projects"],
-  Industry: ["Market intelligence", "Tenders", "Investors", "Jobs", "Training", "News & forums"],
+  Industry: ["Market intelligence", "Tenders", "Investors", "Training", "News & forums"],
   Trust: ["Compliance centre", "Safety hub", "Traceability", "Verification", "Compliance statement"],
   Company: ["About", "How it works", "Pricing & fees", "FAQ", "Contact", "Terms", "Privacy"],
 };

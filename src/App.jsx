@@ -1,15 +1,19 @@
 
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity, ArrowRight, BadgeCheck, Building2, CheckCircle2, ChevronDown,
   CircleHelp, ClipboardList, FilePlus2, HardHat, LayoutDashboard, LogIn,
   LogOut, Menu, MessageSquare, Package, Plus, Search, ShieldCheck, Truck,
-  UserRound, X, RefreshCw
+  UserRound, X, RefreshCw, FileSpreadsheet
 } from "lucide-react";
 import { hasSupabaseConfig, supabase } from "./lib/supabase";
 import "./app.css";
 import PublicMarketplaceHome from "./components/PublicMarketplaceHome";
+const MessagingPanel = lazy(() => import("./MessagingPanel"));
+const CompanyManagement = lazy(() => import("./components/CompanyManagement"));
+const CompanyGovernance = lazy(() => import("./components/CompanyGovernance"));
+const Dealbook = lazy(() => import("./components/Dealbook"));
 import "./oreconnect-home.css";
 import "./oreconnect-design.css";
 import "./oreconnect-shipx.css";
@@ -34,7 +38,6 @@ const CATEGORIES = [
   ["logistics", "Transport & logistics"],
   ["services", "Mining services"],
   ["rentals", "Equipment rentals"],
-  ["jobs", "Jobs & recruitment"],
 ];
 
 const money = (amount, currency = "USD") => {
@@ -55,11 +58,13 @@ function App() {
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
   const [companies, setCompanies] = useState([]);
+  const [pendingInvitations, setPendingInvitations] = useState([]);
   const [activeCompanyId, setActiveCompanyId] = useState("");
   const [listings, setListings] = useState([]);
   const [rfqs, setRfqs] = useState([]);
   const [quotes, setQuotes] = useState([]);
   const [orders, setOrders] = useState([]);
+  const [orderEvents, setOrderEvents] = useState([]);
   const [directory, setDirectory] = useState([]);
   const [tab, setTab] = useState("overview");
   const [query, setQuery] = useState("");
@@ -74,8 +79,19 @@ function App() {
   const [showCompany, setShowCompany] = useState(false);
   const [showListing, setShowListing] = useState(false);
   const [showRfq, setShowRfq] = useState(false);
+  const [listingCategory, setListingCategory] = useState("equipment");
+  const [rfqCategory, setRfqCategory] = useState("equipment");
   const [showQuote, setShowQuote] = useState(null);
   const [mobileNav, setMobileNav] = useState(false);
+
+  useEffect(() => {
+    if (!mobileNav) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMobileNav(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileNav]);
 
   const activeCompany = useMemo(
     () => companies.find((item) => item.id === activeCompanyId) || companies[0] || null,
@@ -90,7 +106,7 @@ function App() {
   const loadPublic = useCallback(async () => {
     const [companyResult, listingResult, rfqResult] = await Promise.all([
       supabase.from("companies")
-        .select("id,legal_name,trading_name,business_type,country_code,province,city,description,website,logo_path,verification_status,created_at")
+        .select("id,legal_name,trading_name,business_type,country_code,province,city,description,website,logo_path,cover_path,verification_status,created_at")
         .eq("is_active", true).order("created_at", { ascending: false }).limit(60),
       supabase.from("listings")
         .select("id,company_id,category,title,description,price,currency,quantity,unit,location,status,created_at,companies(id,legal_name,trading_name,business_type,city,province,verification_status)")
@@ -101,7 +117,23 @@ function App() {
         .order("created_at", { ascending: false }).limit(60),
     ]);
 
-    if (!companyResult.error) setDirectory(companyResult.data || []);
+    if (!companyResult.error) {
+      const companiesData = companyResult.data || [];
+      const companyIds = companiesData.map((company) => company.id);
+      const [mediaResult, contactsResult] = companyIds.length ? await Promise.all([
+        supabase.from("company_media")
+          .select("id,company_id,storage_path,caption,alt_text,display_order")
+          .in("company_id", companyIds).order("display_order").limit(240),
+        supabase.rpc("list_visible_company_contacts", { p_company_ids: companyIds }),
+      ]) : [{ data: [] }, { data: [] }];
+      const media = mediaResult.data || [];
+      const contacts = contactsResult.data || [];
+      setDirectory(companiesData.map((company) => ({
+        ...company,
+        gallery: media.filter((item) => item.company_id === company.id),
+        public_contact: contacts.find((contact) => contact.company_id === company.id) || null,
+      })));
+    }
     if (!listingResult.error) setListings(listingResult.data || []);
     if (!rfqResult.error) setRfqs(rfqResult.data || []);
   }, []);
@@ -109,14 +141,18 @@ function App() {
   const loadPrivate = useCallback(async (userId) => {
     if (!userId) return;
 
-    const [profileResult, memberResult] = await Promise.all([
+    const [profileResult, memberResult, invitationResult] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
       supabase.from("company_members")
-        .select("company_id,role,status,companies(id,legal_name,trading_name,business_type,country_code,province,city,description,website,verification_status,is_active)")
+        .select("company_id,role,status,companies(id,legal_name,trading_name,registration_number,business_type,country_code,province,city,address,description,website,logo_path,cover_path,verification_status,is_active)")
         .eq("user_id", userId).eq("status", "active"),
+      supabase.from("company_members")
+        .select("id,company_id,role,status,companies(legal_name,trading_name)")
+        .eq("user_id", userId).eq("status", "invited"),
     ]);
 
     if (!profileResult.error) setProfile(profileResult.data);
+    if (!invitationResult.error) setPendingInvitations(invitationResult.data || []);
 
     if (!memberResult.error) {
       const nextCompanies = (memberResult.data || []).map((row) => ({
@@ -141,6 +177,7 @@ function App() {
     if (!companyIds.length) {
       setQuotes([]);
       setOrders([]);
+      setOrderEvents([]);
       return;
     }
 
@@ -176,7 +213,17 @@ function App() {
       setQuotes([...merged.values()]);
     }
 
-    if (!orderResult.error) setOrders(orderResult.data || []);
+    if (!orderResult.error) {
+      const loadedOrders = orderResult.data || [];
+      setOrders(loadedOrders);
+      if (loadedOrders.length) {
+        const eventResult = await supabase.from("order_events")
+          .select("id,order_id,actor_id,event_type,note,created_at")
+          .in("order_id", loadedOrders.map((order) => order.id))
+          .order("created_at", { ascending: true });
+        if (!eventResult.error) setOrderEvents(eventResult.data || []);
+      } else setOrderEvents([]);
+    }
   }, [session, companies]);
 
   useEffect(() => {
@@ -233,6 +280,7 @@ function App() {
     } else {
       flash("You have signed out.");
       setTab("overview");
+      setMobileNav(false);
     }
   };
 
@@ -487,6 +535,63 @@ function App() {
     }
   };
 
+  const respondToQuote = async (quoteId, decision) => {
+    const label = decision === "shortlisted" ? "shortlist" : "reject";
+    if (!window.confirm(`Are you sure you want to ${label} this quotation?`)) return;
+    setBusy(true);
+    try {
+      const { error } = await supabase.rpc("respond_to_quote", {
+        p_quote_id: quoteId,
+        p_decision: decision,
+      });
+      if (error) throw error;
+      flash(decision === "shortlisted" ? "Quotation shortlisted." : "Quotation rejected.");
+      await loadWorkspace();
+    } catch (error) {
+      flash(messageOf(error), "error");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const updateOrderStatus = async (orderId, nextStatus) => {
+    const note = window.prompt("Add an optional note for the order history:", "");
+    if (note === null) return;
+    setBusy(true);
+    try {
+      const { error } = await supabase.rpc("update_order_status", {
+        p_order_id: orderId,
+        p_new_status: nextStatus,
+        p_note: note.trim() || null,
+      });
+      if (error) throw error;
+      flash(`Order updated: ${nextStatus.replaceAll("_", " ")}.`);
+      await loadWorkspace();
+    } catch (error) {
+      flash(messageOf(error), "error");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const updateRfqStatus = async (rfqId, status) => {
+    if (!window.confirm(`Change this request status to ${status.replaceAll("_", " ")}?`)) return;
+    setBusy(true);
+    try {
+      const { error } = await supabase.from("rfqs")
+        .update({ status, updated_at: new Date().toISOString() })
+        .eq("id", rfqId)
+        .eq("buyer_company_id", activeCompany.id);
+      if (error) throw error;
+      flash("Request status updated.");
+      await Promise.all([loadPublic(), loadWorkspace()]);
+    } catch (error) {
+      flash(messageOf(error), "error");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const acceptQuote = async (quoteId) => {
     if (!window.confirm("Accept this quotation and create an order record? No payment or escrow will be taken.")) {
       return;
@@ -525,7 +630,6 @@ function App() {
       logistics: ["logistics_provider"],
       services: ["professional_services", "assay_lab", "mining_contractor"],
       rentals: ["rental_provider"],
-      jobs: ["mine_operator", "other"],
     };
 
     const typesForCategory = categoryTypes[categoryFilter];
@@ -565,6 +669,7 @@ function App() {
     ["listings", "Marketplace listings", Package],
     ["rfqs", "Requests for quotation", ClipboardList],
     ["workspace", "My workspace", Activity],
+    ["dealbook", "Dealbook", FileSpreadsheet],
   ];
 
   return (
@@ -576,6 +681,7 @@ function App() {
           onClick={(e) => {
             e.preventDefault();
             setTab("overview");
+            setMobileNav(false);
           }}
         >
           <img className="brand-logo" src="/oreconnect-logo.png" alt="" />
@@ -605,7 +711,7 @@ function App() {
                 {profile?.full_name || session.user.email}
               </span>
 
-              <button className="icon-btn" onClick={signOut} title="Sign out">
+              <button className="icon-btn" type="button" onClick={signOut} title="Sign out" aria-label="Sign out">
                 <LogOut size={18} />
               </button>
             </>
@@ -621,18 +727,27 @@ function App() {
             </button>
           )}
 
-          <button
-            className="icon-btn mobile-menu"
-            onClick={() => setMobileNav(!mobileNav)}
-            aria-label="Toggle navigation"
-          >
-            {mobileNav ? <X /> : <Menu />}
-          </button>
+          {session && (
+            <button
+              className="icon-btn mobile-menu"
+              type="button"
+              onClick={() => setMobileNav((open) => !open)}
+              aria-label={mobileNav ? "Close navigation" : "Open navigation"}
+              aria-expanded={mobileNav}
+              aria-controls="oreconnect-primary-navigation"
+            >
+              {mobileNav ? <X /> : <Menu />}
+            </button>
+          )}
         </div>
       </header>
 
       <div className="app-body">
-        <aside className={`sidebar ${mobileNav ? "sidebar-open" : ""}`}>
+        <aside
+          id="oreconnect-primary-navigation"
+          className={`sidebar ${mobileNav ? "sidebar-open" : ""}`}
+          aria-label="Primary navigation"
+        >
           <div className="sidebar-label">WORKSPACE</div>
 
           {navItems.map(([id, label, Icon]) => (
@@ -655,7 +770,7 @@ function App() {
           <div className="sidebar-divider" />
           <div className="sidebar-label">YOUR BUSINESS</div>
 
-          <button className="nav-link" onClick={() => setShowCompany(true)}>
+          <button className="nav-link" onClick={() => { setShowCompany(true); setMobileNav(false); }}>
             <Plus size={18} /> Add a company
           </button>
 
@@ -663,13 +778,22 @@ function App() {
             <ShieldCheck size={20} />
             <strong>Trust starts with verification</strong>
             <p>Complete your company profile and submit documents for review.</p>
-            <button onClick={() => setTab("workspace")}>
+            <button onClick={() => { setTab("workspace"); setMobileNav(false); }}>
               View verification <ArrowRight size={14} />
             </button>
           </div>
 
           <p className="sidebar-foot">ORECONNECT · ZIMBABWE</p>
         </aside>
+
+        {session && mobileNav && (
+          <button
+            className="sidebar-backdrop"
+            type="button"
+            aria-label="Close navigation"
+            onClick={() => setMobileNav(false)}
+          />
+        )}
 
         <main className="main-content">
           <div className="mobile-brand-row">
@@ -682,6 +806,13 @@ function App() {
               <button onClick={() => setNotice({ text: "", type: "" })}>
                 <X size={16} />
               </button>
+            </div>
+          )}
+
+          {session && pendingInvitations.length > 0 && (
+            <div className="cm-invitation-banner">
+              <div><strong>You have {pendingInvitations.length} company invitation{pendingInvitations.length === 1 ? "" : "s"}.</strong><span>Accept an invitation to access another company workspace.</span></div>
+              <button onClick={() => setTab("workspace")}>Review invitations <ArrowRight size={15}/></button>
             </div>
           )}
 
@@ -768,10 +899,22 @@ function App() {
                   activeCompany={activeCompany}
                   quotes={quotes}
                   orders={orders}
+                  orderEvents={orderEvents}
+                  rfqs={rfqs}
+                  onRespondToQuote={respondToQuote}
+                  onUpdateOrder={updateOrderStatus}
+                  onUpdateRfq={updateRfqStatus}
                   onAddCompany={() => setShowCompany(true)}
                   onAcceptQuote={acceptQuote}
+                  onNotice={(type, text) => flash(text, type)}
+                  onRefreshCompanies={() => Promise.all([loadPrivate(session?.user?.id), loadPublic()])}
                   busy={busy}
                 />
+              )}
+              {tab === "dealbook" && (
+                <Suspense fallback={<div className="loading-inline">Loading Dealbook…</div>}>
+                  <Dealbook activeCompany={activeCompany} session={session} onNotice={(type, text) => flash(text, type)} />
+                </Suspense>
               )}
             </>
           )}
@@ -925,8 +1068,8 @@ function App() {
               </p>
 
               <Field label="Category">
-                <select name="category" required>
-                  {CATEGORIES.filter(([v]) => v !== "jobs").map(([v, l]) => (
+                <select name="category" value={listingCategory} onChange={(event) => setListingCategory(event.target.value)} required>
+                  {CATEGORIES.map(([v, l]) => (
                     <option key={v} value={v}>{l}</option>
                   ))}
                 </select>
@@ -936,9 +1079,20 @@ function App() {
                 <input name="title" required minLength="3" placeholder="e.g. 20-ton excavator available for hire" />
               </Field>
 
-              <Field label="Description">
-                <textarea name="description" rows="4" placeholder="Describe specifications, condition, availability and terms." />
+              <Field label={listingCategory === "logistics" ? "Transport service details" : "Description"}>
+                <textarea
+                  name="description"
+                  rows="4"
+                  placeholder={listingCategory === "logistics"
+                    ? "Describe truck types (ADT, rigid tipper, lowbed, etc.), payload capacity, operating routes, materials handled, availability, site access limits and pricing basis."
+                    : "Describe specifications, condition, availability and terms."}
+                />
               </Field>
+              {listingCategory === "logistics" && (
+                <p className="muted small">
+                  Help miners compare providers: include fleet size, tonnes per load, service areas, collection and delivery routes, and whether rates are per trip, tonne or kilometre.
+                </p>
+              )}
 
               <div className="form-grid">
                 <Field label="Price (optional)">
@@ -954,11 +1108,11 @@ function App() {
               </div>
 
               <div className="form-grid">
-                <Field label="Quantity (optional)">
+                <Field label={listingCategory === "logistics" ? "Available fleet / capacity (optional)" : "Quantity (optional)"}>
                   <input name="quantity" type="number" min="0" step="0.01" />
                 </Field>
                 <Field label="Unit">
-                  <input name="unit" placeholder="units, tonnes, days…" />
+                  <input name="unit" placeholder={listingCategory === "logistics" ? "trucks, tonnes per load, trips…" : "units, tonnes, days…"} />
                 </Field>
               </div>
 
@@ -988,8 +1142,8 @@ function App() {
               </p>
 
               <Field label="Category">
-                <select name="category" required>
-                  {CATEGORIES.filter(([v]) => v !== "jobs").map(([v, l]) => (
+                <select name="category" value={rfqCategory} onChange={(event) => setRfqCategory(event.target.value)} required>
+                  {CATEGORIES.map(([v, l]) => (
                     <option key={v} value={v}>{l}</option>
                   ))}
                 </select>
@@ -999,16 +1153,29 @@ function App() {
                 <input name="title" required minLength="3" placeholder="e.g. Request for 2 x 30-ton excavators" />
               </Field>
 
-              <Field label="Requirements">
-                <textarea name="description" rows="4" required minLength="10" placeholder="Specifications, quality requirements, quantities and commercial terms…" />
+              <Field label={rfqCategory === "logistics" ? "Haulage / transport requirements" : "Requirements"}>
+                <textarea
+                  name="description"
+                  rows="4"
+                  required
+                  minLength="10"
+                  placeholder={rfqCategory === "logistics"
+                    ? "State material/load type, estimated tonnage, required truck type and payload, pickup point, destination/route, site access conditions, loading arrangements and delivery schedule."
+                    : "Specifications, quality requirements, quantities and commercial terms…"}
+                />
               </Field>
+              {rfqCategory === "logistics" && (
+                <p className="muted small">
+                  Include the pickup point and destination in the requirements so transport providers can assess distance, access and pricing accurately.
+                </p>
+              )}
 
               <div className="form-grid">
-                <Field label="Quantity">
+                <Field label={rfqCategory === "logistics" ? "Estimated tonnage / loads" : "Quantity"}>
                   <input name="quantity" type="number" min="0" step="0.01" />
                 </Field>
                 <Field label="Unit">
-                  <input name="unit" placeholder="units, tonnes, loads…" />
+                  <input name="unit" placeholder={rfqCategory === "logistics" ? "tonnes, loads, trips…" : "units, tonnes, loads…"} />
                 </Field>
               </div>
 
@@ -1432,7 +1599,7 @@ function RfqPage({ rfqs, query, setQuery, categoryFilter, setCategoryFilter, onC
   );
 }
 
-function Workspace({ session, profile, companies, activeCompany, quotes, orders, onAddCompany, onAcceptQuote, busy }) {
+function Workspace({ session, profile, companies, activeCompany, quotes, orders, orderEvents, rfqs, onAddCompany, onAcceptQuote, onRespondToQuote, onUpdateOrder, onUpdateRfq, onNotice, onRefreshCompanies, busy }) {
   const companyIds = companies.map((c) => c.id);
 
   const relevantQuotes = quotes.filter((quote) =>
@@ -1452,6 +1619,21 @@ function Workspace({ session, profile, companies, activeCompany, quotes, orders,
           </button>
         }
       />
+
+      <Suspense fallback={<div className="loading-inline">Loading company tools…</div>}>
+        <CompanyManagement
+          company={activeCompany}
+          session={session}
+          onNotice={onNotice}
+          onRefreshCompanies={onRefreshCompanies}
+        />
+        <CompanyGovernance
+          company={activeCompany}
+          session={session}
+          onNotice={onNotice}
+          onRefreshCompanies={onRefreshCompanies}
+        />
+      </Suspense>
 
       <div className="workspace-grid">
         <div className="panel">
@@ -1512,6 +1694,8 @@ function Workspace({ session, profile, companies, activeCompany, quotes, orders,
                   <th>Request</th>
                   <th>Amount</th>
                   <th>Supplier</th>
+                  <th>Lead time</th>
+                  <th>Valid until</th>
                   <th>Status</th>
                   <th>Action</th>
                 </tr>
@@ -1529,16 +1713,16 @@ function Workspace({ session, profile, companies, activeCompany, quotes, orders,
                         ? companyLabel(companies.find((c) => c.id === quote.supplier_company_id))
                         : "Supplier company"}
                     </td>
-                    <td><StatusPill value={quote.status} /></td>
+                    <td>{quote.lead_time_days ? `${quote.lead_time_days} days` : "Not stated"}</td>
+                    <td>{niceDate(quote.validity_until)}</td>
+                    <td><StatusPill value={quote.validity_until && new Date(quote.validity_until) < new Date(new Date().toDateString()) && ["submitted", "shortlisted"].includes(quote.status) ? "expired" : quote.status} /></td>
                     <td>
-                      {quote.status === "submitted" && activeCompany?.id === quote.rfqs?.buyer_company_id ? (
-                        <button
-                          className="btn btn-small btn-primary"
-                          onClick={() => onAcceptQuote(quote.id)}
-                          disabled={busy}
-                        >
-                          Accept quote
-                        </button>
+                      {["submitted", "shortlisted"].includes(quote.status) && activeCompany?.id === quote.rfqs?.buyer_company_id ? (
+                        <div className="ore-inline-actions">
+                          <button className="btn btn-small btn-primary" onClick={() => onAcceptQuote(quote.id)} disabled={busy || (quote.validity_until && new Date(quote.validity_until) < new Date(new Date().toDateString()))}>Accept</button>
+                          {quote.status !== "shortlisted" && <button className="btn btn-small btn-secondary" onClick={() => onRespondToQuote(quote.id, "shortlisted")} disabled={busy}>Shortlist</button>}
+                          <button className="btn btn-small btn-secondary" onClick={() => onRespondToQuote(quote.id, "rejected")} disabled={busy}>Reject</button>
+                        </div>
                       ) : "—"}
                     </td>
                   </tr>
@@ -1569,6 +1753,8 @@ function Workspace({ session, profile, companies, activeCompany, quotes, orders,
                   <th>Role</th>
                   <th>Status</th>
                   <th>Created</th>
+                  <th>Next step</th>
+                  <th>History</th>
                 </tr>
               </thead>
               <tbody>
@@ -1579,6 +1765,32 @@ function Workspace({ session, profile, companies, activeCompany, quotes, orders,
                     <td>{companyIds.includes(order.buyer_company_id) ? "Buyer" : "Supplier"}</td>
                     <td><StatusPill value={order.status} /></td>
                     <td>{niceDate(order.created_at)}</td>
+                    <td>
+                      {(() => {
+                        const buyer = activeCompany?.id === order.buyer_company_id;
+                        const supplier = activeCompany?.id === order.supplier_company_id;
+                        const next = supplier && !buyer ? ({
+                          awaiting_confirmation: "confirmed",
+                          confirmed: "in_progress",
+                          in_progress: "ready_for_dispatch",
+                          ready_for_dispatch: "dispatched",
+                        })[order.status] : buyer && !supplier ? ({
+                          awaiting_confirmation: "cancelled",
+                          confirmed: "cancelled",
+                          dispatched: "delivered",
+                          delivered: "completed",
+                        })[order.status] : null;
+                        return next ? <button className="btn btn-small btn-secondary" disabled={busy} onClick={() => onUpdateOrder(order.id, next)}>{next.replaceAll("_", " ")}</button> : "—";
+                      })()}
+                    </td>
+                    <td>
+                      <details className="ore-order-history">
+                        <summary>{orderEvents.filter((event) => event.order_id === order.id).length} events</summary>
+                        {orderEvents.filter((event) => event.order_id === order.id).map((event) => (
+                          <p key={event.id}><strong>{event.event_type.replaceAll("_", " ")}</strong> · {niceDate(event.created_at)}<br />{event.actor_id === session.user.id ? "You" : "Company team"}{event.note ? ` — ${event.note}` : ""}</p>
+                        ))}
+                      </details>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -1586,6 +1798,26 @@ function Workspace({ session, profile, companies, activeCompany, quotes, orders,
           </div>
         )}
       </div>
+
+      <div className="panel table-panel">
+        <div className="panel-heading">
+          <div><span className="eyebrow">REQUEST MANAGEMENT</span><h2>Your RFQs</h2></div>
+        </div>
+        {rfqs.filter((rfq) => rfq.buyer_company_id === activeCompany?.id).length === 0 ? (
+          <Empty text="Requests you create will appear here for status management." />
+        ) : rfqs.filter((rfq) => rfq.buyer_company_id === activeCompany?.id).map((rfq) => (
+          <div className="company-row" key={rfq.id}>
+            <div className="grow"><strong>{rfq.title}</strong><p>{rfq.category} · Required by {niceDate(rfq.required_by)}</p></div>
+            <StatusPill value={rfq.required_by && new Date(rfq.required_by) < new Date(new Date().toDateString()) && ["open", "under_review"].includes(rfq.status) ? "past_due" : rfq.status} />
+            {rfq.status === "open" && <button className="btn btn-small btn-secondary" disabled={busy} onClick={() => onUpdateRfq(rfq.id, "under_review")}>Review</button>}
+            {["open", "under_review"].includes(rfq.status) && <button className="btn btn-small btn-secondary" disabled={busy} onClick={() => onUpdateRfq(rfq.id, "closed")}>Close RFQ</button>}
+          </div>
+        ))}
+      </div>
+
+      <Suspense fallback={<div className="loading-inline">Loading messages…</div>}>
+        <MessagingPanel session={session} companies={companies} activeCompany={activeCompany} rfqs={rfqs} quotes={quotes} flash={flash} />
+      </Suspense>
 
       <div className="notice info">
         <CircleHelp size={18} />
@@ -1597,11 +1829,14 @@ function Workspace({ session, profile, companies, activeCompany, quotes, orders,
 
 function CompanyCard({ company }) {
   const type = BUSINESS_TYPES.find(([v]) => v === company.business_type)?.[1] || company.business_type;
+  const logoUrl = company.logo_path ? supabase.storage.from("company-media").getPublicUrl(company.logo_path).data.publicUrl : "";
+  const gallery = (company.gallery || []).slice(0, 3).map((photo) => ({ ...photo, url: supabase.storage.from("company-media").getPublicUrl(photo.storage_path).data.publicUrl }));
 
   return (
     <article className="company-card">
+      {company.cover_path && <div className="company-card-cover" style={{ backgroundImage: `url(${supabase.storage.from("company-media").getPublicUrl(company.cover_path).data.publicUrl})` }} />}
       <div className="company-card-top">
-        <div className="company-avatar"><Building2 size={22} /></div>
+        <div className="company-avatar">{logoUrl ? <img src={logoUrl} alt={`${companyLabel(company)} logo`} /> : <Building2 size={22} />}</div>
         <StatusPill value={company.verification_status} />
       </div>
       <h3>{companyLabel(company)}</h3>
@@ -1611,6 +1846,8 @@ function CompanyCard({ company }) {
         <span>⌖ {company.city || "Zimbabwe"}{company.province ? `, ${company.province}` : ""}</span>
         <span>{company.country_code || "ZW"}</span>
       </div>
+      {gallery.length > 0 && <div className="company-card-gallery">{gallery.map((photo) => <img key={photo.id} src={photo.url} alt={photo.alt_text || photo.caption || `${companyLabel(company)} company photo`} loading="lazy" />)}</div>}
+      {company.public_contact && <div className="company-card-contact">{company.public_contact.contact_person && <span>{company.public_contact.contact_person}</span>}{company.public_contact.contact_email && <a href={`mailto:${company.public_contact.contact_email}`}>{company.public_contact.contact_email}</a>}{company.public_contact.phone && <a href={`tel:${company.public_contact.phone}`}>{company.public_contact.phone}</a>}{company.public_contact.whatsapp && <a href={`https://wa.me/${company.public_contact.whatsapp.replace(/[^0-9]/g, '')}`} target="_blank" rel="noreferrer">WhatsApp</a>}</div>}
     </article>
   );
 }
