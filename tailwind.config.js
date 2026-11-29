@@ -3,14 +3,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        ivory: "#F7F4EE",
-        charcoal: "#181A18",
-        forest: "#142B22",
-        gold: "#B38A42",
+        ivory: "#D9DADC",
+        charcoal: "#282D31",
+        forest: "#282D31",
+        gold: "#FFC93C",
+        silver: "#D9DADC",
+        signal: "#FFC93C",
       },
       fontFamily: {
-        display: ["'Playfair Display'", "Georgia", "serif"],
-        sans: ["'DM Sans'", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["General Sans", "sans-serif"],
+        display: ["General Sans", "sans-serif"],
       },
     },
   },
