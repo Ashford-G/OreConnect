@@ -1853,7 +1853,7 @@ function Workspace({ session, profile, companies, activeCompany, quotes, orders,
       </div>
 
       <Suspense fallback={<div className="loading-inline">Loading messages…</div>}>
-        <MessagingPanel session={session} companies={companies} activeCompany={activeCompany} rfqs={rfqs} quotes={quotes} flash={flash} />
+        <MessagingPanel session={session} companies={companies} activeCompany={activeCompany} rfqs={rfqs} quotes={quotes} flash={onNotice} />
       </Suspense>
 
       <div className="notice info">
