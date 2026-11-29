@@ -334,6 +334,11 @@ export default function PublicMarketplaceHome({
           <small>
             Company verification is subject to review. Payments and escrow are not currently processed.
           </small>
+          <nav className="sx-legal-links" aria-label="Legal">
+            <a href="/legal/privacy.html">Privacy Policy</a>
+            <a href="/legal/terms.html">Terms & Conditions</a>
+            <a href="/legal/privacy.html#cookies">Cookie information</a>
+          </nav>
         </footer>
       </main>
     </div>
