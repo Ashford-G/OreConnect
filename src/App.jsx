@@ -816,7 +816,7 @@ function App() {
 
           {session && (
             <button className="nav-link sidebar-logout" type="button" onClick={signOut}>
-              <LogOut size={18} /> (Log Out)
+              <LogOut size={18} /> Log Out
             </button>
           )}
 
