@@ -1,0 +1,24 @@
+ORECONNECT ECOCASH SANDBOX SETUP
+
+The EcoCash sandbox is free and simulates transactions. Production needs merchant approval, live credentials and may carry transaction/commercial fees.
+
+1. Apply the SQL migration in Supabase SQL Editor.
+2. Deploy the two Edge Functions: ecocash-create-payment and ecocash-check-payment. Keep JWT verification enabled.
+3. Add these secrets in Supabase > Edge Functions > Secrets:
+   ECOCASH_API_BASE_URL=https://developers.ecocash.co.zw/sandbox/payment/v1
+   ECOCASH_USERNAME=<sandbox username>
+   ECOCASH_PASSWORD=<sandbox password>
+   ECOCASH_MERCHANT_CODE=<sandbox merchant code>
+   ECOCASH_MERCHANT_PIN=<sandbox merchant PIN>
+   ECOCASH_MERCHANT_NUMBER=<sandbox merchant number>
+   ECOCASH_TERMINAL_ID=<sandbox terminal ID>
+   ECOCASH_LOCATION=Harare
+   ECOCASH_SUPER_MERCHANT_NAME=ORECONNECT
+   ECOCASH_MERCHANT_NAME=ORECONNECT
+
+Do not put credentials in GitHub, Vercel frontend variables, or the browser.
+The customer's PIN is entered only into EcoCash's prompt. OreConnect never asks for or stores it.
+EcoCash sandbox docs describe test outcomes: 0000 successful, 1111 insufficient funds, 2222 incorrect PIN, 9999 limit exceeded.
+The frontend must call ecocash-create-payment with { companyId, planId, phone }; for pending payments call ecocash-check-payment with { attemptId }.
+The migration enforces plan limits at the database layer: Starter 5 listings / 2 accounts, Professional unlimited listings / 10 accounts, Enterprise unlimited listings / 30 accounts.
+Before production, complete sandbox certification and request live merchant credentials. Use the exact production API URL issued by EcoCash and confirm the fee schedule.
