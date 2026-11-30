@@ -1,0 +1,52 @@
+diff --git a/src/App.jsx b/src/App.jsx
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -754,10 +754,6 @@
+               <span className="user-chip">
+                 <UserRound size={15} />
+                 {profile?.full_name || session.user.email}
+               </span>
+-
+-              <button className="icon-btn" type="button" onClick={signOut} title="Sign out" aria-label="Sign out">
+-                <LogOut size={18} />
+-              </button>
+             </>
+           ) : (
+             <button
+@@ -818,6 +814,10 @@
+             <Plus size={18} /> Add a company
+           </button>
+
++          {session && (
++            <button className="nav-link sidebar-logout" type="button" onClick={signOut}>
++              <LogOut size={18} /> Log out
++            </button>
++          )}
++
+           <div className="sidebar-card">
+             <ShieldCheck size={20} />
+             <strong>Trust starts with verification</strong>
+diff --git a/src/app.css b/src/app.css
+--- a/src/app.css
++++ b/src/app.css
+@@ -350,7 +350,7 @@
+ }
+
+ .sidebar-card {
+-  margin-top: auto;
++  margin-top: 12px;
+   padding: 20px;
+   border-radius: var(--radius-md);
+   background: var(--forest-deep);
+@@ -358,6 +358,10 @@
+   gap: 8px;
+ }
+
++.sidebar-logout {
++  margin-top: auto;
++  margin-bottom: 0;
++}
++
+ .sidebar-card svg:first-child {
+   color: var(--gold-light);
+ }
