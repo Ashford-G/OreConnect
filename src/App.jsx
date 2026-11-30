@@ -754,9 +754,6 @@ function App() {
                 {profile?.full_name || session.user.email}
               </span>
 
-              <button className="icon-btn" type="button" onClick={signOut} title="Sign out" aria-label="Sign out">
-                <LogOut size={18} />
-              </button>
             </>
           ) : (
             <button
@@ -816,6 +813,12 @@ function App() {
           <button className="nav-link" onClick={() => { setShowCompany(true); setMobileNav(false); }}>
             <Plus size={18} /> Add a company
           </button>
+
+          {session && (
+            <button className="nav-link sidebar-logout" type="button" onClick={signOut}>
+              <LogOut size={18} /> (Log Out)
+            </button>
+          )}
 
           <div className="sidebar-card">
             <ShieldCheck size={20} />
