@@ -53,6 +53,13 @@ export default function CompanyManagement({ company, session, onNotice, onRefres
   const [galleryAlt, setGalleryAlt] = useState('');
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   const [captionDrafts, setCaptionDrafts] = useState({});
+  const [brandPreviews, setBrandPreviews] = useState({});
+
+  useEffect(() => () => {
+    Object.values(brandPreviews).forEach((url) => {
+      if (typeof url === 'string' && url.startsWith('blob:')) URL.revokeObjectURL(url);
+    });
+  }, [brandPreviews]);
 
   const canManage = ['owner', 'admin', 'manager'].includes(company?.member_role);
   const companyId = company?.id;
@@ -88,6 +95,7 @@ export default function CompanyManagement({ company, session, onNotice, onRefres
 
   useEffect(() => {
     setPrivateInfo(emptyPrivateInfo);
+    setBrandPreviews({});
     setGallery([]);
     setMembers([]);
     setSelectedPhoto(null);
@@ -126,26 +134,59 @@ export default function CompanyManagement({ company, session, onNotice, onRefres
   };
 
   const uploadBrandImage = async (kind, file) => {
-    if (!file || !canManage) return;
+    if (!file || !canManage || saving) return;
+    const previewUrl = URL.createObjectURL(file);
+    setBrandPreviews((current) => ({ ...current, [kind]: previewUrl }));
+    const clearPreview = () => setBrandPreviews((current) => {
+      const next = { ...current };
+      delete next[kind];
+      return next;
+    });
     let optimized;
-    try { optimized = await prepareCompanyImage(file); } catch (error) { return onNotice?.('error', error.message); }
-    if (optimized.size > 5 * 1024 * 1024) return onNotice?.('error', 'This image is still over 5 MB after optimisation. Choose a smaller image.');
+    try {
+      optimized = await prepareCompanyImage(file);
+    } catch (error) {
+      clearPreview();
+      return onNotice?.('error', error.message);
+    }
+    if (optimized.size > 5 * 1024 * 1024) {
+      clearPreview();
+      return onNotice?.('error', 'This image is still over 5 MB after optimisation. Choose a smaller image.');
+    }
+
     setSaving(true);
     const path = `${companyId}/profile/${kind}-${crypto.randomUUID()}.${extFor(optimized)}`;
-    const upload = await supabase.storage.from('company-media').upload(path, optimized, { upsert: false, contentType: optimized.type, cacheControl: '3600' });
-    if (upload.error) { setSaving(false); return onNotice?.('error', upload.error.message); }
-    const oldPath = company?.[kind === 'logo' ? 'logo_path' : 'cover_path'];
+    const storage = supabase.storage.from('company-media');
+    const upload = await storage.upload(path, optimized, {
+      upsert: false,
+      contentType: optimized.type,
+      cacheControl: '3600',
+    });
+    if (upload.error) {
+      setSaving(false);
+      clearPreview();
+      return onNotice?.('error', upload.error.message);
+    }
+
     const column = kind === 'logo' ? 'logo_path' : 'cover_path';
+    const oldPath = company?.[column];
     const update = await supabase.from('companies').update({ [column]: path }).eq('id', companyId);
     if (update.error) {
-      await supabase.storage.from('company-media').remove([path]);
+      await storage.remove([path]);
       setSaving(false);
+      clearPreview();
       return onNotice?.('error', update.error.message);
     }
-    if (oldPath) await supabase.storage.from('company-media').remove([oldPath]);
+
+    const savedUrl = storage.getPublicUrl(path).data.publicUrl;
+    setBrandPreviews((current) => ({ ...current, [kind]: `${savedUrl}?v=${Date.now()}` }));
+    if (oldPath && oldPath !== path) {
+      const cleanup = await storage.remove([oldPath]);
+      if (cleanup.error) onNotice?.('error', `Image saved, but the previous image could not be removed: ${cleanup.error.message}`);
+    }
     setSaving(false);
-    onNotice?.('success', `${kind === 'logo' ? 'Logo' : 'Cover image'} updated.`);
-    onRefreshCompanies?.();
+    onNotice?.('success', `${kind === 'logo' ? 'Logo' : 'Cover image'} updated in your workspace and company profile.`);
+    await onRefreshCompanies?.();
   };
 
   const addGalleryPhoto = async (event) => {
@@ -261,8 +302,10 @@ export default function CompanyManagement({ company, session, onNotice, onRefres
 
   if (!company) return <div className="cm-empty"><Building2 size={24} /><strong>Select a company workspace</strong><p>Create a company profile or accept an invitation to continue.</p>{invites.map((invite) => <button key={invite.id} className="cm-btn primary" onClick={() => acceptInvite(invite)} disabled={saving}>Accept invitation · {labelFor(invite.companies)}</button>)}</div>;
 
-  const logoUrl = company.logo_path ? supabase.storage.from('company-media').getPublicUrl(company.logo_path).data.publicUrl : '';
-  const coverUrl = company.cover_path ? supabase.storage.from('company-media').getPublicUrl(company.cover_path).data.publicUrl : '';
+  const storedLogoUrl = company.logo_path ? supabase.storage.from('company-media').getPublicUrl(company.logo_path).data.publicUrl : '';
+  const storedCoverUrl = company.cover_path ? supabase.storage.from('company-media').getPublicUrl(company.cover_path).data.publicUrl : '';
+  const logoUrl = brandPreviews.logo || storedLogoUrl;
+  const coverUrl = brandPreviews.cover || storedCoverUrl;
 
   return <section className="cm-shell">
     <div className="cm-tabs" role="tablist" aria-label="Company management">
@@ -273,13 +316,13 @@ export default function CompanyManagement({ company, session, onNotice, onRefres
     {section === 'profile' && <>
       <div className="cm-cover" style={coverUrl ? { backgroundImage: `linear-gradient(90deg, rgba(16,27,23,.72), rgba(16,27,23,.08)), url(${coverUrl})` } : undefined}>
         <div className="cm-cover-copy"><span className="eyebrow">COMPANY PROFILE</span><h2>{labelFor(company)}</h2><p>{company.city || 'Location not set'}{company.province ? ` · ${company.province}` : ''}</p></div>
-        {canManage && <label className="cm-image-action"><Camera size={15}/> Change cover<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => uploadBrandImage('cover', e.target.files?.[0])}/></label>}
+        {canManage && <label className="cm-image-action"><Camera size={15}/> Change cover<input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving} onChange={(e) => { uploadBrandImage('cover', e.target.files?.[0]); e.target.value = ''; }}/></label>}
       </div>
       <div className="cm-profile-top">
         <div className="cm-logo-wrap">{logoUrl ? <img src={logoUrl} alt={`${labelFor(company)} logo`}/> : <Building2 size={28}/>}</div>
         <div className="cm-profile-title"><strong>{labelFor(company)}</strong><span>{company.business_type?.replaceAll('_', ' ')} · {company.verification_status || 'unverified'}</span></div>
         {canManage && <button className="cm-btn" onClick={() => setEditing(!editing)}><Pencil size={15}/>{editing ? 'Close editor' : 'Edit profile'}</button>}
-        {canManage && <label className="cm-btn"><Camera size={15}/> Logo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => uploadBrandImage('logo', e.target.files?.[0])}/></label>}
+        {canManage && <label className="cm-btn"><Camera size={15}/> Logo<input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving} onChange={(e) => { uploadBrandImage('logo', e.target.files?.[0]); e.target.value = ''; }}/></label>}
       </div>
       {editing && <form className="cm-form" onSubmit={saveProfile}>
         <div className="cm-form-heading"><div><span className="eyebrow">PUBLIC INFORMATION</span><h3>Edit company details</h3></div><span className="cm-secure"><Shield size={14}/> Managers only</span></div>
