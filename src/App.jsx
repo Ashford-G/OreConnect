@@ -89,6 +89,7 @@ function App() {
   const [showQuote, setShowQuote] = useState(null);
   const [mobileNav, setMobileNav] = useState(false);
   const [focusConversationId, setFocusConversationId] = useState("");
+  const [viewingCompanyId, setViewingCompanyId] = useState("");
 
   useEffect(() => {
     if (!mobileNav) return undefined;
@@ -133,7 +134,7 @@ function App() {
   const loadPublic = useCallback(async () => {
     const [companyResult, listingResult, rfqResult] = await Promise.all([
       supabase.from("companies")
-        .select("id,legal_name,trading_name,business_type,country_code,province,city,description,website,logo_path,cover_path,verification_status,created_at")
+        .select("id,legal_name,trading_name,business_type,country_code,province,city,address,registration_number,description,website,logo_path,cover_path,verification_status,created_at")
         .eq("is_active", true).order("created_at", { ascending: false }).limit(60),
       supabase.from("listings")
         .select("id,company_id,category,title,description,price,currency,quantity,unit,location,status,created_at,companies(id,legal_name,trading_name,business_type,city,province,verification_status)")
@@ -910,6 +911,9 @@ function App() {
                   setCategoryFilter={setCategoryFilter}
                   onRefresh={loadPublic}
                   onMessageCompany={(company) => startCompanyChat(company.id)}
+                  onViewCompany={(company) => setViewingCompanyId(company.id)}
+                  selectedCompany={directory.find((company) => company.id === viewingCompanyId) || null}
+                  onBackToDirectory={() => setViewingCompanyId("")}
                 />
               )}
 
@@ -1560,39 +1564,83 @@ function Overview({
   );
 }
 
-function Directory({ companies, query, setQuery, categoryFilter, setCategoryFilter, onRefresh, onMessageCompany }) {
+function Directory({ companies, query, setQuery, categoryFilter, setCategoryFilter, onRefresh, onMessageCompany, onViewCompany, selectedCompany, onBackToDirectory }) {
+  if (selectedCompany) {
+    return <CompanyProfile company={selectedCompany} onBack={onBackToDirectory} onMessage={() => onMessageCompany?.(selectedCompany)} />;
+  }
   return (
     <div className="page">
-      <PageHeading
-        eyebrow="DISCOVER PARTNERS"
-        title="Company directory"
-        subtitle="Search mining businesses and service providers across the network."
-        action={
-          <button className="btn btn-secondary" onClick={onRefresh}>
-            <RefreshCw size={15} /> Refresh
-          </button>
-        }
-      />
-
+      <PageHeading eyebrow="DISCOVER PARTNERS" title="Company directory" subtitle="Search mining businesses and service providers across the network."
+        action={<button className="btn btn-secondary" onClick={onRefresh}><RefreshCw size={15} /> Refresh</button>} />
       <div className="toolbar">
-        <div className="search-box">
-          <Search size={18} />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by company, service or location…" />
-        </div>
-
+        <div className="search-box"><Search size={18} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by company, service or location…" /></div>
         <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}>
           <option value="">All business types</option>
           {BUSINESS_TYPES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
       </div>
-
       <div className="company-grid">
-        {companies.map((company) => <CompanyCard key={company.id} company={company} onMessage={() => onMessageCompany?.(company)} />)}
+        {companies.map((company) => <CompanyCard key={company.id} company={company} onMessage={() => onMessageCompany?.(company)} onView={() => onViewCompany?.(company)} />)}
       </div>
+      {companies.length === 0 && <Empty text="No companies match your search. Try another term or clear the filter." />}
+    </div>
+  );
+}
 
-      {companies.length === 0 && (
-        <Empty text="No companies match your search. Try another term or clear the filter." />
-      )}
+function CompanyProfile({ company, onBack, onMessage }) {
+  const type = BUSINESS_TYPES.find(([value]) => value === company.business_type)?.[1] || company.business_type || "Mining business";
+  const logoUrl = company.logo_path ? supabase.storage.from("company-media").getPublicUrl(company.logo_path).data.publicUrl : "";
+  const coverUrl = company.cover_path ? supabase.storage.from("company-media").getPublicUrl(company.cover_path).data.publicUrl : "";
+  const gallery = (company.gallery || []).map((photo) => ({ ...photo, url: supabase.storage.from("company-media").getPublicUrl(photo.storage_path).data.publicUrl }));
+  return (
+    <div className="page company-profile-page">
+      <div className="company-profile-toolbar">
+        <button type="button" className="btn btn-secondary btn-small" onClick={onBack}><ArrowRight className="company-back-icon" size={15} /> Back to companies</button>
+        <span className="eyebrow">ORECONNECT COMPANY PROFILE</span>
+      </div>
+      <section className="company-profile-hero">
+        <div className={`company-profile-cover ${coverUrl ? "has-cover" : ""}`}
+          style={coverUrl ? { backgroundImage: `linear-gradient(90deg, rgba(12,25,19,.88), rgba(12,25,19,.46) 58%, rgba(12,25,19,.18)), url("${coverUrl}")` } : undefined}>
+          <div className="company-profile-hero-copy">
+            <span className="company-profile-kicker">MINING & INDUSTRIAL NETWORK</span>
+            <h1>{companyLabel(company)}</h1>
+            <p>{company.city || "Location not specified"}{company.province ? `, ${company.province}` : ""}{company.country_code ? ` · ${company.country_code}` : ""}</p>
+            <div className="company-profile-hero-tags"><span>{type}</span><StatusPill value={company.verification_status} /></div>
+          </div>
+        </div>
+        <div className="company-profile-identity">
+          <div className="company-profile-logo">{logoUrl ? <img src={logoUrl} alt={`${companyLabel(company)} logo`} /> : <Building2 size={32} />}</div>
+          <div className="company-profile-identity-copy"><span className="eyebrow">COMPANY PROFILE</span><strong>{companyLabel(company)}</strong><small>{type}</small></div>
+          <button type="button" className="btn btn-primary company-profile-message" onClick={onMessage}><MessageSquare size={16} /> Message company</button>
+        </div>
+      </section>
+      <div className="company-profile-content">
+        <section className="panel company-profile-about"><div className="panel-heading"><div><span className="eyebrow">ABOUT THE BUSINESS</span><h2>Company overview</h2></div></div><p>{company.description || "This company has not added a public description yet."}</p></section>
+        <section className="panel company-profile-details">
+          <div className="panel-heading"><div><span className="eyebrow">BUSINESS INFORMATION</span><h2>Company details</h2></div></div>
+          <div className="company-profile-detail-grid">
+            <div><span>Business type</span><strong>{type}</strong></div>
+            <div><span>Location</span><strong>{[company.city, company.province, company.country_code].filter(Boolean).join(", ") || "Not provided"}</strong></div>
+            <div><span>Registration number</span><strong>{company.registration_number || "Not publicly provided"}</strong></div>
+            <div><span>Verification</span><strong>{statusLabel(company.verification_status)}</strong></div>
+            <div><span>Website</span><strong>{company.website ? <a href={company.website} target="_blank" rel="noreferrer">{company.website}</a> : "Not provided"}</strong></div>
+            <div><span>Member since</span><strong>{niceDate(company.created_at)}</strong></div>
+          </div>
+        </section>
+        {company.public_contact && <section className="panel company-profile-contact">
+          <div className="panel-heading"><div><span className="eyebrow">GET IN TOUCH</span><h2>Public business contacts</h2></div></div>
+          <div className="company-profile-detail-grid">
+            {company.public_contact.contact_person && <div><span>Contact person</span><strong>{company.public_contact.contact_person}</strong></div>}
+            {company.public_contact.contact_email && <div><span>Email</span><strong><a href={`mailto:${company.public_contact.contact_email}`}>{company.public_contact.contact_email}</a></strong></div>}
+            {company.public_contact.phone && <div><span>Phone</span><strong><a href={`tel:${company.public_contact.phone}`}>{company.public_contact.phone}</a></strong></div>}
+            {company.public_contact.whatsapp && <div><span>WhatsApp</span><strong><a href={`https://wa.me/${company.public_contact.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer">{company.public_contact.whatsapp}</a></strong></div>}
+          </div>
+        </section>}
+        <section className="panel company-profile-gallery-panel">
+          <div className="panel-heading"><div><span className="eyebrow">OPERATIONS & FACILITIES</span><h2>Company gallery</h2></div></div>
+          {gallery.length ? <div className="company-profile-gallery">{gallery.map((photo) => <figure key={photo.id}><img src={photo.url} alt={photo.alt_text || photo.caption || `${companyLabel(company)} operations`} /><figcaption>{photo.caption || "Company operations"}</figcaption></figure>)}</div> : <p className="muted small">This company has not added gallery photos yet.</p>}
+        </section>
+      </div>
     </div>
   );
 }
@@ -1915,28 +1963,23 @@ function Workspace({ session, profile, companies, activeCompany, quotes, orders,
   );
 }
 
-function CompanyCard({ company, onMessage }) {
+function CompanyCard({ company, onMessage, onView }) {
   const type = BUSINESS_TYPES.find(([v]) => v === company.business_type)?.[1] || company.business_type;
   const logoUrl = company.logo_path ? supabase.storage.from("company-media").getPublicUrl(company.logo_path).data.publicUrl : "";
   const gallery = (company.gallery || []).slice(0, 3).map((photo) => ({ ...photo, url: supabase.storage.from("company-media").getPublicUrl(photo.storage_path).data.publicUrl }));
-
   return (
     <article className="company-card">
       {company.cover_path && <div className="company-card-cover" style={{ backgroundImage: `url(${supabase.storage.from("company-media").getPublicUrl(company.cover_path).data.publicUrl})` }} />}
-      <div className="company-card-top">
-        <div className="company-avatar">{logoUrl ? <img src={logoUrl} alt={`${companyLabel(company)} logo`} /> : <Building2 size={22} />}</div>
-        <StatusPill value={company.verification_status} />
-      </div>
-      <h3>{companyLabel(company)}</h3>
-      <p className="company-type">{type}</p>
+      <div className="company-card-top"><div className="company-avatar">{logoUrl ? <img src={logoUrl} alt={`${companyLabel(company)} logo`} /> : <Building2 size={22} />}</div><StatusPill value={company.verification_status} /></div>
+      <h3>{companyLabel(company)}</h3><p className="company-type">{type}</p>
       <p className="company-description">{company.description || "Mining sector business profile."}</p>
-      <div className="card-meta">
-        <span>⌖ {company.city || "Zimbabwe"}{company.province ? `, ${company.province}` : ""}</span>
-        <span>{company.country_code || "ZW"}</span>
-      </div>
+      <div className="card-meta"><span>⌖ {company.city || "Zimbabwe"}{company.province ? `, ${company.province}` : ""}</span><span>{company.country_code || "ZW"}</span></div>
       {gallery.length > 0 && <div className="company-card-gallery">{gallery.map((photo) => <img key={photo.id} src={photo.url} alt={photo.alt_text || photo.caption || `${companyLabel(company)} company photo`} loading="lazy" />)}</div>}
-      {company.public_contact && <div className="company-card-contact">{company.public_contact.contact_person && <span>{company.public_contact.contact_person}</span>}{company.public_contact.contact_email && <a href={`mailto:${company.public_contact.contact_email}`}>{company.public_contact.contact_email}</a>}{company.public_contact.phone && <a href={`tel:${company.public_contact.phone}`}>{company.public_contact.phone}</a>}{company.public_contact.whatsapp && <a href={`https://wa.me/${company.public_contact.whatsapp.replace(/[^0-9]/g, '')}`} target="_blank" rel="noreferrer">WhatsApp</a>}</div>}
-      {onMessage && <button type="button" className="btn btn-primary btn-small ore-card-message" onClick={onMessage}><MessageSquare size={14}/> Message company</button>}
+      {company.public_contact && <div className="company-card-contact">{company.public_contact.contact_person && <span>{company.public_contact.contact_person}</span>}{company.public_contact.contact_email && <a href={`mailto:${company.public_contact.contact_email}`}>{company.public_contact.contact_email}</a>}{company.public_contact.phone && <a href={`tel:${company.public_contact.phone}`}>{company.public_contact.phone}</a>}{company.public_contact.whatsapp && <a href={`https://wa.me/${company.public_contact.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer">WhatsApp</a>}</div>}
+      <div className="company-card-actions">
+        <button type="button" className="btn btn-secondary btn-small" onClick={onView}>View profile <ArrowRight size={14} /></button>
+        {onMessage && <button type="button" className="btn btn-primary btn-small" onClick={onMessage}><MessageSquare size={14}/> Message company</button>}
+      </div>
     </article>
   );
 }

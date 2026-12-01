@@ -1606,3 +1606,54 @@ textarea {
   color: var(--ink-muted);
   font-size: 13px;
 }
+
+
+/* OreConnect company profile — wide curved editorial hero */
+.company-card-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+.company-profile-page{gap:22px}
+.company-profile-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.company-back-icon{transform:rotate(180deg)}
+.company-profile-hero{overflow:hidden;border:1px solid rgba(20,43,34,.12);border-radius:30px;background:#fff;box-shadow:var(--shadow-md)}
+.company-profile-cover{position:relative;display:flex;align-items:flex-end;min-height:300px;padding:38px 42px;background:radial-gradient(ellipse at 78% 18%,rgba(182,144,75,.36),transparent 38%),linear-gradient(120deg,#142b22 0%,#234b39 58%,#536d55 100%);background-size:cover;background-position:center}
+.company-profile-cover.has-cover{background-size:cover;background-position:center}
+.company-profile-hero-copy{max-width:700px;color:#fff;position:relative;z-index:1}
+.company-profile-kicker{display:inline-block;margin-bottom:12px;color:#e3c78d;font-size:10px;font-weight:800;letter-spacing:.18em}
+.company-profile-hero-copy h1{margin:0 0 9px;font-family:var(--font-serif);font-size:clamp(30px,4vw,48px);font-weight:600;line-height:1.08;letter-spacing:-.025em;color:#fff}
+.company-profile-hero-copy p{margin:0;color:rgba(255,255,255,.82);font-size:14px}
+.company-profile-hero-tags{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px}
+.company-profile-hero-tags>span:first-child{padding:6px 11px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-size:11px;font-weight:600}
+.company-profile-identity{display:flex;align-items:center;gap:17px;padding:20px 28px 22px}
+.company-profile-logo{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;overflow:hidden;margin-top:-48px;border:5px solid #fff;border-radius:24px;background:#f0eee7;color:var(--forest-deep);box-shadow:0 8px 22px rgba(20,43,34,.14)}
+.company-profile-logo img{width:100%;height:100%;object-fit:cover}
+.company-profile-identity-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.company-profile-identity-copy strong{font-family:var(--font-serif);font-size:18px;color:var(--ink-primary)}
+.company-profile-identity-copy small{font-size:12px;color:var(--ink-muted)}
+.company-profile-message{margin-left:auto;flex-shrink:0}
+.company-profile-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.company-profile-content .panel{min-width:0}
+.company-profile-about>p,.company-profile-gallery-panel>p{margin:0;color:var(--ink-secondary);font-size:14px;line-height:1.75;white-space:pre-line}
+.company-profile-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+.company-profile-detail-grid>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.company-profile-detail-grid span{font-size:11px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.company-profile-detail-grid strong{font-size:13px;color:var(--ink-primary);overflow-wrap:anywhere}
+.company-profile-detail-grid a{color:var(--forest-text);text-decoration:none}
+.company-profile-detail-grid a:hover{text-decoration:underline}
+.company-profile-gallery-panel{grid-column:1/-1}
+.company-profile-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.company-profile-gallery figure{margin:0;overflow:hidden;border-radius:16px;background:var(--bg-subtle)}
+.company-profile-gallery img{display:block;width:100%;height:190px;object-fit:cover}
+.company-profile-gallery figcaption{padding:9px 12px;color:var(--ink-secondary);font-size:12px}
+@media(max-width:700px){
+ .company-profile-toolbar{align-items:flex-start;flex-direction:column}
+ .company-profile-cover{min-height:250px;padding:26px 22px}
+ .company-profile-hero{border-radius:23px}
+ .company-profile-identity{align-items:flex-start;flex-wrap:wrap;padding:16px 18px 20px;gap:12px}
+ .company-profile-logo{width:66px;height:66px;flex-basis:66px;margin-top:-40px;border-radius:20px}
+ .company-profile-identity-copy{padding-top:2px;flex:1}
+ .company-profile-message{width:100%;margin:4px 0 0}
+ .company-profile-content{grid-template-columns:1fr}
+ .company-profile-gallery-panel{grid-column:auto}
+ .company-profile-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .company-profile-gallery img{height:145px}
+ .company-profile-detail-grid{gap:15px}
+}
