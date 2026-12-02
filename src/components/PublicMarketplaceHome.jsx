@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -7,7 +7,12 @@ import {
   Package,
   RefreshCw,
   Search,
+  X,
+  BadgeCheck,
+  MapPin,
 } from "lucide-react";
+import { supabase } from "../lib/supabase";
+import "./public-company-preview.css";
 
 const CATEGORIES = [
   ["equipment", "Equipment & machinery"],
@@ -32,6 +37,9 @@ const money = (amount, currency = "USD") => {
 const formatDate = (value) => (value ? new Date(value).toLocaleDateString() : "Not specified");
 const pad = (n) => String(n).padStart(2, "0");
 const label = (v, fallback) => (v || fallback).replaceAll("_", " ");
+const publicImage = (path) => path
+  ? supabase.storage.from("company-media").getPublicUrl(path).data.publicUrl
+  : "";
 
 function Empty({ title, children }) {
   return (
@@ -42,21 +50,26 @@ function Empty({ title, children }) {
   );
 }
 
-function CompanyCard({ company }) {
+function CompanyCard({ company, onView }) {
+  const coverUrl = publicImage(company.cover_path);
   return (
-    <article className="sx-card">
-      <div className="sx-card-top">
-        <span className="sx-card-icon"><Building2 size={16} /></span>
+    <article className="sx-card sx-company-card">
+      <div className="sx-company-image" style={coverUrl ? { backgroundImage: `linear-gradient(180deg, rgba(5,14,22,.02), rgba(5,14,22,.56)), url("${coverUrl}")` } : undefined}>
+        {!coverUrl && <Building2 size={30} />}
         <span className={`sx-status ${company.verification_status || "pending"}`}>
           {label(company.verification_status, "pending review")}
         </span>
       </div>
-      <h3>{companyName(company)}</h3>
-      <span className="sx-kicker">{label(company.business_type, "Mining business")}</span>
-      {company.description && <p>{company.description}</p>}
-      {(company.city || company.province) && (
-        <small>{[company.city, company.province].filter(Boolean).join(", ")}</small>
-      )}
+      <div className="sx-company-card-body">
+        <span className="sx-kicker">{label(company.business_type, "Mining business")}</span>
+        <h3>{companyName(company)}</h3>
+        <p>{company.description ? `${company.description.slice(0, 145)}${company.description.length > 145 ? "…" : ""}` : "Mining sector business profile."}</p>
+        <small className="sx-company-location"><MapPin size={13}/>{[company.city, company.province, company.country_code || "ZW"].filter(Boolean).join(", ")}</small>
+        <div className="sx-company-card-foot">
+          <span>{company.verification_status === "verified" ? <><BadgeCheck size={14}/> Verified business</> : "Company profile"}</span>
+          <button type="button" onClick={onView}>View <ArrowRight size={14}/></button>
+        </div>
+      </div>
     </article>
   );
 }
@@ -96,6 +109,45 @@ function RequestRow({ item }) {
   );
 }
 
+function CompanyPreview({ company, onClose, onSignIn, onSignUp }) {
+  if (!company) return null;
+  const coverUrl = publicImage(company.cover_path);
+  const shortDescription = company.description
+    ? `${company.description.slice(0, 220)}${company.description.length > 220 ? "…" : ""}`
+    : "This company has not published a public overview yet.";
+  return (
+    <div className="sx-company-preview-backdrop" role="presentation" onMouseDown={(event) => {
+      if (event.target === event.currentTarget) onClose();
+    }}>
+      <section className="sx-company-preview" role="dialog" aria-modal="true" aria-label={`${companyName(company)} public preview`}>
+        <button type="button" className="sx-company-preview-close" onClick={onClose} aria-label="Close preview"><X size={19}/></button>
+        <div className="sx-company-preview-cover" style={coverUrl ? { backgroundImage: `linear-gradient(90deg, rgba(7,18,29,.82), rgba(7,18,29,.22)), url("${coverUrl}")` } : undefined}>
+          {!coverUrl && <Building2 size={38}/>}
+          <span className={`sx-status ${company.verification_status || "pending"}`}>{label(company.verification_status, "pending review")}</span>
+        </div>
+        <div className="sx-company-preview-content">
+          <span className="sx-eyebrow">PUBLIC COMPANY PREVIEW</span>
+          <h2>{companyName(company)}</h2>
+          <p className="sx-company-preview-type">{label(company.business_type, "Mining business")}</p>
+          <p className="sx-company-preview-description">{shortDescription}</p>
+          <div className="sx-company-preview-facts">
+            <div><small>Operating location</small><strong>{[company.city, company.province, company.country_code || "ZW"].filter(Boolean).join(", ") || "Not specified"}</strong></div>
+            <div><small>Network status</small><strong>{label(company.verification_status, "pending review")}</strong></div>
+          </div>
+          <div className="sx-company-preview-locked">
+            <strong>Want to know more about this company?</strong>
+            <p>Sign in or create an OreConnect account to access member company profiles and start business conversations.</p>
+          </div>
+          <div className="sx-company-preview-actions">
+            <button type="button" className="sx-pill-dark" onClick={onSignIn}>Sign in</button>
+            <button type="button" className="sx-pill-gold" onClick={onSignUp}>Join OreConnect</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 export default function PublicMarketplaceHome({
   companies = [],
   listings = [],
@@ -108,6 +160,7 @@ export default function PublicMarketplaceHome({
   onSignUp = () => {},
   onRefresh = () => {},
 }) {
+  const [previewCompany, setPreviewCompany] = useState(null);
   const latest = listings[0] || null;
 
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -205,7 +258,6 @@ export default function PublicMarketplaceHome({
       </section>
 
       <main className="sx-main">
-        {/* SEARCH */}
         <section className="sx-search" id="discover">
           <div>
             <span className="sx-eyebrow">Discover</span>
@@ -214,126 +266,68 @@ export default function PublicMarketplaceHome({
           <div className="sx-search-controls">
             <label className="sx-input">
               <Search size={17} />
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Company, equipment, service or location"
-              />
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Company, equipment, service or location" />
             </label>
             <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} aria-label="Filter category">
               <option value="">All categories</option>
               {CATEGORIES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select>
-            <button type="button" className="sx-pill-dark" onClick={onRefresh}>
-              <Search size={15} /> Search
-            </button>
+            <button type="button" className="sx-pill-dark" onClick={onRefresh}><Search size={15} /> Search</button>
           </div>
         </section>
 
-        {/* CATEGORIES */}
         <section className="sx-section">
           <div className="sx-heading">
-            <div>
-              <span className="sx-eyebrow">Explore the industry</span>
-              <h2>Browse by category</h2>
-            </div>
+            <div><span className="sx-eyebrow">Explore the industry</span><h2>Browse by category</h2></div>
           </div>
           <div className="sx-cats">
             {CATEGORIES.map(([v, l], i) => (
-              <button
-                type="button"
-                key={v}
-                className={categoryFilter === v ? "selected" : ""}
-                onClick={() => selectCategory(categoryFilter === v ? "" : v)}
-              >
-                <small>{pad(i + 1)}</small>
-                <b>{l}</b>
-                <ArrowUpRight size={16} />
+              <button type="button" key={v} className={categoryFilter === v ? "selected" : ""} onClick={() => selectCategory(categoryFilter === v ? "" : v)}>
+                <small>{pad(i + 1)}</small><b>{l}</b><ArrowUpRight size={16} />
               </button>
             ))}
           </div>
         </section>
 
-        {/* DIRECTORY */}
         <section className="sx-section" id="directory">
           <div className="sx-heading">
-            <div>
-              <span className="sx-eyebrow">Business directory</span>
-              <h2>Mining companies</h2>
-            </div>
-            <button type="button" className="sx-link" onClick={onRefresh}>
-              Refresh <RefreshCw size={14} />
-            </button>
+            <div><span className="sx-eyebrow">Business directory</span><h2>Mining companies</h2></div>
+            <button type="button" className="sx-link" onClick={onRefresh}>Refresh <RefreshCw size={14} /></button>
           </div>
           <div className="sx-grid">
-            {companies.slice(0, 6).map((c) => <CompanyCard key={c.id} company={c} />)}
-            {companies.length === 0 && (
-              <Empty title="No verified companies found.">
-                No company profiles match your search yet. Register your business to establish its presence.
-              </Empty>
-            )}
+            {companies.slice(0, 6).map((c) => <CompanyCard key={c.id} company={c} onView={() => setPreviewCompany(c)} />)}
+            {companies.length === 0 && <Empty title="No companies found.">No company profiles match your search yet. Register your business to establish its presence.</Empty>}
           </div>
         </section>
 
-        {/* LISTINGS + RFQS */}
         <section className="sx-split">
           <div id="marketplace">
-            <div className="sx-heading">
-              <div>
-                <span className="sx-eyebrow"><Package size={13} /> Marketplace</span>
-                <h2>Latest listings</h2>
-              </div>
-            </div>
+            <div className="sx-heading"><div><span className="sx-eyebrow"><Package size={13} /> Marketplace</span><h2>Latest listings</h2></div></div>
             <div className="sx-stack">
               {listings.slice(0, 4).map((x) => <ListingRow key={x.id} item={x} />)}
-              {listings.length === 0 && (
-                <Empty title="No listings available yet.">
-                  Approved public listings will appear here when businesses publish them.
-                </Empty>
-              )}
+              {listings.length === 0 && <Empty title="No listings available yet.">Approved public listings will appear here when businesses publish them.</Empty>}
             </div>
           </div>
           <div id="procurement">
-            <div className="sx-heading">
-              <div>
-                <span className="sx-eyebrow"><ClipboardList size={13} /> Procurement</span>
-                <h2>Open requests</h2>
-              </div>
-            </div>
+            <div className="sx-heading"><div><span className="sx-eyebrow"><ClipboardList size={13} /> Procurement</span><h2>Open requests</h2></div></div>
             <div className="sx-stack">
               {rfqs.slice(0, 4).map((x) => <RequestRow key={x.id} item={x} />)}
-              {rfqs.length === 0 && (
-                <Empty title="No open requests at the moment.">
-                  Public requests for quotation will appear here as buyers publish them.
-                </Empty>
-              )}
+              {rfqs.length === 0 && <Empty title="No open requests at the moment.">Public requests for quotation will appear here as buyers publish them.</Empty>}
             </div>
           </div>
         </section>
 
-        {/* JOIN */}
         <section className="sx-join">
-          <div>
-            <span className="sx-eyebrow light">Join the network</span>
-            <h2>Make your business easier to find.</h2>
-            <p>Create a company profile, publish listings and respond to procurement requests across the mining sector.</p>
-          </div>
+          <div><span className="sx-eyebrow light">Join the network</span><h2>Make your business easier to find.</h2><p>Create a company profile, publish listings and respond to procurement requests across the mining sector.</p></div>
           <div className="sx-cta">
             <button type="button" className="sx-pill-gold" onClick={onSignUp}>Get started</button>
-            <button type="button" className="sx-round light" onClick={onSignUp} aria-label="Get started">
-              <ArrowRight size={18} />
-            </button>
+            <button type="button" className="sx-round light" onClick={onSignUp} aria-label="Get started"><ArrowRight size={18} /></button>
           </div>
         </section>
 
         <footer className="sx-footer">
-          <div className="sx-brand dark">
-            <img src="/oreconnect-logo.png" alt="" />
-            <span>OreConnect</span>
-          </div>
-          <small>
-            Company verification is subject to review. Payments and escrow are not currently processed.
-          </small>
+          <div className="sx-brand dark"><img src="/oreconnect-logo.png" alt="" /><span>OreConnect</span></div>
+          <small>Company verification is subject to review. Payments and escrow are not currently processed.</small>
           <nav className="sx-legal-links" aria-label="Legal">
             <a href="/legal/privacy.html">Privacy Policy</a>
             <a href="/legal/terms.html">Terms & Conditions</a>
@@ -341,6 +335,7 @@ export default function PublicMarketplaceHome({
           </nav>
         </footer>
       </main>
+      <CompanyPreview company={previewCompany} onClose={() => setPreviewCompany(null)} onSignIn={onSignIn} onSignUp={onSignUp}/>
     </div>
   );
 }
