@@ -1,0 +1,106 @@
+/* ==========================================================
+   OreConnect – Theme upgrade (background + typography)
+   Imported LAST in App.jsx so it overrides earlier styles.
+   ========================================================== */
+
+/* ---------- Font: Inter (clean, general-purpose) ---------- */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --ore-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Palette: graphite rock + mineral gold */
+  --ore-bg: #eef1f4;
+  --ore-bg-deep: #e3e8ed;
+  --ore-gold: #f2b51d;
+  --ore-gold-soft: rgba(242, 181, 29, 0.14);
+  --ore-slate: rgba(31, 45, 61, 0.07);
+  --ore-card: rgba(255, 255, 255, 0.86);
+  --ore-card-border: rgba(31, 45, 61, 0.08);
+  --ore-sidebar: #1b222b;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--ore-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+
+h1, h2, h3, h4,
+.panel-heading h2,
+.page-heading h1 {
+  font-family: var(--ore-font);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- Background: soft mineral glow + contour lines ---------- */
+body,
+.app-shell,
+.app-body,
+.main-content {
+  background-color: var(--ore-bg);
+}
+
+.main-content {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(900px 500px at 100% 0%, var(--ore-gold-soft), transparent 60%),
+    radial-gradient(800px 600px at 0% 100%, var(--ore-slate), transparent 60%),
+    linear-gradient(180deg, var(--ore-bg) 0%, var(--ore-bg-deep) 100%);
+  background-attachment: fixed;
+}
+
+/* Topographic contour pattern (evokes mining survey maps) */
+.main-content::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%231f2d3d' stroke-opacity='0.06' stroke-width='1.2'%3E%3Cpath d='M-50 120 C 100 60, 200 180, 350 110 S 600 60, 700 140'/%3E%3Cpath d='M-50 170 C 110 110, 210 230, 360 160 S 610 110, 700 190'/%3E%3Cpath d='M-50 220 C 120 160, 220 280, 370 210 S 620 160, 700 240'/%3E%3Cpath d='M-50 330 C 90 280, 230 400, 380 320 S 600 290, 700 360'/%3E%3Cpath d='M-50 380 C 100 330, 240 450, 390 370 S 610 340, 700 410'/%3E%3Cpath d='M-50 490 C 120 440, 220 560, 360 480 S 620 450, 700 520'/%3E%3Cpath d='M-50 540 C 130 490, 230 610, 370 530 S 630 500, 700 570'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 600px 600px;
+}
+
+/* Sidebar: deep graphite with a subtle gold edge */
+.sidebar {
+  background: linear-gradient(180deg, #1f2731 0%, var(--ore-sidebar) 100%);
+  border-right: 1px solid rgba(242, 181, 29, 0.12);
+}
+
+/* ---------- Cards sit cleanly on the new background ---------- */
+.panel,
+.welcome-panel,
+.sidebar-card {
+  background: var(--ore-card);
+  border: 1px solid var(--ore-card-border);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -12px rgba(16, 24, 40, 0.12);
+  backdrop-filter: blur(6px);
+}
+
+.sidebar-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.empty-state {
+  background: rgba(241, 244, 247, 0.8);
+  border-color: rgba(31, 45, 61, 0.14);
+}
