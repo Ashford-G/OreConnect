@@ -161,6 +161,13 @@ function App() {
         gallery: media.filter((item) => item.company_id === company.id),
         public_contact: contacts.find((contact) => contact.company_id === company.id) || null,
       })));
+
+      // Keep the signed-in Workspace's selected company in sync with the same
+      // canonical company record used by the public Directory.
+      setCompanies((current) => current.map((company) => {
+        const fresh = companiesData.find((item) => item.id === company.id);
+        return fresh ? { ...company, ...fresh, member_role: company.member_role } : company;
+      }));
     }
     if (!listingResult.error) setListings(listingResult.data || []);
     if (!rfqResult.error) setRfqs(rfqResult.data || []);
@@ -1755,6 +1762,7 @@ function Workspace({ session, profile, companies, activeCompany, quotes, orders,
       <Suspense fallback={<div className="loading-inline">Loading company tools…</div>}>
         <WorkspaceErrorBoundary section="Company management">
           <CompanyManagement
+            key={`${activeCompany?.id || "no-company"}-${activeCompany?.logo_path || ""}-${activeCompany?.cover_path || ""}`}
             company={activeCompany}
             session={session}
             onNotice={onNotice}

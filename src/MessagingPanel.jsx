@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { MessageCircle, Send, RefreshCw, MessageSquare, Bell } from "lucide-react";
+import { MessageCircle, Send, RefreshCw, MessageSquare, Bell, Pencil, Check, X } from "lucide-react";
 import { supabase } from "./lib/supabase";
+import "./oreconnect-message-edit.css";
 
 const label = (c) => c?.trading_name || c?.legal_name || "Mining company";
 const dateTime = (v) => v ? new Date(v).toLocaleString() : "";
@@ -13,6 +14,9 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
   const [unread, setUnread] = useState({});
   const [selected, setSelected] = useState("");
   const [draft, setDraft] = useState("");
+  const [editingMessageId, setEditingMessageId] = useState("");
+  const [editDraft, setEditDraft] = useState("");
+  const [savingEdit, setSavingEdit] = useState(false);
   const [loading, setLoading] = useState(false);
   const [starting, setStarting] = useState(false);
   const [directory, setDirectory] = useState([]);
@@ -58,7 +62,7 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
 
   const loadMessages = useCallback(async () => {
     if (!selected) { setMessages([]); return; }
-    const { data, error } = await supabase.from("messages").select("id,conversation_id,sender_id,sender_company_id,body,read_at,created_at")
+    const { data, error } = await supabase.from("messages").select("id,conversation_id,sender_id,sender_company_id,body,read_at,created_at,edited_at")
       .eq("conversation_id", selected).order("created_at", { ascending: true }).limit(300);
     if (error) { flash?.(error.message, "error"); return; }
     setMessages(data || []);
@@ -77,11 +81,14 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
     if (!activeCompany?.id) return undefined;
     const channel = supabase.channel(`oreconnect-company-inbox-${activeCompany.id}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "messages" }, (payload) => {
-        if (payload.eventType === "INSERT" && payload.new?.conversation_id === selected) {
+        if (payload.new?.conversation_id === selected && payload.eventType === "INSERT") {
           setMessages((current) => current.some((m) => m.id === payload.new.id) ? current : [...current, payload.new]);
           if (payload.new.sender_company_id !== activeCompany.id) {
             supabase.rpc("mark_company_conversation_read", { p_conversation_id: selected, p_company_id: activeCompany.id });
           }
+        }
+        if (payload.new?.conversation_id === selected && payload.eventType === "UPDATE") {
+          setMessages((current) => current.map((m) => m.id === payload.new.id ? { ...m, ...payload.new } : m));
         }
         loadConversations();
       }).subscribe();
@@ -115,6 +122,38 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
     setDraft(""); await loadMessages(); await loadConversations();
   };
 
+  const beginEdit = (message) => {
+    if (message.sender_id !== session?.user?.id) return;
+    setEditingMessageId(message.id);
+    setEditDraft(message.body || "");
+  };
+
+  const cancelEdit = () => {
+    setEditingMessageId("");
+    setEditDraft("");
+  };
+
+  const saveEdit = async (message) => {
+    const body = editDraft.trim();
+    if (!body || !message?.id || message.sender_id !== session?.user?.id) return;
+    if (body === message.body) return cancelEdit();
+    setSavingEdit(true);
+    const { data, error } = await supabase.from("messages")
+      .update({ body, edited_at: new Date().toISOString() })
+      .eq("id", message.id)
+      .eq("sender_id", session.user.id)
+      .select("id,conversation_id,sender_id,sender_company_id,body,read_at,created_at,edited_at")
+      .single();
+    setSavingEdit(false);
+    if (error) {
+      flash?.(error.message || "Unable to edit this message.", "error");
+      return;
+    }
+    setMessages((current) => current.map((item) => item.id === data.id ? data : item));
+    cancelEdit();
+    flash?.("Message updated.");
+  };
+
   if (!activeCompany) return null;
   const totalUnread = Object.values(unread).reduce((sum, n) => sum + n, 0);
   return <section className="panel ore-message-panel">
@@ -134,7 +173,19 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
         </button>;
       })}
     </aside><div className="ore-chat-thread">{!selected ? <div className="ore-chat-empty">Select a company conversation to view messages.</div> : <>
-      <div className="ore-chat-messages">{messages.length === 0 ? <p className="muted">No messages yet. Start the discussion below.</p> : messages.map((m) => <div key={m.id} className={m.sender_id === session?.user?.id ? "ore-message mine" : "ore-message"}><p>{m.body}</p><small>{m.sender_id === session?.user?.id ? "You" : "Company team"} · {dateTime(m.created_at)}</small></div>)}</div>
+      <div className="ore-chat-messages">{messages.length === 0 ? <p className="muted">No messages yet. Start the discussion below.</p> : messages.map((m) => <div key={m.id} className={m.sender_id === session?.user?.id ? "ore-message mine" : "ore-message"}>
+        {editingMessageId === m.id ? <>
+          <textarea className="ore-message-edit-input" value={editDraft} maxLength={5000} onChange={(e) => setEditDraft(e.target.value)} aria-label="Edit message" />
+          <div className="ore-message-edit-actions">
+            <button type="button" className="btn btn-primary btn-small" disabled={!editDraft.trim() || savingEdit} onClick={() => saveEdit(m)}><Check size={13}/>{savingEdit ? "Saving…" : "Save"}</button>
+            <button type="button" className="btn btn-secondary btn-small" disabled={savingEdit} onClick={cancelEdit}><X size={13}/> Cancel</button>
+          </div>
+        </> : <>
+          <p>{m.body}</p>
+          <small>{m.sender_id === session?.user?.id ? "You" : "Company team"} · {dateTime(m.created_at)}{m.edited_at ? " · Edited" : ""}</small>
+          {m.sender_id === session?.user?.id && <button type="button" className="ore-message-edit-button" onClick={() => beginEdit(m)} aria-label="Edit message"><Pencil size={12}/> Edit</button>}
+        </>}
+      </div>)}</div>
       <form className="ore-chat-compose" onSubmit={sendMessage}><input value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={5000} placeholder="Write a message…" aria-label="Message"/><button className="btn btn-primary btn-small" disabled={!draft.trim()}><Send size={15}/> Send</button></form>
     </>}</div></div>
     <p className="muted ore-message-note">Messages are visible to members of the participating companies. New messages appear in the inbox with an unread count. Do not send payment credentials or sensitive personal information.</p>

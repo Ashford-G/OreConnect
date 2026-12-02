@@ -1,0 +1,6 @@
+
+.ore-message-edit-button{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:3px 0;border:0;background:transparent;color:#64766a;font-size:10px;font-weight:700;cursor:pointer}
+.ore-message-edit-button:hover{text-decoration:underline}
+.ore-message-edit-input{display:block;width:100%;min-width:190px;min-height:76px;resize:vertical;border:1px solid var(--sx-border,#cbd5cc);border-radius:8px;padding:9px;background:#fff;color:#1c2922;font:inherit;font-size:13px}
+.ore-message-edit-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ore-message-edit-actions .btn{font-size:11px;padding:6px 9px}
