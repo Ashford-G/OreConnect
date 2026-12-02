@@ -22,7 +22,6 @@ import "./oreconnect-home.css";
 import "./oreconnect-design.css";
 import "./oreconnect-shipx.css";
 import "./oreconnect-typography.css";
-import "./oreconnect-theme.css"; /* New background + font upgrade (keep last) */
 
 const BUSINESS_TYPES = [
   ["mine_operator", "Mine operator"],
@@ -163,12 +162,6 @@ function App() {
         public_contact: contacts.find((contact) => contact.company_id === company.id) || null,
       })));
 
-      // Keep the signed-in Workspace's selected company in sync with the same
-      // canonical company record used by the public Directory.
-      setCompanies((current) => current.map((company) => {
-        const fresh = companiesData.find((item) => item.id === company.id);
-        return fresh ? { ...company, ...fresh, member_role: company.member_role } : company;
-      }));
     }
     if (!listingResult.error) setListings(listingResult.data || []);
     if (!rfqResult.error) setRfqs(rfqResult.data || []);
@@ -204,6 +197,48 @@ function App() {
       );
     }
   }, []);
+
+  // Refresh company records through the membership query, not the public
+  // Directory's latest-60 query. This guarantees every Workspace company is
+  // refreshed even when it is not currently in the public Directory results.
+  const refreshCompanyData = useCallback(async () => {
+    if (!session?.user?.id) return;
+    await loadPrivate(session.user.id);
+    await loadPublic();
+  }, [session?.user?.id, loadPrivate, loadPublic]);
+
+  // Keep Directory and Workspace synchronized whenever the canonical
+  // companies row changes (including cover_path/profile image changes).
+  const companyIdsKey = companies.map((company) => company.id).filter(Boolean).sort().join(',');
+  useEffect(() => {
+    if (!session?.user?.id || !companyIdsKey) return undefined;
+
+    const companyIds = companyIdsKey.split(',');
+    let channel = supabase.channel(`company-profile-sync-${session.user.id}`);
+
+    companyIds.forEach((companyId) => {
+      channel = channel.on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'companies', filter: `id=eq.${companyId}` },
+        (payload) => {
+          const updatedCompany = payload.new;
+          if (!updatedCompany?.id) return;
+
+          setCompanies((current) => current.map((company) =>
+            company.id === updatedCompany.id
+              ? { ...company, ...updatedCompany, member_role: company.member_role }
+              : company
+          ));
+          setDirectory((current) => current.map((company) =>
+            company.id === updatedCompany.id ? { ...company, ...updatedCompany } : company
+          ));
+        }
+      );
+    });
+
+    channel.subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [session?.user?.id, companyIdsKey]);
 
   const loadWorkspace = useCallback(async () => {
     if (!session?.user?.id) return;
@@ -981,7 +1016,7 @@ function App() {
                     onAddCompany={() => setShowCompany(true)}
                     onAcceptQuote={acceptQuote}
                     onNotice={(type, text) => flash(text, type)}
-                    onRefreshCompanies={() => Promise.all([loadPrivate(session?.user?.id), loadPublic()])}
+                    onRefreshCompanies={refreshCompanyData}
                     busy={busy}
                   />
                 </WorkspaceErrorBoundary>
