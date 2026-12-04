@@ -1,0 +1,15 @@
+import App from "./App.jsx";
+import PreviewShowcase from "./PreviewShowcase.jsx";
+import IndustrialBackground from "./IndustrialBackground.jsx";
+import { hasSupabaseConfig } from "./lib/supabase";
+import "./oreconnect-brand.css";
+import "./oreconnect-3d.css";
+
+export default function OreConnectApp() {
+  return (
+    <div className="oc3d-root antialiased">
+      <IndustrialBackground />
+      {hasSupabaseConfig ? <App /> : <PreviewShowcase />}
+    </div>
+  );
+}
