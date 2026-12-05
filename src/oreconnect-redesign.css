@@ -1,0 +1,101 @@
+
+/* OreConnect charcoal / white / gold redesign */
+:root {
+  --bg-ivory:#f5f5f3; --bg-surface:#ffffff; --bg-subtle:#f0efec; --bg-hover:#f7f4ec;
+  --ink-primary:#202124; --ink-secondary:#55565a; --ink-muted:#85858a;
+  --forest-deep:#202124; --forest-mid:#2b2c30; --forest-soft:#f4ead6; --forest-text:#8a682b;
+  --gold:#bd984e; --gold-hover:#a47f39; --gold-light:#e0c27d; --gold-soft:#f7f0e2;
+  --border:#e8e5df; --border-strong:#d6d1c7;
+  --shadow-sm:0 2px 8px rgba(26,26,26,.04); --shadow-md:0 12px 30px rgba(26,26,26,.07);
+  --shadow-lg:0 24px 60px rgba(26,26,26,.12);
+  --radius-sm:8px; --radius-md:12px; --radius-lg:18px;
+}
+body{background:#f4f4f2;color:#222328;font-family:Inter,"DM Sans",Arial,sans-serif}
+.app-shell{background:#f4f4f2;min-height:100vh}
+.topbar{background:#202124!important;color:#fff!important;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.brand,.brand span{color:#fff!important}.brand span span{color:#d2b36d!important}
+.brand-logo{object-fit:contain}
+.topbar .company-switch,.topbar .user-chip{background:#2d2e32!important;color:#f4f1e9!important;border:1px solid #44454a!important;border-radius:10px}
+.topbar .btn{border-radius:10px}
+.app-body{background:#f4f4f2}
+.sidebar{background:#202124!important;color:#d6d6d8!important;border-right:1px solid #34353a!important;box-shadow:5px 0 24px rgba(0,0,0,.04)}
+.sidebar-label{color:#a98b50!important;letter-spacing:.16em;font-size:10px;font-weight:800}
+.nav-link{color:#c8c8ca!important;border-radius:11px!important;margin:3px 10px;padding:12px 14px!important;transition:all .18s ease}
+.nav-link:hover{background:#303136!important;color:#fff!important}
+.nav-link.active{background:linear-gradient(100deg,#4a402d,#34302a)!important;color:#f2d99e!important;box-shadow:inset 3px 0 #c5a15b}
+.nav-link.active svg{color:#d6b56e}
+.sidebar-divider{border-color:#3b3c40!important}
+.sidebar-card{background:#2b2c30!important;border:1px solid #444044!important;border-radius:15px!important;color:#eee!important}
+.sidebar-card p,.sidebar-foot{color:#aaa!important}
+.sidebar-card svg{color:#d3b16b}
+.sidebar-card button{color:#e0c27d!important}
+.sidebar-logout{color:#e1c17e!important}
+.page{max-width:1480px;padding:34px clamp(18px,3vw,46px)!important}
+.page-heading,.page-header{margin-bottom:26px}
+.eyebrow,.page-heading .eyebrow{color:#9a783b!important;letter-spacing:.16em;font-weight:800}
+h1,h2,h3,h4{color:#242529;letter-spacing:-.025em}
+.page h1{font-size:clamp(28px,3vw,38px);font-weight:750}
+.page h2{font-weight:720}
+.panel,.card,.stat-card,.overview-card,.workspace-card,.directory-card,.listing-card,.rfq-card,.company-card,.dealbook-card,.subscription-card{background:#fff!important;border:1px solid #e9e6df!important;border-radius:17px!important;box-shadow:0 8px 26px rgba(28,28,30,.045)!important}
+.panel{padding:24px!important}
+.panel-heading{border-bottom:1px solid #eeeae2;padding-bottom:17px;margin-bottom:20px}
+.btn{border-radius:10px!important;font-weight:700;transition:transform .16s ease,box-shadow .16s ease}
+.btn-primary{background:#252629!important;border:1px solid #252629!important;color:#fff!important;box-shadow:0 5px 12px rgba(0,0,0,.12)}
+.btn-primary:hover{background:#3a3834!important;transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,.16)}
+.btn-secondary{background:#fff!important;color:#393a3d!important;border:1px solid #dedbd3!important}
+.btn-secondary:hover{background:#f7f2e8!important;border-color:#c9aa69!important}
+input,select,textarea{border-radius:10px!important;border-color:#dedbd4!important;background:#fff!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(189,152,78,.16)!important;border-color:#bd984e!important}
+.table-wrap,.data-table{border-radius:13px;overflow:hidden}
+table thead th{background:#f5f2eb!important;color:#625b4d!important}
+.badge,.status-badge{border-radius:999px!important}
+.sidebar-backdrop{background:rgba(0,0,0,.48)!important}
+.notice{border-radius:12px}
+.modal-card,.modal-content{border-radius:20px!important;box-shadow:0 24px 80px rgba(0,0,0,.22)!important}
+@media(max-width:800px){
+ .sidebar{box-shadow:12px 0 36px rgba(0,0,0,.22)!important}
+ .page{padding:22px 15px!important}
+ .panel{padding:17px!important}
+ .topbar{padding-inline:14px!important}
+}
+
+/* Messages: inbox-first workspace */
+.ore-message-redesign{padding:0!important;overflow:hidden}
+.ore-mail-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:26px 28px 22px;border-bottom:1px solid #eeeae2}
+.ore-mail-heading h2{display:flex;align-items:center;gap:10px;margin:7px 0 4px;font-size:27px}
+.ore-mail-heading h2 svg{color:#b18d4a}
+.ore-mail-heading p{margin:0;color:#77777b;font-size:13px}
+.ore-mail-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ore-mail-folders{display:flex;gap:6px;padding:12px 24px;border-bottom:1px solid #eeeae2;background:#fbfaf8;overflow-x:auto}
+.ore-mail-folders button{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:0;background:transparent;padding:10px 13px;border-radius:9px;color:#737378;font-weight:700;cursor:pointer}
+.ore-mail-folders button.active{background:#292a2e;color:#e2c47f}
+.ore-mail-folders b{font-size:10px;background:#bd984e;color:#fff;padding:2px 6px;border-radius:20px}
+.ore-new-message{margin:18px 24px 0;padding:18px;background:#f7f5f0;border:1px solid #e8e1d4;border-radius:13px}
+.ore-new-message>strong{grid-column:1/-1;color:#333}
+.ore-message-redesign .ore-chat-layout{padding:20px 24px 18px;gap:18px}
+.ore-message-redesign .ore-chat-list{background:#faf9f7;border:1px solid #eeeae2;border-radius:13px;padding:8px}
+.ore-message-redesign .ore-chat-item{position:relative;border:1px solid transparent;border-radius:10px;padding:14px 64px 14px 14px;margin:3px 0;background:transparent}
+.ore-message-redesign .ore-chat-item:hover{background:#f2eee6}
+.ore-message-redesign .ore-chat-item.active{background:#fff;border-color:#d9c69d;box-shadow:0 4px 14px rgba(50,40,20,.06)}
+.ore-message-redesign .ore-chat-item strong{color:#28292d}
+.ore-message-redesign .ore-chat-item small{color:#888}
+.ore-conversation-actions{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;gap:8px;color:#a18a5e}
+.ore-conversation-actions span{display:inline-flex;padding:4px;cursor:pointer;border-radius:6px}
+.ore-conversation-actions span:hover{background:#eee6d7;color:#755a2c}
+.ore-message-redesign .ore-chat-thread{border:1px solid #eeeae2;border-radius:13px;background:#fff;min-height:440px}
+.ore-message-redesign .ore-chat-messages{padding:20px;background:#fcfbf9}
+.ore-message-redesign .ore-message{border-radius:13px;border:1px solid #ece8e0;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.025)}
+.ore-message-redesign .ore-message.mine{background:#f5efe2;border-color:#e8dcc2}
+.ore-message-redesign .ore-chat-compose{padding:14px;border-top:1px solid #eeeae2;background:#fff}
+.ore-message-redesign .ore-message-note{padding:0 25px 20px}
+.ore-message-redesign .ore-unread-total{display:inline-flex;align-items:center;gap:5px;color:#8b6c35;background:#f6f0e4;border-radius:30px;padding:7px 10px;font-size:11px;font-weight:800}
+@media(max-width:760px){
+ .ore-mail-heading{align-items:flex-start;flex-direction:column;padding:20px 17px}
+ .ore-mail-actions{width:100%}
+ .ore-mail-actions .btn{flex:1;justify-content:center}
+ .ore-mail-folders{padding:10px 12px}
+ .ore-message-redesign .ore-chat-layout{padding:12px;grid-template-columns:1fr}
+ .ore-message-redesign .ore-chat-list{max-height:230px;overflow:auto}
+ .ore-message-redesign .ore-chat-thread{min-height:360px}
+ .ore-new-message{margin:12px;padding:14px}
+}

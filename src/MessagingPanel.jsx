@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { MessageCircle, Send, RefreshCw, MessageSquare, Bell, Pencil, Check, X } from "lucide-react";
+import { MessageCircle, Send, RefreshCw, MessageSquare, Bell, Pencil, Check, X, Star, Archive, Inbox, MailPlus } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import "./oreconnect-message-edit.css";
 
@@ -11,6 +11,7 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
   const [conversations, setConversations] = useState([]);
   const [partners, setPartners] = useState({});
   const [messages, setMessages] = useState([]);
+  const [sentConversationIds, setSentConversationIds] = useState([]);
   const [unread, setUnread] = useState({});
   const [selected, setSelected] = useState("");
   const [draft, setDraft] = useState("");
@@ -22,6 +23,20 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
   const [directory, setDirectory] = useState([]);
   const [partnerRole, setPartnerRole] = useState("supplier");
   const [partnerId, setPartnerId] = useState("");
+  const [folder, setFolder] = useState("inbox");
+  const [showNewMessage, setShowNewMessage] = useState(false);
+  const storageKey = `oreconnect-message-folders-${session?.user?.id || "guest"}-${activeCompany?.id || "none"}`;
+  const [folderMarks, setFolderMarks] = useState({});
+  useEffect(() => {
+    try { setFolderMarks(JSON.parse(localStorage.getItem(storageKey) || "{}")); }
+    catch { setFolderMarks({}); }
+  }, [storageKey]);
+  useEffect(() => {
+    try { localStorage.setItem(storageKey, JSON.stringify(folderMarks)); } catch {}
+  }, [storageKey, folderMarks]);
+  const toggleMark = (id, key) => setFolderMarks((current) => ({
+    ...current, [id]: { ...(current[id] || {}), [key]: !current[id]?.[key] }
+  }));
 
   const companyMap = useMemo(() => Object.fromEntries(companies.map((c) => [c.id, c])), [companies]);
   const partnerOptions = useMemo(() => directory.filter((c) => c.id !== activeCompany?.id && (partnerRole === "buyer" ? c.business_type === "buyer_offtaker" : supplierTypes.includes(c.business_type))), [directory, activeCompany?.id, partnerRole]);
@@ -35,6 +50,11 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
       if (error) throw error;
       const rows = data || [];
       setConversations(rows);
+      if (rows.length) {
+        const sentResult = await supabase.from("messages").select("conversation_id")
+          .eq("sender_company_id", activeCompany.id).in("conversation_id", rows.map((row) => row.id));
+        if (!sentResult.error) setSentConversationIds([...new Set((sentResult.data || []).map((row) => row.conversation_id))]);
+      } else setSentConversationIds([]);
       const ids = [...new Set(rows.map((c) => c.company_one_id === activeCompany.id ? c.company_two_id : c.company_one_id))];
       if (ids.length) {
         const result = await supabase.from("companies").select("id,legal_name,trading_name,business_type,city,verification_status").in("id", ids);
@@ -156,20 +176,35 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
 
   if (!activeCompany) return null;
   const totalUnread = Object.values(unread).reduce((sum, n) => sum + n, 0);
-  return <section className="panel ore-message-panel">
-    <div className="panel-heading"><div><span className="eyebrow">BUYER–SUPPLIER COMMUNICATION</span><h2><MessageCircle size={19}/> Messages {totalUnread > 0 && <span className="ore-unread-total"><Bell size={13}/> {totalUnread} unread</span>}</h2></div>
-      <button type="button" className="btn btn-secondary btn-small" onClick={() => { loadConversations(); loadDirectory(); }} disabled={loading}><RefreshCw size={14}/> Refresh</button></div>
-    <form className="ore-start-chat" onSubmit={startConversation}>
+  const visibleConversations = conversations.filter((c) => {
+    const marks = folderMarks[c.id] || {};
+    if (folder === "archived") return !!marks.archived;
+    if (folder === "starred") return !!marks.starred && !marks.archived;
+    if (folder === "sent") return !marks.archived && sentConversationIds.includes(c.id);
+    return !marks.archived;
+  });
+  return <section className="panel ore-message-panel ore-message-redesign">
+    <div className="ore-mail-heading"><div><span className="eyebrow">ORECONNECT WORKSPACE</span><h2><MessageCircle size={21}/> Messages</h2><p>Keep every buyer, supplier and partner conversation in one place.</p></div>
+      <div className="ore-mail-actions"><span className="ore-unread-total"><Bell size={13}/> {totalUnread} unread</span><button type="button" className="btn btn-secondary btn-small" onClick={() => { loadConversations(); loadDirectory(); }} disabled={loading}><RefreshCw size={14}/> Refresh</button><button type="button" className="btn btn-primary btn-small" onClick={() => setShowNewMessage((v) => !v)}><MailPlus size={15}/> New message</button></div></div>
+    <nav className="ore-mail-folders" aria-label="Message folders">
+      {[["inbox","Inbox",Inbox],["sent","Sent",Send],["archived","Archived",Archive],["starred","Starred",Star]].map(([id,title,Icon]) => <button type="button" key={id} className={folder===id?"active":""} onClick={()=>setFolder(id)}><Icon size={15}/>{title}{id==="inbox"&&totalUnread>0?<b>{totalUnread}</b>:null}</button>)}
+    </nav>
+    {showNewMessage && <form className="ore-start-chat ore-new-message" onSubmit={startConversation}>
+      <strong>Start a new conversation</strong>
       <label>Company type<select value={partnerRole} onChange={(e) => setPartnerRole(e.target.value)}><option value="supplier">Suppliers & service providers</option><option value="buyer">Buyers / offtakers</option></select></label>
       <label>Company<select value={partnerId} onChange={(e) => setPartnerId(e.target.value)}><option value="">Choose buyer or supplier</option>{partnerOptions.map((p) => <option key={p.id} value={p.id}>{label(p)}{p.city ? ` · ${p.city}` : ""}</option>)}</select></label>
       <button className="btn btn-primary btn-small" disabled={starting || !partnerId}><MessageSquare size={14}/>{starting ? "Opening…" : "Open conversation"}</button>
-    </form>
+    </form>}
     <div className="ore-chat-layout"><aside className="ore-chat-list">
-      {conversations.length === 0 ? <p className="muted">No conversations yet. Choose a buyer or supplier above to start one.</p> : conversations.map((c) => {
+      {visibleConversations.length === 0 ? <p className="muted">{folder==="archived"?"No archived conversations.":"Nothing in this folder yet."}</p> : visibleConversations.map((c) => {
         const otherId = c.company_one_id === activeCompany.id ? c.company_two_id : c.company_one_id;
         const count = unread[c.id] || 0;
         return <button type="button" key={c.id} className={selected === c.id ? "ore-chat-item active" : "ore-chat-item"} onClick={() => setSelected(c.id)}>
           <strong>{label(partners[otherId] || companyMap[otherId])}</strong><small>{count > 0 ? `${count} unread message${count === 1 ? "" : "s"}` : "Business conversation"} · {c.id.slice(0, 8)}</small>{count > 0 && <span className="ore-unread-badge">{count}</span>}
+          <span className="ore-conversation-actions">
+            <span role="button" tabIndex={0} aria-label="Star conversation" onClick={(e)=>{e.stopPropagation();toggleMark(c.id,"starred")}} onKeyDown={(e)=>{if(e.key==="Enter"){e.stopPropagation();toggleMark(c.id,"starred")}}}><Star size={14} fill={folderMarks[c.id]?.starred?"currentColor":"none"}/></span>
+            <span role="button" tabIndex={0} aria-label={folderMarks[c.id]?.archived ? "Restore conversation to inbox" : "Archive conversation"} onClick={(e)=>{e.stopPropagation();toggleMark(c.id,"archived");if(selected===c.id)setSelected("")}} onKeyDown={(e)=>{if(e.key==="Enter"){e.stopPropagation();toggleMark(c.id,"archived");if(selected===c.id)setSelected("")}}}><Archive size={14}/></span>
+          </span>
         </button>;
       })}
     </aside><div className="ore-chat-thread">{!selected ? <div className="ore-chat-empty">Select a company conversation to view messages.</div> : <>
