@@ -1,0 +1,92 @@
+/*
+ * OreConnect global dark-surface text contrast correction.
+ * Only muted/grey text on dark surfaces is changed to white.
+ * Light cards, forms, tables, badges, and their dark text are intentionally preserved.
+ */
+
+/* Authenticated navigation and dark utility surfaces */
+.app-shell.authenticated .topbar,
+.app-shell.authenticated .sidebar,
+.app-shell.authenticated .mobile-brand-row,
+.app-shell.authenticated .sidebar-card,
+.app-shell.authenticated .sidebar-foot,
+.app-shell.authenticated .oc-public-header,
+.app-shell.authenticated .oc-public-header-inner {
+  color: #fff !important;
+}
+.app-shell.authenticated .topbar :is(p, span, small, label, strong, b, em, a, button, h1, h2, h3, h4, h5, h6),
+.app-shell.authenticated .sidebar :is(p, span, small, label, strong, b, em, a, button, h1, h2, h3, h4, h5, h6),
+.app-shell.authenticated .mobile-brand-row :is(p, span, small, label, strong, b, em, a, button, h1, h2, h3, h4, h5, h6),
+.app-shell.authenticated .sidebar-card :is(p, span, small, label, strong, b, em, a, button, h1, h2, h3, h4, h5, h6),
+.app-shell.authenticated .sidebar-foot :is(p, span, small, label, strong, b, em, a, button, h1, h2, h3, h4, h5, h6) {
+  color: #fff !important;
+}
+
+/* Keep brand gold and selected navigation accents intact */
+.app-shell.authenticated .sidebar .active,
+.app-shell.authenticated .sidebar .active *,
+.app-shell.authenticated .nav-link.active,
+.app-shell.authenticated .nav-link.active *,
+.app-shell.authenticated .sidebar-card button,
+.app-shell.authenticated .sidebar-card button *,
+.app-shell.authenticated .brand > span:last-child span {
+  color: #FFC93C !important;
+}
+.app-shell.authenticated .nav-link.active,
+.app-shell.authenticated .nav-link.active * {
+  color: #282D31 !important;
+}
+.app-shell.authenticated .nav-link.active svg {
+  color: #282D31 !important;
+}
+
+/* Dark hero/banner sections used across workspace features */
+.app-shell.authenticated :is(.welcome-panel, .company-profile-cover, .company-banner,
+  .company-banner-copy, .sa-head, .public-cta, .oc-hero-new, .sx-hero,
+  .oc-public-footer, .sx-footer, .cookie-banner, .cookie-consent) {
+  color: #fff !important;
+}
+.app-shell.authenticated :is(.welcome-panel, .company-profile-cover, .company-banner,
+  .company-banner-copy, .sa-head, .public-cta, .oc-hero-new, .sx-hero,
+  .oc-public-footer, .sx-footer, .cookie-banner, .cookie-consent)
+  :is(h1, h2, h3, h4, h5, h6, p, span, small, label, strong, b, em, li, a, div) {
+  color: #fff !important;
+}
+
+/* Restore intentional gold accents inside dark hero sections */
+.app-shell.authenticated :is(.welcome-panel, .company-profile-cover, .company-banner,
+  .company-banner-copy, .sa-head, .public-cta, .oc-hero-new, .sx-hero,
+  .oc-public-footer, .sx-footer, .cookie-banner, .cookie-consent)
+  :is(.eyebrow, .sa-eyebrow, .oc-overline, em, .gold, .text-gold) {
+  color: #FFC93C !important;
+}
+
+/* Preserve button label contrast inside dark hero sections */
+.app-shell.authenticated :is(.welcome-panel, .company-profile-cover, .company-banner,
+  .company-banner-copy, .sa-head, .public-cta, .oc-hero-new, .sx-hero,
+  .oc-public-footer, .sx-footer, .cookie-banner, .cookie-consent)
+  :is(.btn-primary, .cm-btn.primary, .cg-btn.primary, button[type="submit"]) {
+  color: #282D31 !important;
+}
+
+/* Company cover captions and metadata sit over the dark cover image */
+.app-shell.authenticated .cm-cover,
+.app-shell.authenticated .cm-cover :is(h1, h2, h3, p, span, small, label, strong, b) {
+  color: #fff !important;
+}
+.app-shell.authenticated .cm-cover :is(.eyebrow, .gold, .text-gold) {
+  color: #FFC93C !important;
+}
+
+/* Messaging panel: only the dark conversation header/composer surfaces */
+.app-shell.authenticated :is(.message-panel-header, .conversation-header,
+  .message-composer, .messaging-header, .ore-message-header) {
+  color: #fff !important;
+}
+.app-shell.authenticated :is(.message-panel-header, .conversation-header,
+  .messaging-header, .ore-message-header)
+  :is(h1, h2, h3, p, span, small, label, strong, b, a) {
+  color: #fff !important;
+}
+
+/* Keep text on light cards, white modals, forms, tables and status chips unchanged. */
