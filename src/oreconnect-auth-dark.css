@@ -86,3 +86,119 @@
 @media(max-width:900px){.app-shell.authenticated .ore-chat-layout{grid-template-columns:minmax(220px,40%) minmax(0,1fr)}}
 @media(max-width:680px){.app-shell.authenticated .main-content{padding:14px!important}.app-shell.authenticated .ore-chat-layout{grid-template-columns:1fr;min-height:0}.app-shell.authenticated .ore-chat-list{border-right:0;border-bottom:1px solid var(--line);max-height:340px;overflow:auto}.app-shell.authenticated .ore-chat-thread{min-height:440px}.app-shell.authenticated .ore-chat-messages{min-height:280px;padding:14px}.app-shell.authenticated .ore-message{max-width:90%}.app-shell.authenticated .ore-start-chat{grid-template-columns:1fr}.app-shell.authenticated .ore-mail-actions{width:100%}.app-shell.authenticated .ore-mail-actions .btn{flex:1;justify-content:center}.app-shell.authenticated .ore-thread-heading{padding:12px}.app-shell.authenticated .ore-thread-heading .ore-thread-secure{display:none}}
 @media(prefers-reduced-motion:reduce){.app-shell.authenticated *,.app-shell.authenticated *:before,.app-shell.authenticated *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* Contrast correction: replace pale/white workspace surfaces with readable dark slate. */
+.app-shell.authenticated{
+  --bg-surface:#20282c;
+  --bg-subtle:#2b3439;
+  --bg-hover:#303a3f;
+  --ink-primary:#f5f7f7;
+  --ink-secondary:#d0d8db;
+  --ink-muted:#aab5ba;
+  --border:#3b464b;
+  --border-strong:#536067;
+  --forest-soft:#2d373b;
+  --forest-text:#e7ecee;
+  --sx-paper:#20282c;
+  --sx-ivory:#20282c;
+  --sx-line:#3b464b;
+  --sx-muted:#aab5ba;
+}
+
+/* Main overview cards, including the Active Company banner shown in the screenshot. */
+.app-shell.authenticated .company-banner,
+.app-shell.authenticated .welcome-panel,
+.app-shell.authenticated .metric-card,
+.app-shell.authenticated .action-card,
+.app-shell.authenticated .metric-icon,
+.app-shell.authenticated .welcome-icon,
+.app-shell.authenticated .company-avatar{
+  background:#20282c!important;
+  color:#f5f7f7!important;
+  border-color:#3b464b!important;
+  box-shadow:none!important;
+}
+.app-shell.authenticated .company-banner-copy h2,
+.app-shell.authenticated .welcome-panel h2,
+.app-shell.authenticated .metric-card strong,
+.app-shell.authenticated .action-card strong{
+  color:#f7f8f8!important;
+}
+.app-shell.authenticated .company-banner-copy p,
+.app-shell.authenticated .welcome-panel p,
+.app-shell.authenticated .metric-card span,
+.app-shell.authenticated .action-card p{
+  color:#c4ced2!important;
+}
+.app-shell.authenticated .metric-icon,
+.app-shell.authenticated .welcome-icon,
+.app-shell.authenticated .company-avatar,
+.app-shell.authenticated .action-icon{
+  background:#303a3f!important;
+  color:#f0c84f!important;
+}
+.app-shell.authenticated .status-pill{
+  background:#303a3f!important;
+  color:#f1f4f4!important;
+  border:1px solid #536067!important;
+}
+
+/* Remove the yellow glow/halo from selected and pressed navigation items. */
+.app-shell.authenticated .nav-link.active,
+.app-shell.authenticated .nav-link:active,
+.app-shell.authenticated .nav-link:focus,
+.app-shell.authenticated .nav-link:focus-visible{
+  background:#252e32!important;
+  color:#f4d36d!important;
+  border-color:#394449!important;
+  border-left:3px solid #d9b64c!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
+.app-shell.authenticated .nav-link:hover{
+  background:#252e32!important;
+  border-color:#394449!important;
+  box-shadow:none!important;
+}
+.app-shell.authenticated button:focus,
+.app-shell.authenticated button:focus-visible,
+.app-shell.authenticated a:focus,
+.app-shell.authenticated a:focus-visible{
+  outline:2px solid #7d898e!important;
+  outline-offset:2px!important;
+  box-shadow:none!important;
+}
+.app-shell.authenticated .action-card:hover{
+  background:#263035!important;
+  border-color:#66747a!important;
+  box-shadow:none!important;
+  transform:translateY(-1px);
+}
+
+/* Catch remaining common white utility surfaces in authenticated feature pages. */
+.app-shell.authenticated .main-content .table-wrap,
+.app-shell.authenticated .main-content .table-container,
+.app-shell.authenticated .main-content .empty-state,
+.app-shell.authenticated .main-content .filter-panel,
+.app-shell.authenticated .main-content .toolbar,
+.app-shell.authenticated .main-content .detail-card,
+.app-shell.authenticated .main-content .form-card,
+.app-shell.authenticated .main-content .summary-card,
+.app-shell.authenticated .main-content .tab-panel,
+.app-shell.authenticated .main-content .workspace-panel{
+  background:#20282c!important;
+  color:#f0f3f4!important;
+  border-color:#3b464b!important;
+}
+.app-shell.authenticated .main-content .table-wrap *,
+.app-shell.authenticated .main-content .table-container *,
+.app-shell.authenticated .main-content .empty-state *,
+.app-shell.authenticated .main-content .filter-panel *,
+.app-shell.authenticated .main-content .toolbar *,
+.app-shell.authenticated .main-content .detail-card *,
+.app-shell.authenticated .main-content .form-card *,
+.app-shell.authenticated .main-content .summary-card *,
+.app-shell.authenticated .main-content .tab-panel *,
+.app-shell.authenticated .main-content .workspace-panel *{
+  border-color:#3b464b;
+}
