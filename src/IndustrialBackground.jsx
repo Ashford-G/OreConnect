@@ -1,4 +1,3 @@
-
 function Gear({ size, teeth = 12, className, style }) {
   const r = 40, inner = 30, pts = [];
   for (let i = 0; i < teeth * 2; i++) {
@@ -16,9 +15,6 @@ function Gear({ size, teeth = 12, className, style }) {
 }
 
 export default function IndustrialBackground() {
-  return (
-    <div className="oc3d-bg" aria-hidden="true">
-
   return (
     <div className="oc3d-bg" aria-hidden="true">
       <div className="oc3d-floor" />
