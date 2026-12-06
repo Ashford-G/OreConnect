@@ -246,3 +246,62 @@
 .app-shell.authenticated .company-profile-hero,.app-shell.authenticated .company-profile-identity,.app-shell.authenticated .company-profile-content .panel{background:#1b2327!important;color:#e8edef!important;border-color:#3a454a!important;box-shadow:none!important}
 .app-shell.authenticated .company-profile-identity-copy strong,.app-shell.authenticated .company-profile-detail-grid strong,.app-shell.authenticated .company-profile-content h2{color:#fff!important}
 .app-shell.authenticated .company-profile-identity-copy small,.app-shell.authenticated .company-profile-detail-grid span,.app-shell.authenticated .company-profile-about>p,.app-shell.authenticated .company-profile-gallery-panel>p{color:#bdc8cc!important}
+
+
+/* Dealbook: replace every light table, metric, filter and dialog surface. */
+.oc3d-root .app-shell.authenticated .dealbook-page,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-metric,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-table-wrap,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-modal,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-entry-form,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-empty,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-filters label,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-filters select,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-status-edit select {
+  background:#1b2327!important;color:#e8edef!important;border-color:#3b464b!important;box-shadow:none!important;
+}
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-table{background:#1b2327!important;color:#e8edef!important}
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-table th{background:#293338!important;color:#f5f7f7!important;border-color:#3b464b!important}
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-table td{background:#1b2327!important;color:#dce4e7!important;border-color:#354147!important}
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-table tbody tr:hover td{background:#273238!important}
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-metric small,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-metric span,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-head p,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-empty{color:#bdc8cc!important}
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-metric strong,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-empty h2,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-modal h2,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-modal h3{color:#fff!important}
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-field span{color:#dce4e7!important}
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-field input,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-field select,
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-field textarea{background:#111719!important;color:#f5f7f7!important;border-color:#465258!important}
+.oc3d-root .app-shell.authenticated .dealbook-page .dealbook-status{background:#303a3f!important;color:#e8edef!important}
+
+/* Subscriptions: plans, billing stats, payment forms, history and empty states. */
+.oc3d-root .app-shell.authenticated .sub-center,
+.oc3d-root .app-shell.authenticated .sub-center .sub-stats>div,
+.oc3d-root .app-shell.authenticated .sub-center .sub-current>div,
+.oc3d-root .app-shell.authenticated .sub-center .sub-payment,
+.oc3d-root .app-shell.authenticated .sub-center .sub-plan,
+.oc3d-root .app-shell.authenticated .sub-center .sub-pay-form,
+.oc3d-root .app-shell.authenticated .sub-center .sub-empty{background:#1b2327!important;color:#e8edef!important;border-color:#3b464b!important;box-shadow:none!important}
+.oc3d-root .app-shell.authenticated .sub-center .sub-plan.featured{border-color:#b9943e!important;box-shadow:inset 0 0 0 1px #b9943e!important}
+.oc3d-root .app-shell.authenticated .sub-center :is(h2,h3,strong,b){color:#f5f7f7!important}
+.oc3d-root .app-shell.authenticated .sub-center :is(p,span,small,li,label){color:#bdc8cc!important}
+.oc3d-root .app-shell.authenticated .sub-center .sub-eyebrow,
+.oc3d-root .app-shell.authenticated .sub-center .sub-plan>span{color:#f4c542!important}
+.oc3d-root .app-shell.authenticated .sub-center :is(input,select,textarea){background:#111719!important;color:#f5f7f7!important;border-color:#465258!important}
+.oc3d-root .app-shell.authenticated .sub-center .sub-filters button,
+.oc3d-root .app-shell.authenticated .sub-center .sub-link{background:#252f34!important;color:#e8edef!important;border-color:#465258!important}
+.oc3d-root .app-shell.authenticated .sub-center .sub-filters button.selected{background:#3a3423!important;color:#f4d477!important;border-color:#b9943e!important}
+.oc3d-root .app-shell.authenticated .sub-center .sub-status{background:#303a3f!important;color:#e8edef!important}
+.oc3d-root .app-shell.authenticated .sub-center .sub-message{background:#3a3423!important;color:#f4d477!important}
+
+/* Company profile and verification: include nested grid cells and upload rows. */
+.oc3d-root .app-shell.authenticated .cm-shell :is(.cm-form-grid,.cm-upload-row,.cm-pending-invites,.cm-member-controls,.cm-photo-meta,.cm-actions){background:#202a2f!important;color:#e8edef!important;border-color:#3b464b!important}
+.oc3d-root .app-shell.authenticated .cm-shell .cm-form-grid>*,
+.oc3d-root .app-shell.authenticated .cm-shell .cm-pending-invites>div{background:#202a2f!important;color:#e8edef!important;border-color:#3b464b!important}
+.oc3d-root .app-shell.authenticated .cg-shell :is(.cg-doc-list,.cg-activity,.cg-review-fields,.cg-review-actions,.cg-payment-form,.cg-admin-payments){background:#202a2f!important;color:#e8edef!important;border-color:#3b464b!important}
+.oc3d-root .app-shell.authenticated .cg-shell .cg-admin-payments article,
+.oc3d-root .app-shell.authenticated .cg-shell .cg-review-fields>*{background:#202a2f!important;color:#e8edef!important;border-color:#3b464b!important}
