@@ -16,8 +16,8 @@ function Gear({ size, teeth = 12, className, style }) {
 }
 
 export default function IndustrialBackground() {
-  return () => window.removeEventListener("pointermove", move);
-  }, []);
+  return (
+    <div className="oc3d-bg" aria-hidden="true">
 
   return (
     <div className="oc3d-bg" aria-hidden="true">
