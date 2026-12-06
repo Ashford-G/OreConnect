@@ -1,7 +1,3 @@
-import { useEffect } from "react";
-
-const TILT = ".panel,.table-panel,.welcome-panel,.metric-card,.action-card,.listing-card,.rfq-card,.company-card,.company-row,.sx-card,.sx-feature-card,.sx-company-card,.oc-request-card,.oc-listing-card,.oc-company-card,.sidebar-card,.config-card,.modal-card,.empty-state,.ore-chat-item";
-
 function Gear({ size, teeth = 12, className, style }) {
   const r = 40, inner = 30, pts = [];
   for (let i = 0; i < teeth * 2; i++) {
@@ -19,31 +15,6 @@ function Gear({ size, teeth = 12, className, style }) {
 }
 
 export default function IndustrialBackground() {
-  useEffect(() => {
-    let current = null;
-    const move = (e) => {
-      const el = e.target?.closest?.(TILT);
-      if (current && current !== el) {
-        current.style.removeProperty("--rx");
-        current.style.removeProperty("--ry");
-        current.classList.remove("oc3d-active");
-      }
-      current = el || null;
-      if (!el) return;
-      const b = el.getBoundingClientRect();
-      const x = (e.clientX - b.left) / b.width - 0.5;
-      const y = (e.clientY - b.top) / b.height - 0.5;
-      const k = b.width > 600 ? 3 : 8;
-      el.classList.add("oc3d-active");
-      el.style.setProperty("--rx", `${(-y * k).toFixed(2)}deg`);
-      el.style.setProperty("--ry", `${(x * k).toFixed(2)}deg`);
-      el.style.setProperty("--mx", `${((x + 0.5) * 100).toFixed(1)}%`);
-      el.style.setProperty("--my", `${((y + 0.5) * 100).toFixed(1)}%`);
-    };
-    window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
-  }, []);
-
   return (
     <div className="oc3d-bg" aria-hidden="true">
       <div className="oc3d-floor" />

@@ -202,3 +202,47 @@
 .app-shell.authenticated .main-content .workspace-panel *{
   border-color:#3b464b;
 }
+
+
+/* December contrast correction: remove pointer halo and darken missed cards. */
+.oc3d-root .oc3d-active,.oc3d-root .oc3d-active:hover,.oc3d-root .oc3d-active:focus,.oc3d-root .oc3d-active:active{box-shadow:none!important;outline:none!important}
+.oc3d-root .oc3d-active::after{content:none!important;display:none!important}
+.app-shell.authenticated .nav-link.active{background:#252d31!important;color:#f4c542!important;border:1px solid #414a4f!important;box-shadow:inset 3px 0 #f4c542!important}
+.app-shell.authenticated .nav-link.active::before,.app-shell.authenticated .nav-link.active::after{box-shadow:none!important;filter:none!important}
+
+/* Overview: Active Company, metrics, quick actions and Your Companies rows. */
+.app-shell.authenticated .company-banner,.app-shell.authenticated .welcome-panel,.app-shell.authenticated .metric-card,.app-shell.authenticated .action-card,.app-shell.authenticated .company-row{background:#20282c!important;color:#f3f6f7!important;border:1px solid #3b464b!important;box-shadow:none!important}
+.app-shell.authenticated .company-banner *, .app-shell.authenticated .metric-card *, .app-shell.authenticated .action-card *, .app-shell.authenticated .company-row *{color:#e8edef!important}
+.app-shell.authenticated .company-banner .eyebrow,.app-shell.authenticated .metric-card .eyebrow,.app-shell.authenticated .action-card .eyebrow{color:#f4c542!important}
+.app-shell.authenticated .company-banner h2,.app-shell.authenticated .metric-card strong,.app-shell.authenticated .action-card strong,.app-shell.authenticated .company-row strong{color:#fff!important}
+.app-shell.authenticated .company-banner p,.app-shell.authenticated .metric-card span,.app-shell.authenticated .action-card p,.app-shell.authenticated .company-row p{color:#bdc8cc!important}
+.app-shell.authenticated .metric-card::before{background:#f4c542!important}
+.app-shell.authenticated .company-banner .company-avatar{background:#303a3f!important;color:#f4c542!important}
+
+/* Company profile management card and internal panels. */
+.app-shell.authenticated .cm-shell,.app-shell.authenticated .cm-shell .cm-profile-top,.app-shell.authenticated .cm-shell .cm-form,.app-shell.authenticated .cm-shell .cm-private-form,.app-shell.authenticated .cm-shell .cm-gallery-section,.app-shell.authenticated .cm-shell .cm-team-section,.app-shell.authenticated .cm-shell .cm-tabs,.app-shell.authenticated .cm-shell .cm-member-list,.app-shell.authenticated .cm-shell .cm-member,.app-shell.authenticated .cm-shell .cm-photo,.app-shell.authenticated .cm-shell .cm-invite-form,.app-shell.authenticated .cm-shell .cm-role-note,.app-shell.authenticated .cm-shell .cm-gallery-empty,.app-shell.authenticated .cm-shell .cm-empty{background:#1b2327!important;color:#e8edef!important;border-color:#3a454a!important;box-shadow:none!important}
+.app-shell.authenticated .cm-shell :is(h2,h3,h4,strong,b,label,p,span,small){color:#dce4e7}
+.app-shell.authenticated .cm-shell :is(.cm-profile-title strong,.cm-form-heading h3,.cm-pending-invites h4,.cm-role-note strong,.cm-member-info strong,.cm-photo-meta strong){color:#fff!important}
+.app-shell.authenticated .cm-shell :is(.cm-profile-title span,.cm-form-heading p,.cm-muted,.cm-member-info span,.cm-member-status,.cm-photo-meta){color:#b8c3c8!important}
+.app-shell.authenticated .cm-shell :is(input,select,textarea){background:#111719!important;color:#f5f7f7!important;border-color:#465258!important}
+.app-shell.authenticated .cm-shell :is(input,select,textarea)::placeholder{color:#9eaaae!important}
+.app-shell.authenticated .cm-shell .cm-file-pick,.app-shell.authenticated .cm-shell .cm-btn:not(.primary),.app-shell.authenticated .cm-shell .cm-image-action{background:#2a3439!important;color:#f1f4f5!important;border-color:#4a565c!important}
+.app-shell.authenticated .cm-shell .cm-cover{color:#fff!important}
+.app-shell.authenticated .cm-shell .cm-logo-wrap,.app-shell.authenticated .cm-shell .cm-member-avatar{background:#303a3f!important;color:#f4c542!important}
+
+/* Verification workflow: shell, tabs, upload, document and payment panels. */
+.app-shell.authenticated .cg-shell,.app-shell.authenticated .cg-shell .cg-tabs,.app-shell.authenticated .cg-shell .cg-content,.app-shell.authenticated .cg-shell .cg-step-note,.app-shell.authenticated .cg-shell .cg-payment-card,.app-shell.authenticated .cg-shell .cg-upload,.app-shell.authenticated .cg-shell .cg-doc,.app-shell.authenticated .cg-shell .cg-submit-row,.app-shell.authenticated .cg-shell .cg-admin-doc,.app-shell.authenticated .cg-shell .cg-admin-payments article,.app-shell.authenticated .cg-shell .cg-empty{background:#1b2327!important;color:#e8edef!important;border-color:#3a454a!important;box-shadow:none!important}
+.app-shell.authenticated .cg-shell :is(h2,h3,h4,strong,b,label,p,span,small){color:#dce4e7}
+.app-shell.authenticated .cg-shell :is(.cg-heading h3,.cg-payment-head strong,.cg-doc-info strong,.cg-admin-doc-head strong,.cg-activity-main strong,.cg-step-note strong){color:#fff!important}
+.app-shell.authenticated .cg-shell :is(.cg-heading p,.cg-doc-info span,.cg-doc-info small,.cg-payment-meta,.cg-submit-row span,.cg-activity-main span,.cg-activity-main small){color:#b8c3c8!important}
+.app-shell.authenticated .cg-shell :is(input,select,textarea){background:#111719!important;color:#f5f7f7!important;border-color:#465258!important}
+.app-shell.authenticated .cg-shell .cg-tabs button{color:#c5d0d4!important}
+.app-shell.authenticated .cg-shell .cg-tabs button.active{background:#303a3f!important;color:#f4c542!important}
+.app-shell.authenticated .cg-shell .cg-btn:not(.primary){background:#2a3439!important;color:#f1f4f5!important;border-color:#4a565c!important}
+.app-shell.authenticated .cg-shell .cg-btn.primary{background:#f4c542!important;color:#171a1b!important}
+.app-shell.authenticated .cg-shell .cg-btn.primary *{color:#171a1b!important}
+
+/* Company profile preview surfaces. */
+.app-shell.authenticated .company-profile-hero,.app-shell.authenticated .company-profile-identity,.app-shell.authenticated .company-profile-content .panel{background:#1b2327!important;color:#e8edef!important;border-color:#3a454a!important;box-shadow:none!important}
+.app-shell.authenticated .company-profile-identity-copy strong,.app-shell.authenticated .company-profile-detail-grid strong,.app-shell.authenticated .company-profile-content h2{color:#fff!important}
+.app-shell.authenticated .company-profile-identity-copy small,.app-shell.authenticated .company-profile-detail-grid span,.app-shell.authenticated .company-profile-about>p,.app-shell.authenticated .company-profile-gallery-panel>p{color:#bdc8cc!important}
