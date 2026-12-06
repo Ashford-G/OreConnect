@@ -1,0 +1,88 @@
+/* Authenticated workspace only: public landing and authentication stay untouched. */
+.app-shell.authenticated{--db:#111719;--panel:#1b2226;--raised:#252e32;--line:rgba(230,236,238,.13);--ink:#f5f7f7;--body:#d1d9dc;--muted:#aab5ba;--gold:#f4c542;background:var(--db)!important;color:var(--ink)!important;min-height:100vh;position:relative;z-index:1}
+.app-shell.authenticated,.app-shell.authenticated .app-body,.app-shell.authenticated .main-content{background:var(--db)!important;color:var(--ink)!important}
+.app-shell.authenticated .topbar{background:rgba(20,25,28,.97)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 10px 30px #0004!important;backdrop-filter:blur(16px)}
+.app-shell.authenticated .topbar *,.app-shell.authenticated .mobile-brand-row *{color:inherit}
+.app-shell.authenticated .brand{color:#fff!important;font-weight:800;letter-spacing:-.04em}
+.app-shell.authenticated .brand>span>span{color:var(--gold)!important}
+.app-shell.authenticated .company-switch,.app-shell.authenticated .user-chip{background:#252d31!important;color:#f5f7f7!important;border:1px solid var(--line)!important;border-radius:12px!important}
+.app-shell.authenticated .company-switch option{background:#202629;color:#fff}
+.app-shell.authenticated .sidebar{background:#171d20!important;color:var(--body)!important;border-right:1px solid var(--line)!important;box-shadow:12px 0 32px #0002!important}
+.app-shell.authenticated .sidebar-label{color:#d8b64d!important;font-size:10px;font-weight:800;letter-spacing:.16em}
+.app-shell.authenticated .nav-link{color:#cbd3d6!important;border:1px solid transparent;border-radius:12px!important;margin:4px 10px;padding:12px 14px!important}
+.app-shell.authenticated .nav-link:hover{background:#f4c54218!important;color:#fff!important;border-color:#f4c54226}
+.app-shell.authenticated .nav-link.active{background:linear-gradient(100deg,#f4c54228,#f4c5420d)!important;color:var(--gold)!important;border-color:#f4c54238!important;box-shadow:inset 3px 0 var(--gold)}
+.app-shell.authenticated .nav-link.active svg,.app-shell.authenticated .sidebar-card svg,.app-shell.authenticated .sidebar-card button,.app-shell.authenticated .sidebar-logout{color:var(--gold)!important}
+.app-shell.authenticated .sidebar-divider{border-color:var(--line)!important}
+.app-shell.authenticated .sidebar-card{background:linear-gradient(145deg,#252d31,#1d2427)!important;color:#f4f6f6!important;border:1px solid var(--line)!important;border-radius:16px!important}
+.app-shell.authenticated .sidebar-card p,.app-shell.authenticated .sidebar-foot{color:var(--muted)!important}
+.app-shell.authenticated .main-content{padding:clamp(16px,3vw,40px)!important}
+.app-shell.authenticated .mobile-brand-row{color:var(--muted)!important;border-bottom:1px solid var(--line)}
+.app-shell.authenticated .main-content h1,.app-shell.authenticated .main-content h2,.app-shell.authenticated .main-content h3,.app-shell.authenticated .main-content h4,.app-shell.authenticated .main-content h5,.app-shell.authenticated .main-content h6,.app-shell.authenticated .page-heading,.app-shell.authenticated .page-heading *,.app-shell.authenticated .panel-heading,.app-shell.authenticated .panel-heading *{color:#f7f8f8!important}
+.app-shell.authenticated .eyebrow,.app-shell.authenticated .page-heading .eyebrow{color:var(--gold)!important;letter-spacing:.14em;font-weight:800}
+.app-shell.authenticated .main-content p,.app-shell.authenticated .main-content label,.app-shell.authenticated .main-content li,.app-shell.authenticated .main-content td,.app-shell.authenticated .main-content th,.app-shell.authenticated .main-content .muted,.app-shell.authenticated .main-content small{color:var(--body)}
+.app-shell.authenticated .panel,.app-shell.authenticated .card,.app-shell.authenticated .stat-card,.app-shell.authenticated .overview-card,.app-shell.authenticated .workspace-card,.app-shell.authenticated .directory-card,.app-shell.authenticated .listing-card,.app-shell.authenticated .rfq-card,.app-shell.authenticated .company-card,.app-shell.authenticated .dealbook-card,.app-shell.authenticated .subscription-card,.app-shell.authenticated .modal,.app-shell.authenticated .modal-content{background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 14px 38px #0003!important}
+.app-shell.authenticated .panel-heading{border-bottom-color:var(--line)!important}
+.app-shell.authenticated input,.app-shell.authenticated select,.app-shell.authenticated textarea,.app-shell.authenticated .field,.app-shell.authenticated .search-box{background:#111719!important;color:#f5f7f7!important;border:1px solid #e6ecef30!important;border-radius:11px!important}
+.app-shell.authenticated input::placeholder,.app-shell.authenticated textarea::placeholder{color:#94a0a5!important;opacity:1}
+.app-shell.authenticated input:focus,.app-shell.authenticated select:focus,.app-shell.authenticated textarea:focus{outline:2px solid #f4c54255;border-color:var(--gold)!important}
+.app-shell.authenticated .btn-primary,.app-shell.authenticated button.btn-primary{background:var(--gold)!important;color:#171a1b!important;border:1px solid var(--gold)!important;font-weight:800!important;box-shadow:0 7px 20px #f4c54224}
+.app-shell.authenticated .btn-primary *,.app-shell.authenticated button.btn-primary *{color:#171a1b!important}
+.app-shell.authenticated .btn-secondary,.app-shell.authenticated button.btn-secondary{background:#252d31!important;color:#f0f3f3!important;border:1px solid var(--line)!important}
+.app-shell.authenticated .btn-secondary *{color:inherit!important}
+.app-shell.authenticated th{color:#f7f8f8!important;background:#252c30!important}
+.app-shell.authenticated td{border-color:var(--line)!important}
+.app-shell.authenticated .notice,.app-shell.authenticated .cm-invitation-banner{background:#222a2e!important;color:#f3f5f5!important;border:1px solid var(--line)!important;border-radius:14px!important}
+.app-shell.authenticated .notice *,.app-shell.authenticated .cm-invitation-banner *{color:inherit}
+.app-shell.authenticated .ore-message-panel{padding:clamp(15px,2.4vw,28px)!important;background:linear-gradient(145deg,#1b2226,#171d20)!important;border:1px solid var(--line)!important;border-radius:22px!important}
+.app-shell.authenticated .ore-mail-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.app-shell.authenticated .ore-mail-heading h2{display:flex;align-items:center;gap:10px;margin:6px 0 5px;color:#fff!important;font-size:clamp(25px,3vw,34px);letter-spacing:-.04em}
+.app-shell.authenticated .ore-mail-heading h2 svg{color:var(--gold)!important}
+.app-shell.authenticated .ore-mail-heading p{margin:0;color:#bac4c7!important}
+.app-shell.authenticated .ore-mail-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.app-shell.authenticated .ore-unread-total{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;color:#f5d77c;background:#f4c54217;border:1px solid #f4c54233;border-radius:99px;font-size:12px;font-weight:700}
+.app-shell.authenticated .ore-mail-folders{display:flex;gap:7px;overflow-x:auto;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.app-shell.authenticated .ore-mail-folders button{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 14px;color:#c2cbce;background:transparent;border:1px solid transparent;border-radius:11px;cursor:pointer}
+.app-shell.authenticated .ore-mail-folders button.active{color:var(--gold);background:#f4c54219;border-color:#f4c54238}
+.app-shell.authenticated .ore-mail-folders button b{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--gold);color:#171a1b!important;font-size:11px}
+.app-shell.authenticated .ore-start-chat{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:12px;padding:16px;margin:16px 0;background:#222a2e;border:1px solid var(--line);border-radius:15px}
+.app-shell.authenticated .ore-start-chat>strong{grid-column:1/-1;color:#fff!important}
+.app-shell.authenticated .ore-start-chat label{display:grid;gap:7px;color:#d4dcde!important;font-size:12px}
+.app-shell.authenticated .ore-chat-layout{display:grid;grid-template-columns:minmax(240px,34%) minmax(0,1fr);min-height:500px;margin-top:17px;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:#13191c}
+.app-shell.authenticated .ore-chat-list{min-width:0;padding:15px;background:#181f22;border-right:1px solid var(--line)}
+.app-shell.authenticated .ore-chat-list-heading{display:flex;justify-content:space-between;align-items:center;margin:1px 2px 12px;color:#f4f6f6;font-size:13px;font-weight:800}
+.app-shell.authenticated .ore-chat-list-heading span{display:grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:20px;background:#2a3337;color:#e4e9ea;font-size:11px}
+.app-shell.authenticated .ore-chat-search{display:flex!important;align-items:center;gap:9px;padding:0 11px;margin-bottom:12px;background:#101619!important;border:1px solid var(--line)!important;border-radius:11px!important;color:#9eaaae!important}
+.app-shell.authenticated .ore-chat-search input{width:100%;min-width:0;height:40px;padding:0;border:0!important;background:transparent!important;box-shadow:none!important;outline:none!important}
+.app-shell.authenticated .ore-chat-item{position:relative;display:block;width:100%;text-align:left;padding:13px 45px 13px 13px;margin:5px 0;border:1px solid transparent;border-radius:12px;background:transparent;color:#f3f5f5;cursor:pointer}
+.app-shell.authenticated .ore-chat-item:hover{background:#222a2e}
+.app-shell.authenticated .ore-chat-item.active{background:linear-gradient(100deg,#f4c54222,#f4c54209);border-color:#f4c54238;box-shadow:inset 3px 0 var(--gold)}
+.app-shell.authenticated .ore-chat-item strong{display:block;color:#f5f7f7!important;font-size:13px}
+.app-shell.authenticated .ore-chat-item small{display:block;margin-top:5px;color:#aab5b9!important;font-size:11px}
+.app-shell.authenticated .ore-unread-badge{position:absolute;right:12px;top:14px;display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:var(--gold);color:#151819;font-size:10px;font-weight:800}
+.app-shell.authenticated .ore-conversation-actions{position:absolute;right:10px;bottom:10px;display:flex;gap:8px;color:#9eaaae}
+.app-shell.authenticated .ore-conversation-actions span{cursor:pointer}
+.app-shell.authenticated .ore-conversation-actions span:hover{color:var(--gold)}
+.app-shell.authenticated .ore-chat-thread{display:flex;flex-direction:column;min-width:0;min-height:500px;background:#111719}
+.app-shell.authenticated .ore-thread-heading{display:flex;align-items:center;gap:12px;min-height:76px;padding:14px 18px;border-bottom:1px solid var(--line);background:#1a2124}
+.app-shell.authenticated .ore-thread-avatar{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#f4c542,#b88b17);color:#191c1d!important;font-size:17px;font-weight:900}
+.app-shell.authenticated .ore-thread-heading>div:nth-child(2){display:grid;gap:3px;min-width:0}
+.app-shell.authenticated .ore-thread-heading strong{color:#fff!important;font-size:14px}
+.app-shell.authenticated .ore-thread-heading span{color:#aeb9bd;font-size:11px}
+.app-shell.authenticated .ore-thread-heading .ore-thread-secure{margin-left:auto;padding:6px 9px;border-radius:99px;background:#f4c54217;color:#e8c75e;font-size:9px;font-weight:800;letter-spacing:.1em}
+.app-shell.authenticated .ore-chat-messages{flex:1;min-height:330px;max-height:590px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:20px}
+.app-shell.authenticated .ore-message{align-self:flex-start;max-width:min(78%,560px);padding:12px 14px;background:#252e32;border:1px solid var(--line);border-radius:14px 14px 14px 4px}
+.app-shell.authenticated .ore-message.mine{align-self:flex-end;background:#34301f;border-color:#f4c54238;border-radius:14px 14px 4px 14px}
+.app-shell.authenticated .ore-message p{margin:0;color:#f2f5f5!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.app-shell.authenticated .ore-message small{display:block;margin-top:8px;color:#aeb9bd!important;font-size:10px}
+.app-shell.authenticated .ore-message-edit-button{color:#f0cd68!important}
+.app-shell.authenticated .ore-chat-compose{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line);background:#1a2124}
+.app-shell.authenticated .ore-chat-compose input{flex:1;min-width:0}
+.app-shell.authenticated .ore-chat-empty{display:flex;flex:1;min-height:390px;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:25px;color:#aeb9bd;text-align:center}
+.app-shell.authenticated .ore-chat-empty svg{color:var(--gold)}
+.app-shell.authenticated .ore-chat-empty strong{color:#f4f6f6!important;font-size:16px}
+.app-shell.authenticated .ore-chat-empty span{color:#aeb9bd;font-size:12px}
+.app-shell.authenticated .ore-message-note{margin:15px 2px 0;color:#9eaaae!important;font-size:11px}
+@media(max-width:900px){.app-shell.authenticated .ore-chat-layout{grid-template-columns:minmax(220px,40%) minmax(0,1fr)}}
+@media(max-width:680px){.app-shell.authenticated .main-content{padding:14px!important}.app-shell.authenticated .ore-chat-layout{grid-template-columns:1fr;min-height:0}.app-shell.authenticated .ore-chat-list{border-right:0;border-bottom:1px solid var(--line);max-height:340px;overflow:auto}.app-shell.authenticated .ore-chat-thread{min-height:440px}.app-shell.authenticated .ore-chat-messages{min-height:280px;padding:14px}.app-shell.authenticated .ore-message{max-width:90%}.app-shell.authenticated .ore-start-chat{grid-template-columns:1fr}.app-shell.authenticated .ore-mail-actions{width:100%}.app-shell.authenticated .ore-mail-actions .btn{flex:1;justify-content:center}.app-shell.authenticated .ore-thread-heading{padding:12px}.app-shell.authenticated .ore-thread-heading .ore-thread-secure{display:none}}
+@media(prefers-reduced-motion:reduce){.app-shell.authenticated *,.app-shell.authenticated *:before,.app-shell.authenticated *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { MessageCircle, Send, RefreshCw, MessageSquare, Bell, Pencil, Check, X, Star, Archive, Inbox, MailPlus } from "lucide-react";
+import { MessageCircle, Send, RefreshCw, MessageSquare, Bell, Pencil, Check, X, Star, Archive, Inbox, MailPlus, Search } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import "./oreconnect-message-edit.css";
 
@@ -24,6 +24,7 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
   const [partnerRole, setPartnerRole] = useState("supplier");
   const [partnerId, setPartnerId] = useState("");
   const [folder, setFolder] = useState("inbox");
+  const [conversationSearch, setConversationSearch] = useState("");
   const [showNewMessage, setShowNewMessage] = useState(false);
   const storageKey = `oreconnect-message-folders-${session?.user?.id || "guest"}-${activeCompany?.id || "none"}`;
   const [folderMarks, setFolderMarks] = useState({});
@@ -178,11 +179,21 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
   const totalUnread = Object.values(unread).reduce((sum, n) => sum + n, 0);
   const visibleConversations = conversations.filter((c) => {
     const marks = folderMarks[c.id] || {};
-    if (folder === "archived") return !!marks.archived;
-    if (folder === "starred") return !!marks.starred && !marks.archived;
-    if (folder === "sent") return !marks.archived && sentConversationIds.includes(c.id);
-    return !marks.archived;
+    const inFolder = folder === "archived" ? !!marks.archived
+      : folder === "starred" ? !!marks.starred && !marks.archived
+      : folder === "sent" ? !marks.archived && sentConversationIds.includes(c.id)
+      : !marks.archived;
+    if (!inFolder) return false;
+    const otherId = c.company_one_id === activeCompany.id ? c.company_two_id : c.company_one_id;
+    const partner = partners[otherId] || companyMap[otherId];
+    const searchText = `${label(partner)} ${partner?.city || ""} ${partner?.business_type || ""}`.toLowerCase();
+    return !conversationSearch.trim() || searchText.includes(conversationSearch.trim().toLowerCase());
   });
+  const selectedConversation = conversations.find((c) => c.id === selected);
+  const selectedPartnerId = selectedConversation
+    ? (selectedConversation.company_one_id === activeCompany.id ? selectedConversation.company_two_id : selectedConversation.company_one_id)
+    : "";
+  const selectedPartner = selectedPartnerId ? (partners[selectedPartnerId] || companyMap[selectedPartnerId]) : null;
   return <section className="panel ore-message-panel ore-message-redesign">
     <div className="ore-mail-heading"><div><span className="eyebrow">ORECONNECT WORKSPACE</span><h2><MessageCircle size={21}/> Messages</h2><p>Keep every buyer, supplier and partner conversation in one place.</p></div>
       <div className="ore-mail-actions"><span className="ore-unread-total"><Bell size={13}/> {totalUnread} unread</span><button type="button" className="btn btn-secondary btn-small" onClick={() => { loadConversations(); loadDirectory(); }} disabled={loading}><RefreshCw size={14}/> Refresh</button><button type="button" className="btn btn-primary btn-small" onClick={() => setShowNewMessage((v) => !v)}><MailPlus size={15}/> New message</button></div></div>
@@ -196,6 +207,8 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
       <button className="btn btn-primary btn-small" disabled={starting || !partnerId}><MessageSquare size={14}/>{starting ? "Opening…" : "Open conversation"}</button>
     </form>}
     <div className="ore-chat-layout"><aside className="ore-chat-list">
+      <div className="ore-chat-list-heading"><strong>{folder === "inbox" ? "All conversations" : folder[0].toUpperCase() + folder.slice(1)}</strong><span>{visibleConversations.length}</span></div>
+      <label className="ore-chat-search"><Search size={15}/><input value={conversationSearch} onChange={(e) => setConversationSearch(e.target.value)} placeholder="Search conversations…" aria-label="Search conversations"/></label>
       {visibleConversations.length === 0 ? <p className="muted">{folder==="archived"?"No archived conversations.":"Nothing in this folder yet."}</p> : visibleConversations.map((c) => {
         const otherId = c.company_one_id === activeCompany.id ? c.company_two_id : c.company_one_id;
         const count = unread[c.id] || 0;
@@ -207,7 +220,8 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
           </span>
         </button>;
       })}
-    </aside><div className="ore-chat-thread">{!selected ? <div className="ore-chat-empty">Select a company conversation to view messages.</div> : <>
+    </aside><div className="ore-chat-thread">{!selected ? <div className="ore-chat-empty"><MessageCircle size={30}/><strong>Select a conversation</strong><span>Choose a company from your inbox to view the discussion.</span></div> : <>
+      <div className="ore-thread-heading"><div className="ore-thread-avatar">{(label(selectedPartner).trim().charAt(0) || "O").toUpperCase()}</div><div><strong>{label(selectedPartner)}</strong><span>{selectedPartner?.city || "OreConnect business connection"} · Company conversation</span></div><span className="ore-thread-secure">BUSINESS CHAT</span></div>
       <div className="ore-chat-messages">{messages.length === 0 ? <p className="muted">No messages yet. Start the discussion below.</p> : messages.map((m) => <div key={m.id} className={m.sender_id === session?.user?.id ? "ore-message mine" : "ore-message"}>
         {editingMessageId === m.id ? <>
           <textarea className="ore-message-edit-input" value={editDraft} maxLength={5000} onChange={(e) => setEditDraft(e.target.value)} aria-label="Edit message" />

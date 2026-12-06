@@ -4,6 +4,7 @@ import IndustrialBackground from "./IndustrialBackground.jsx";
 import { hasSupabaseConfig } from "./lib/supabase";
 import "./oreconnect-brand.css";
 import "./oreconnect-3d.css";
+import "./oreconnect-auth-dark.css";
 
 export default function OreConnectApp() {
   return (
