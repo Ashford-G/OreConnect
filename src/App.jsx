@@ -1132,7 +1132,7 @@ function App() {
               }}
             />
           ) : (
-            <form className="form-stack" onSubmit={createCompany}>
+            <form className="form-stack company-registration-form" onSubmit={createCompany}>
               <p className="muted small">
                 Use the company's registered legal name. Your profile will be marked unverified until reviewed.
               </p>

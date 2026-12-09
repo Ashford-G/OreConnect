@@ -246,3 +246,157 @@
 .app-shell.authenticated .company-profile-hero,.app-shell.authenticated .company-profile-identity,.app-shell.authenticated .company-profile-content .panel{background:#1b2327!important;color:#e8edef!important;border-color:#3a454a!important;box-shadow:none!important}
 .app-shell.authenticated .company-profile-identity-copy strong,.app-shell.authenticated .company-profile-detail-grid strong,.app-shell.authenticated .company-profile-content h2{color:#fff!important}
 .app-shell.authenticated .company-profile-identity-copy small,.app-shell.authenticated .company-profile-detail-grid span,.app-shell.authenticated .company-profile-about>p,.app-shell.authenticated .company-profile-gallery-panel>p{color:#bdc8cc!important}
+
+
+/* --------------------------------------------------------------------------
+   Targeted contrast corrections: company registration, subscriptions, Dealbook
+   These rules are intentionally scoped to the affected white surfaces only.
+   -------------------------------------------------------------------------- */
+
+/* Company registration modal: preserve the white form surface and dark copy. */
+.app-shell.authenticated .modal-card:has(.company-registration-form) {
+  background: #fff !important;
+  color: #282d31 !important;
+  border-color: #d9dadc !important;
+}
+.app-shell.authenticated .modal-card:has(.company-registration-form) .modal-head,
+.app-shell.authenticated .modal-card:has(.company-registration-form) .modal-head h2,
+.app-shell.authenticated .modal-card:has(.company-registration-form) .company-registration-form,
+.app-shell.authenticated .modal-card:has(.company-registration-form) .company-registration-form p,
+.app-shell.authenticated .modal-card:has(.company-registration-form) .company-registration-form .muted,
+.app-shell.authenticated .modal-card:has(.company-registration-form) .company-registration-form label,
+.app-shell.authenticated .modal-card:has(.company-registration-form) .company-registration-form label > span {
+  color: #282d31 !important;
+}
+.app-shell.authenticated .modal-card:has(.company-registration-form) .company-registration-form input,
+.app-shell.authenticated .modal-card:has(.company-registration-form) .company-registration-form select,
+.app-shell.authenticated .modal-card:has(.company-registration-form) .company-registration-form textarea {
+  background: #fff !important;
+  color: #282d31 !important;
+  border-color: #c7cbd0 !important;
+  caret-color: #282d31;
+}
+.app-shell.authenticated .modal-card:has(.company-registration-form) .company-registration-form input::placeholder,
+.app-shell.authenticated .modal-card:has(.company-registration-form) .company-registration-form textarea::placeholder {
+  color: #687078 !important;
+  opacity: 1 !important;
+}
+.app-shell.authenticated .modal-card:has(.company-registration-form) .modal-head .icon-btn {
+  color: #282d31 !important;
+}
+
+/* Subscription cards, payment details and forms remain white with dark text. */
+.app-shell.authenticated .sub-center,
+.app-shell.authenticated .sub-center :is(h2, h3, p, span, strong, b, li, label, small, div) {
+  color: #282d31;
+}
+.app-shell.authenticated .sub-center :is(.sub-stats > div, .sub-current > div, .sub-payment,
+  .sub-plan, .sub-pay-form, .sub-empty) {
+  background: #fff !important;
+  color: #282d31 !important;
+  border-color: #d9dadc !important;
+}
+.app-shell.authenticated .sub-center :is(.sub-heading h2, .sub-plan h3, .sub-pay-form h3,
+  .sub-payment-top strong, .sub-current strong, .sub-stats strong, .sub-plan > strong,
+  .sub-payment-grid b) {
+  color: #282d31 !important;
+}
+.app-shell.authenticated .sub-center :is(.sub-heading p, .sub-plan p, .sub-pay-form p,
+  .sub-stats span, .sub-current span, .sub-payment small, .sub-plan > strong small,
+  .sub-admin-note, .sub-empty) {
+  color: #59636b !important;
+}
+.app-shell.authenticated .sub-center .sub-eyebrow,
+.app-shell.authenticated .sub-center .sub-plan > span,
+.app-shell.authenticated .sub-center .sub-link {
+  color: #805817 !important;
+}
+.app-shell.authenticated .sub-center :is(.sub-review input, .sub-pay-form input, .sub-pay-form select) {
+  background: #fff !important;
+  color: #282d31 !important;
+  border-color: #c7cbd0 !important;
+  caret-color: #282d31;
+}
+.app-shell.authenticated .sub-center :is(.sub-review input, .sub-pay-form input)::placeholder {
+  color: #687078 !important;
+  opacity: 1 !important;
+}
+.app-shell.authenticated .sub-center .sub-button,
+.app-shell.authenticated .sub-center .sub-button * {
+  color: #fff !important;
+}
+.app-shell.authenticated .sub-center .sub-button:disabled {
+  color: #fff !important;
+}
+.app-shell.authenticated .sub-center .sub-status.pending { color: #805500 !important; }
+.app-shell.authenticated .sub-center .sub-status.approved { color: #05603a !important; }
+.app-shell.authenticated .sub-center .sub-status.rejected { color: #912018 !important; }
+.app-shell.authenticated .sub-center .sub-message,
+.app-shell.authenticated .sub-center .sub-message * { color: #805b16 !important; }
+
+/* Dealbook white metrics, tables, filters, dialogs and entry forms. */
+.app-shell.authenticated .dealbook-page .dealbook-metric,
+.app-shell.authenticated .dealbook-page .dealbook-table-wrap,
+.app-shell.authenticated .dealbook-page .dealbook-modal,
+.app-shell.authenticated .dealbook-page .dealbook-entry-form {
+  background: #fff !important;
+  color: #282d31 !important;
+  border-color: #d9dadc !important;
+}
+.app-shell.authenticated .dealbook-page :is(.dealbook-head h1, .dealbook-head p,
+  .dealbook-metric small, .dealbook-metric strong, .dealbook-metric span,
+  .dealbook-table td, .dealbook-table td b, .dealbook-table td small,
+  .dealbook-modal-head h2, .dealbook-modal-head p, .dealbook-field span,
+  .dealbook-entry-list h3, .dealbook-entry-list span, .dealbook-entry-list b,
+  .dealbook-entry-list small, .dealbook-entry-form h3, .dealbook-status-edit) {
+  color: #282d31 !important;
+}
+.app-shell.authenticated .dealbook-page .dealbook-head p,
+.app-shell.authenticated .dealbook-page .dealbook-metric small,
+.app-shell.authenticated .dealbook-page .dealbook-metric span,
+.app-shell.authenticated .dealbook-page .dealbook-table td small,
+.app-shell.authenticated .dealbook-page .dealbook-modal-head p,
+.app-shell.authenticated .dealbook-page .dealbook-entry-list small {
+  color: #59636b !important;
+}
+.app-shell.authenticated .dealbook-page .dealbook-table th {
+  background: #f1f2f3 !important;
+  color: #282d31 !important;
+}
+.app-shell.authenticated .dealbook-page .dealbook-table td {
+  border-color: #e1e3e5 !important;
+}
+.app-shell.authenticated .dealbook-page .dealbook-table tbody tr:hover {
+  background: #f5f6f7 !important;
+}
+.app-shell.authenticated .dealbook-page :is(.dealbook-filters label, .dealbook-filters label svg) {
+  color: #59636b !important;
+}
+.app-shell.authenticated .dealbook-page :is(.dealbook-filters input, .dealbook-filters select,
+  .dealbook-status-edit select, .dealbook-field input, .dealbook-field select,
+  .dealbook-field textarea) {
+  background: #fff !important;
+  color: #282d31 !important;
+  border-color: #c7cbd0 !important;
+  caret-color: #282d31;
+}
+.app-shell.authenticated .dealbook-page :is(.dealbook-filters input, .dealbook-field input,
+  .dealbook-field textarea)::placeholder {
+  color: #687078 !important;
+  opacity: 1 !important;
+}
+.app-shell.authenticated .dealbook-page .dealbook-empty {
+  color: #59636b !important;
+}
+.app-shell.authenticated .dealbook-page .dealbook-empty h2 {
+  color: #282d31 !important;
+}
+.app-shell.authenticated .dealbook-page .dealbook-modal-actions :is(button, button *) {
+  color: inherit;
+}
+.app-shell.authenticated .dealbook-page .dealbook-modal-actions .button-primary,
+.app-shell.authenticated .dealbook-page .dealbook-modal-actions .button-primary * {
+  color: #282d31 !important;
+}
+.app-shell.authenticated .dealbook-page .dealbook-status.completed { color: #315b3d !important; }
+.app-shell.authenticated .dealbook-page .dealbook-status.cancelled { color: #87453d !important; }
