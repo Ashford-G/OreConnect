@@ -76,17 +76,26 @@ Deno.serve(async (req) => {
 
     // Avoid creating multiple simultaneous prompts for the same company.
     const { data: pending, error: pendingError } = await admin
-      .from("ecocash_payment_attempts").select("id,amount,created_at")
+      .from("ecocash_payment_attempts").select("id,plan_id,amount,client_correlator,created_at")
       .eq("company_id", companyId).eq("status", "pending")
       .gte("created_at", new Date(Date.now() - 10 * 60 * 1000).toISOString())
       .order("created_at", { ascending: false }).limit(1).maybeSingle();
     if (pendingError) throw pendingError;
     if (pending) {
+      const { data: pendingPlan } = await admin
+        .from("subscription_plans").select("name").eq("id", pending.plan_id).maybeSingle();
       return out({
-        error: "There is already a recent EcoCash payment awaiting confirmation. Check its status before starting another payment.",
+        status: "pending",
+        existing: true,
         attemptId: pending.id,
+        planId: pending.plan_id,
+        planName: pendingPlan?.name || "Subscription",
         amount: Number(pending.amount),
-      }, 409);
+        currency: "USD",
+        reference: pending.client_correlator,
+        createdAt: pending.created_at,
+        message: `Your previous ${pendingPlan?.name || "subscription"} payment request for $${Number(pending.amount).toFixed(2)} is still awaiting EcoCash confirmation. Check your phone for the approval prompt. Do not start another payment; use Check payment status to continue this request.`,
+      }, 202);
     }
 
     const ref = `OC${crypto.randomUUID().replaceAll("-", "").slice(0, 24)}`;
@@ -171,7 +180,7 @@ Deno.serve(async (req) => {
     }
 
     const state = String(result.transactionOperationStatus || "").toLowerCase();
-    if (result.responseCode === "00" || state === "charged") {
+    if (result.responseCode === "00" && state === "charged") {
       const { error: finalizeError } = await admin.rpc("finalize_ecocash_subscription_payment", {
         p_attempt_id: attempt.id,
         p_provider_reference: String(result.ecocashReference || ""),
