@@ -5,7 +5,7 @@ import {
   Activity, ArrowRight, BadgeCheck, Building2, CheckCircle2, ChevronDown,
   CircleHelp, ClipboardList, FilePlus2, HardHat, LayoutDashboard, LogIn,
   LogOut, Menu, MessageSquare, Package, Plus, Search, ShieldCheck, Truck,
-  UserRound, X, RefreshCw, FileSpreadsheet
+  UserRound, X, RefreshCw, FileSpreadsheet, Sun, Moon
 } from "lucide-react";
 import { hasSupabaseConfig, supabase } from "./lib/supabase";
 import "./app.css";
@@ -24,6 +24,7 @@ import "./oreconnect-shipx.css";
 import "./oreconnect-typography.css";
 import "./oreconnect-text-contrast.css";
 import "./oreconnect-redesign.css";
+import "./oreconnect-theme.css";
 
 const BUSINESS_TYPES = [
   ["mine_operator", "Mine operator"],
@@ -61,6 +62,13 @@ const companyLabel = (company) => company?.trading_name || company?.legal_name |
 const statusLabel = (value) => (value || "unknown").replaceAll("_", " ");
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      return window.localStorage.getItem("oreconnect-theme") === "dark" ? "dark" : "light";
+    } catch {
+      return "light";
+    }
+  });
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
   const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
@@ -92,6 +100,15 @@ function App() {
   const [mobileNav, setMobileNav] = useState(false);
   const [focusConversationId, setFocusConversationId] = useState("");
   const [viewingCompanyId, setViewingCompanyId] = useState("");
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem("oreconnect-theme", theme);
+    } catch {
+      // Theme remains available for this session when storage is unavailable.
+    }
+  }, [theme]);
 
   useEffect(() => {
     if (!mobileNav) return undefined;
@@ -762,7 +779,7 @@ function App() {
   ];
 
   return (
-    <div className={`app-shell ${session ? "authenticated" : "public-mode"}`}>
+    <div className={`app-shell ${session ? "authenticated" : "public-mode"}`} data-theme={theme}>
       <header className="topbar">
         <a
           className="brand"
@@ -778,6 +795,17 @@ function App() {
         </a>
 
         <div className="topbar-right">
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            aria-pressed={theme === "dark"}
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {theme === "dark" ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+            <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
+          </button>
           {session ? (
             <>
               {companies.length > 0 && (
@@ -1132,7 +1160,7 @@ function App() {
               }}
             />
           ) : (
-            <form className="form-stack company-registration-form" onSubmit={createCompany}>
+            <form className="form-stack" onSubmit={createCompany}>
               <p className="muted small">
                 Use the company's registered legal name. Your profile will be marked unverified until reviewed.
               </p>

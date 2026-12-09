@@ -1,0 +1,295 @@
+/* OreConnect accessible theme system. Default remains the existing silver/charcoal light appearance. */
+:root {
+  color-scheme: light;
+  --oc-theme-page: #D9DADC;
+  --oc-theme-surface: #F4F5F5;
+  --oc-theme-surface-raised: #FFFFFF;
+  --oc-theme-text: #282D31;
+  --oc-theme-muted: #596168;
+  --oc-theme-border: #BEC2C5;
+  --oc-theme-control: #FFFFFF;
+  --oc-theme-table-head: #E7E8E9;
+  --oc-theme-hover: #ECEDEE;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --oc-theme-page: #171B1F;
+  --oc-theme-surface: #20262B;
+  --oc-theme-surface-raised: #252C32;
+  --oc-theme-text: #F2F4F5;
+  --oc-theme-muted: #C0C7CC;
+  --oc-theme-border: #46515A;
+  --oc-theme-control: #1B2227;
+  --oc-theme-table-head: #303940;
+  --oc-theme-hover: #30383F;
+}
+
+/* Theme control stays on the existing charcoal header in both themes. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(217, 218, 220, .28);
+  border-radius: 9px;
+  background: #343A40;
+  color: #F4F5F5;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.theme-toggle:hover {
+  background: #414950;
+  border-color: #FFC93C;
+  color: #FFC93C;
+}
+.theme-toggle:focus-visible {
+  outline: 3px solid rgba(255, 201, 60, .75);
+  outline-offset: 2px;
+}
+.theme-toggle svg { flex: 0 0 auto; }
+
+/* Dark page canvas and raised surfaces. */
+.app-shell[data-theme="dark"],
+.app-shell[data-theme="dark"] .app-body,
+.app-shell[data-theme="dark"] .main-content,
+.app-shell[data-theme="dark"] .workspace,
+.app-shell[data-theme="dark"] .workspace-page,
+.app-shell[data-theme="dark"] .page,
+.app-shell[data-theme="dark"] .content-area {
+  background-color: var(--oc-theme-page) !important;
+  color: var(--oc-theme-text) !important;
+}
+
+.app-shell[data-theme="dark"] :is(
+  .panel, .card, .stat-card, .overview-card, .workspace-card, .directory-card,
+  .listing-card, .rfq-card, .company-card, .dealbook-card, .subscription-card,
+  .metric-card, .action-card, .modal-card, .modal-content, .cm-shell, .cg-shell,
+  .sa-section, .sa-stats article, .dealbook-metric, .dealbook-table-wrap,
+  .dealbook-modal, .cm-profile-top, .cm-form, .cm-private-form,
+  .cm-gallery-section, .cm-team-section, .cg-content, .config-card,
+  .company-row, .table-panel, .table-wrap, .data-table-wrap, .empty-state,
+  .form-card, .form-section, .subscription-plan, .subscription-card-inner,
+  .dealbook-form, .dealbook-panel, .dealbook-section, .dealbook-stat,
+  .cm-content, .cg-step-note, .cg-upload, .cm-tabs, .cg-tabs,
+  .company-profile-card, .company-detail-card, .profile-section,
+  .message-panel, .conversation-list, .ore-message-redesign .ore-chat-thread,
+  .ore-message-redesign .ore-chat-compose
+) {
+  background-color: var(--oc-theme-surface-raised) !important;
+  color: var(--oc-theme-text) !important;
+  border-color: var(--oc-theme-border) !important;
+}
+
+/* Catch nested headings, copy, labels and metadata that previously carried light-theme ink. */
+.app-shell[data-theme="dark"] :is(
+  .panel, .card, .stat-card, .overview-card, .workspace-card, .directory-card,
+  .listing-card, .rfq-card, .company-card, .dealbook-card, .subscription-card,
+  .metric-card, .action-card, .modal-card, .modal-content, .cm-shell, .cg-shell,
+  .sa-section, .sa-stats article, .dealbook-metric, .dealbook-table-wrap,
+  .dealbook-modal, .cm-profile-top, .cm-form, .cm-private-form,
+  .cm-gallery-section, .cm-team-section, .cg-content, .config-card,
+  .company-row, .table-panel, .table-wrap, .data-table-wrap,
+  .form-card, .form-section, .subscription-plan, .subscription-card-inner,
+  .dealbook-form, .dealbook-panel, .dealbook-section, .dealbook-stat,
+  .cm-content, .cg-step-note, .cg-upload, .company-profile-card,
+  .company-detail-card, .profile-section
+) :is(h1, h2, h3, h4, h5, h6, p, span, small, label, strong, b, em, li, dt, dd, th, td, caption, legend, a, div) {
+  color: var(--oc-theme-text) !important;
+}
+
+.app-shell[data-theme="dark"] :is(.panel, .card, .modal-card, .modal-content) :is(.muted, .subtle, .description, .helper-text, .field-hint, .text-muted, .secondary-text),
+.app-shell[data-theme="dark"] :is(.page-heading, .section-heading, .panel-heading) p,
+.app-shell[data-theme="dark"] .card-meta,
+.app-shell[data-theme="dark"] .card-meta span,
+.app-shell[data-theme="dark"] .company-type,
+.app-shell[data-theme="dark"] .listing-desc,
+.app-shell[data-theme="dark"] .empty-state p {
+  color: var(--oc-theme-muted) !important;
+}
+
+/* Inputs remain distinct from cards and have readable typed/placeholder text. */
+.app-shell[data-theme="dark"] :is(input, select, textarea, .field input, .field select, .field textarea,
+  .cm-form-grid input, .cm-form-grid select, .cm-form-grid textarea,
+  .cg-upload select, .dealbook-field input, .dealbook-field select,
+  .dealbook-field textarea) {
+  background: var(--oc-theme-control) !important;
+  color: var(--oc-theme-text) !important;
+  border-color: var(--oc-theme-border) !important;
+  caret-color: #FFC93C;
+}
+.app-shell[data-theme="dark"] :is(input, textarea)::placeholder {
+  color: #AAB4BB !important;
+  opacity: 1;
+}
+.app-shell[data-theme="dark"] select option {
+  background: var(--oc-theme-control);
+  color: var(--oc-theme-text);
+}
+
+/* Tables, separators and hover states. */
+.app-shell[data-theme="dark"] :is(table, .data-table, .dealbook-table, .responsive-table) {
+  color: var(--oc-theme-text) !important;
+  border-color: var(--oc-theme-border) !important;
+}
+.app-shell[data-theme="dark"] :is(table thead th, .dealbook-table th, .sa-table-wrap th,
+  .table-panel th, .responsive-table th) {
+  background: var(--oc-theme-table-head) !important;
+  color: var(--oc-theme-text) !important;
+}
+.app-shell[data-theme="dark"] :is(table tbody td, .dealbook-table td, .sa-table-wrap td,
+  .table-panel td, .responsive-table td) {
+  color: var(--oc-theme-text) !important;
+  border-color: var(--oc-theme-border) !important;
+}
+.app-shell[data-theme="dark"] :is(table tbody tr:hover, .dealbook-table tbody tr:hover,
+  .company-row:hover, .ore-chat-item:hover) {
+  background: var(--oc-theme-hover) !important;
+}
+.app-shell[data-theme="dark"] :is(.panel-heading, .section-heading, .page-heading,
+  .dealbook-head, .dealbook-modal-head, .cm-heading, .cg-heading) {
+  border-color: var(--oc-theme-border) !important;
+}
+
+/* Keep brand yellow, primary actions and intentional charcoal hero/header areas intact. */
+.app-shell[data-theme="dark"] :is(.eyebrow, .oc-overline, .sa-eyebrow, .gold, .text-gold, .dealbook-head .eyebrow) {
+  color: #FFC93C !important;
+}
+.app-shell[data-theme="dark"] :is(.btn-primary, .btn.btn-primary, .cm-btn.primary, .cg-btn.primary,
+  .btn-primary *, .cm-btn.primary *, .cg-btn.primary *, button[type="submit"]) {
+  color: #282D31 !important;
+}
+.app-shell[data-theme="dark"] :is(.btn-secondary, .btn.btn-secondary, .cm-btn:not(.primary), .cg-btn:not(.primary)) {
+  background: #39434B !important;
+  color: #F2F4F5 !important;
+  border-color: #53616B !important;
+}
+.app-shell[data-theme="dark"] :is(.btn-secondary, .cm-btn:not(.primary), .cg-btn:not(.primary)) * {
+  color: inherit !important;
+}
+.app-shell[data-theme="dark"] :is(.status-pill, .category-tag, .cg-status, .cg-count, .cm-count, .sa-pill, .dealbook-status) {
+  background: #39434B !important;
+  color: #F2F4F5 !important;
+  border-color: #59656E !important;
+}
+.app-shell[data-theme="dark"] :is(.cm-tabs, .cg-tabs) button.active,
+.app-shell[data-theme="dark"] :is(.cm-tabs, .cg-tabs) button[aria-selected="true"] {
+  background: #FFC93C !important;
+  color: #282D31 !important;
+}
+
+/* The navigation, public hero, cookie banner and messaging headers remain charcoal. */
+.app-shell[data-theme="dark"] :is(.topbar, .sidebar, .mobile-brand-row, .sidebar-card,
+  .sidebar-foot, .oc-public-header, .oc-public-header-inner, .oc-hero-new, .sx-hero,
+  .public-cta, .sa-head, .oc-public-footer, .sx-footer, .cookie-banner, .cookie-consent,
+  .welcome-panel, .company-profile-cover, .company-banner, .company-banner-copy,
+  .message-panel-header, .conversation-header, .messaging-header, .ore-message-header) {
+  background-color: #20272D !important;
+  color: #F4F5F5 !important;
+  border-color: #3B454D !important;
+}
+.app-shell[data-theme="dark"] :is(.topbar, .sidebar, .mobile-brand-row, .sidebar-card,
+  .sidebar-foot, .oc-public-header, .oc-public-header-inner, .oc-hero-new, .sx-hero,
+  .public-cta, .sa-head, .oc-public-footer, .sx-footer, .cookie-banner, .cookie-consent,
+  .welcome-panel, .company-profile-cover, .company-banner, .company-banner-copy,
+  .message-panel-header, .conversation-header, .messaging-header, .ore-message-header)
+  :is(h1, h2, h3, h4, p, span, small, label, strong, b, a, li) {
+  color: #F4F5F5 !important;
+}
+.app-shell[data-theme="dark"] :is(.topbar, .sidebar, .mobile-brand-row, .sidebar-card,
+  .sidebar-foot, .oc-public-header, .oc-public-header-inner, .oc-hero-new, .sx-hero,
+  .public-cta, .sa-head, .oc-public-footer, .sx-footer, .cookie-banner, .cookie-consent,
+  .welcome-panel, .company-profile-cover, .company-banner, .company-banner-copy)
+  :is(.eyebrow, .oc-overline, em, .gold, .text-gold) {
+  color: #FFC93C !important;
+}
+.app-shell[data-theme="dark"] .nav-link.active,
+.app-shell[data-theme="dark"] .nav-link.active * {
+  background: #FFC93C !important;
+  color: #282D31 !important;
+}
+
+@media (max-width: 600px) {
+  .theme-toggle { min-width: 38px; width: 38px; padding: 0; }
+  .theme-toggle span { display: none; }
+  .topbar-right { gap: 8px; }
+}
+
+/* Feature-specific panels used by Company Management, Dealbook and Subscriptions. */
+.app-shell[data-theme="dark"] :is(
+  .cm-empty, .cm-invite-form, .cm-member, .cm-pending-invites, .cm-upload-row,
+  .cm-role-note, .cm-secure, .cm-form-heading, .cm-member-list, .cm-gallery-empty,
+  .dealbook-entry-form, .dealbook-entry-list, .dealbook-filters, .dealbook-empty,
+  .dealbook-status-edit, .dealbook-overlay, .sub-plan, .sub-current, .sub-payment,
+  .sub-pay-form, .sub-review, .sub-stats, .sub-admin-note, .sub-empty, .sub-message,
+  .sub-filters, .sub-payment-grid, .sub-payment-top
+) {
+  background-color: var(--oc-theme-surface-raised) !important;
+  color: var(--oc-theme-text) !important;
+  border-color: var(--oc-theme-border) !important;
+}
+.app-shell[data-theme="dark"] :is(
+  .cm-empty, .cm-invite-form, .cm-member, .cm-pending-invites, .cm-upload-row,
+  .cm-role-note, .cm-secure, .cm-form-heading, .cm-member-list, .cm-gallery-empty,
+  .dealbook-entry-form, .dealbook-entry-list, .dealbook-filters, .dealbook-empty,
+  .dealbook-status-edit, .dealbook-overlay, .sub-plan, .sub-current, .sub-payment,
+  .sub-pay-form, .sub-review, .sub-stats, .sub-admin-note, .sub-empty, .sub-message,
+  .sub-filters, .sub-payment-grid, .sub-payment-top
+) :is(h1, h2, h3, h4, p, span, small, label, strong, b, em, li, dt, dd, th, td, a, div) {
+  color: var(--oc-theme-text) !important;
+}
+.app-shell[data-theme="dark"] :is(.cm-muted, .sub-eyebrow, .sub-plan p, .sub-payment p,
+  .dealbook-entry-list p, .dealbook-empty p, .cm-caption-input) {
+  color: var(--oc-theme-muted) !important;
+}
+.app-shell[data-theme="dark"] :is(.dealbook-table, .dealbook-table-wrap, .dealbook-modal,
+  .dealbook-metric, .dealbook-page .panel, .dealbook-entry-form, .dealbook-entry-list) {
+  background-color: var(--oc-theme-surface-raised) !important;
+  color: var(--oc-theme-text) !important;
+  border-color: var(--oc-theme-border) !important;
+}
+.app-shell[data-theme="dark"] .dealbook-overlay {
+  background: rgba(0, 0, 0, .72) !important;
+}
+.app-shell[data-theme="dark"] :is(.sub-button, .sub-button.secondary, .sub-plan .sub-button) {
+  background: #39434B !important;
+  color: #F2F4F5 !important;
+  border-color: #59656E !important;
+}
+.app-shell[data-theme="dark"] .sub-button:not(.secondary) {
+  background: #FFC93C !important;
+  color: #282D31 !important;
+  border-color: #FFC93C !important;
+}
+
+/* Public marketplace surfaces also follow the selected theme. */
+.app-shell[data-theme="dark"] :is(.sx-main, .sx-section, .sx-search-panel, .sx-join,
+  .sx-card, .sx-company-card, .sx-feature-card, .sx-company-preview-content,
+  .sx-empty, .sx-row, .sx-counts, .sx-search-controls) {
+  background-color: var(--oc-theme-surface-raised) !important;
+  color: var(--oc-theme-text) !important;
+  border-color: var(--oc-theme-border) !important;
+}
+.app-shell[data-theme="dark"] :is(.sx-main, .sx-section, .sx-search-panel, .sx-join,
+  .sx-card, .sx-company-card, .sx-feature-card, .sx-company-preview-content,
+  .sx-empty, .sx-row, .sx-counts, .sx-search-controls)
+  :is(h1, h2, h3, h4, p, span, small, label, strong, b, em, li, a, div) {
+  color: var(--oc-theme-text) !important;
+}
+.app-shell[data-theme="dark"] :is(.sx-input, .sx-search input, .sx-search select) {
+  background: var(--oc-theme-control) !important;
+  color: var(--oc-theme-text) !important;
+  border-color: var(--oc-theme-border) !important;
+}
+.app-shell[data-theme="dark"] .sx-hero,
+.app-shell[data-theme="dark"] .sx-footer,
+.app-shell[data-theme="dark"] .sx-nav {
+  background: #20272D !important;
+  color: #F4F5F5 !important;
+}
