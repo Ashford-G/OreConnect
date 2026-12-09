@@ -1,0 +1,38 @@
+KONTROL UPDATE — DEBTOR/CREDITOR PAYMENT TRACKING + NET PROFIT LABEL
+
+Files in this update:
+- src/App.tsx
+- database/record_balance_payment.sql
+
+INSTALL ORDER
+1. Open the KONTROL Supabase project (the project currently used by KONTROL).
+2. Open SQL Editor, create a new query, paste the complete contents of:
+   database/record_balance_payment.sql
+3. Run the SQL once. It adds a balance link to payment records and creates an atomic
+   database function that records the payment, creates its Money in/Money out entry,
+   and reduces the outstanding balance together. If any step fails, the database
+   rolls the entire payment operation back.
+4. In GitHub, replace src/App.tsx with the src/App.tsx supplied in this ZIP.
+5. Commit the change and allow Vercel to deploy.
+
+WHAT CHANGES
+- Debtors: Record received lets the business record a full or partial payment.
+- Creditors: Record paid lets the business record a full or partial payment.
+- Each payment updates the outstanding amount and automatically creates a linked
+  Money in or Money out entry.
+- Payment history is available for each debtor/creditor.
+- A full payment marks the balance Settled; a partial payment marks it Part paid.
+- The Overview, Reports and Daily Report use the label Net Profit instead of
+  Net movement.
+
+ACCOUNTING NOTE
+The payment is included in Money in or Money out cash totals. It is marked as a
+balance settlement so it is not counted again as new profit/expense when the
+original credit sale or purchase was already recorded. Net Profit excludes these
+settlement-only entries to avoid double-counting. This update does not change
+historical records.
+
+IMPORTANT
+Run the SQL before deploying the frontend. The frontend expects the new
+payments.balance_id column and record_balance_payment database function.
+No live database or GitHub files were changed by preparing this ZIP.
