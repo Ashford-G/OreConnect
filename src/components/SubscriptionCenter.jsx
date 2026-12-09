@@ -13,6 +13,7 @@ export default function SubscriptionCenter({ session, company }) {
   const [planId, setPlanId] = useState("");
   const [phone, setPhone] = useState("");
   const [attemptId, setAttemptId] = useState("");
+  const [pendingPayment, setPendingPayment] = useState(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [filter, setFilter] = useState("pending");
@@ -31,6 +32,30 @@ export default function SubscriptionCenter({ session, company }) {
         .select("*,subscription_plans(name,price,features)")
         .eq("company_id", company.id).order("created_at", { ascending: false }).limit(1).maybeSingle();
       setSubscription(data || null);
+
+      // Restore an outstanding EcoCash attempt after refresh or returning to this page.
+      const { data: pendingAttempt, error: pendingAttemptError } = await supabase
+        .from("ecocash_payment_attempts")
+        .select("id,plan_id,amount,client_correlator,created_at")
+        .eq("company_id", company.id)
+        .eq("status", "pending")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (pendingAttemptError) {
+        console.warn("Could not restore pending EcoCash payment", pendingAttemptError.message);
+      } else if (pendingAttempt) {
+        setAttemptId(pendingAttempt.id);
+        setPendingPayment(pendingAttempt);
+        setPlanId(pendingAttempt.plan_id);
+        setMessage("A previous EcoCash payment is still awaiting confirmation. Check its status before starting another payment.");
+      } else {
+        setAttemptId("");
+        setPendingPayment(null);
+      }
+    } else {
+      setAttemptId("");
+      setPendingPayment(null);
     }
     if (a.data) {
       const { data } = await supabase.from("subscription_payments")
@@ -44,8 +69,26 @@ export default function SubscriptionCenter({ session, company }) {
   const selectedPlan = useMemo(() => plans.find(p => p.id === planId), [plans, planId]);
   const filtered = payments.filter(p => filter === "all" || p.status === filter);
 
+  async function readFunctionError(error, fallback) {
+    let payload = null;
+    try {
+      const response = error?.context;
+      if (response && typeof response.clone === "function") {
+        payload = await response.clone().json();
+      }
+    } catch { /* The response may not contain JSON. */ }
+    return {
+      message: payload?.message || payload?.error || error?.message || fallback,
+      payload,
+    };
+  }
+
   async function startPayment(e) {
     e.preventDefault();
+    if (attemptId) {
+      setMessage("A payment is already awaiting confirmation. Check its status before requesting another EcoCash prompt.");
+      return;
+    }
     if (!company?.id || !selectedPlan || !phone.trim()) return;
     setBusy(true); setMessage("");
     try {
@@ -54,16 +97,38 @@ export default function SubscriptionCenter({ session, company }) {
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
-      if (data?.attemptId) setAttemptId(data.attemptId);
+      if (data?.attemptId) {
+        setAttemptId(data.attemptId);
+        setPendingPayment({
+          id: data.attemptId,
+          plan_id: data.planId || selectedPlan.id,
+          amount: data.amount ?? selectedPlan.price,
+          client_correlator: data.reference || data.clientCorrelator || "—",
+          created_at: data.createdAt || new Date().toISOString(),
+        });
+      }
       if (data?.status === "paid") {
         setMessage(`Payment confirmed by EcoCash. Your ${selectedPlan.name} subscription is active.`);
         setAttemptId("");
+        setPendingPayment(null);
         await load();
       } else {
-        setMessage(data?.message || "Check your phone and approve the EcoCash payment prompt. Then check the payment status below.");
+        setMessage(data?.message || `EcoCash has received the $${Number(data?.amount ?? selectedPlan.price).toFixed(2)} payment request for ${selectedPlan.name}. Check your phone for the EcoCash approval prompt. If no prompt appears, wait briefly and use Check payment status below. Do not submit another payment while this one is pending.`);
       }
     } catch (err) {
-      setMessage(err.message || "Could not start EcoCash payment. Please try again.");
+      const { message: errorMessage, payload } = await readFunctionError(err, "Could not start EcoCash payment. Please try again.");
+      if (payload?.attemptId) {
+        setAttemptId(payload.attemptId);
+        setPendingPayment({
+          id: payload.attemptId,
+          plan_id: payload.planId || selectedPlan.id,
+          amount: payload.amount ?? selectedPlan.price,
+          client_correlator: payload.reference || "—",
+          created_at: payload.createdAt || new Date().toISOString(),
+        });
+        setPlanId(payload.planId || selectedPlan.id);
+      }
+      setMessage(payload?.message || errorMessage);
     } finally { setBusy(false); }
   }
 
@@ -76,12 +141,17 @@ export default function SubscriptionCenter({ session, company }) {
       if (data?.status === "paid") {
         setMessage("Payment confirmed. Your subscription is now active.");
         setAttemptId("");
+        setPendingPayment(null);
         await load();
       } else if (data?.status === "failed") {
-        setMessage("EcoCash did not complete this payment. You can start a new payment.");
+        setMessage(data?.message || "EcoCash did not complete this payment. You can start a new payment.");
         setAttemptId("");
-      } else setMessage(data?.message || "Still waiting for EcoCash confirmation. Try checking again shortly.");
-    } catch (err) { setMessage(err.message || "Could not check payment status."); }
+        setPendingPayment(null);
+      } else setMessage(data?.message || "EcoCash has not confirmed the payment yet. Keep this page open and check again shortly. Do not submit another payment while this one is pending.");
+    } catch (err) {
+      const { message: errorMessage, payload } = await readFunctionError(err, "Could not check payment status.");
+      setMessage(payload?.message || errorMessage);
+    }
     finally { setBusy(false); }
   }
 
@@ -157,9 +227,22 @@ export default function SubscriptionCenter({ session, company }) {
           <label>Selected plan<select required value={planId} onChange={e=>setPlanId(e.target.value)}><option value="">Choose a plan</option>{plans.map(p=><option key={p.id} value={p.id}>{p.name} — {money(p.price)}/month</option>)}</select></label>
           {selectedPlan && <p className="sub-amount">Amount: <strong>{money(selectedPlan.price)}</strong></p>}
           <label>EcoCash phone number<input required inputMode="tel" autoComplete="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="0771234567" /></label>
-          <button className="sub-button" disabled={busy || !selectedPlan}>{busy?"Contacting EcoCash…":"Pay with EcoCash"}</button>
-          {attemptId && <button type="button" className="sub-button secondary" disabled={busy} onClick={checkPayment}>Check payment status</button>}
+          <button className="sub-button" disabled={busy || !selectedPlan || Boolean(attemptId)}>{busy?"Contacting EcoCash…":attemptId?"Payment awaiting confirmation":"Pay with EcoCash"}</button>
         </form>
+        {attemptId && <aside className="sub-pending-panel" aria-live="polite">
+          <div className="sub-pending-heading">
+            <div><span className="sub-status pending">Awaiting EcoCash confirmation</span><h3>Payment request details</h3></div>
+            <strong>{money(pendingPayment?.amount ?? selectedPlan?.price ?? 0)}</strong>
+          </div>
+          <div className="sub-pending-grid">
+            <div><span>Plan</span><b>{plans.find(p => p.id === (pendingPayment?.plan_id || planId))?.name || selectedPlan?.name || "Selected plan"}</b></div>
+            <div><span>Payment reference</span><b>{pendingPayment?.client_correlator || attemptId}</b></div>
+            <div><span>Requested</span><b>{date(pendingPayment?.created_at)}</b></div>
+          </div>
+          <p>Look for an EcoCash approval prompt on the phone number you entered. If it appears, approve the matching amount using your EcoCash PIN only in the official EcoCash prompt. OreConnect will never ask for your PIN.</p>
+          <p>If no prompt appeared, do not pay again yet. Wait a moment, then check the transaction status below. A pending status means EcoCash has not sent a final confirmation.</p>
+          <button type="button" className="sub-button secondary" disabled={busy} onClick={checkPayment}>{busy?"Checking EcoCash…":"Check payment status"}</button>
+        </aside>}
       </>}
       {message && <p className="sub-message">{message}</p>}
     </section>
