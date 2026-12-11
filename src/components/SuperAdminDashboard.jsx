@@ -54,14 +54,14 @@ export default function SuperAdminDashboard({ onNavigate, onNotice }) {
   return <section className="sa-dashboard">
     <header className="sa-head">
       <div><span className="sa-eyebrow">ORECONNECT CONTROL CENTRE</span><h1>Super Admin</h1><p>Platform-wide administration and oversight.</p></div>
-      <div className="sa-head-actions"><button onClick={load} disabled={loading}>Refresh</button><button className="sa-primary" onClick={() => onNavigate?.("subscriptions")}>Subscription payments</button></div>
+      <div className="sa-head-actions"><button onClick={load} disabled={loading}>Refresh</button><button className="sa-primary" onClick={() => onNavigate?.("subscriptions")}>Subscription records</button></div>
     </header>
     {error && <div className="sa-error">{error}</div>}
     <div className="sa-stats">
       <article><span>Registered companies</span><strong>{stats.companies}</strong></article>
       <article><span>Registered profiles</span><strong>{stats.users}</strong></article>
       <article><span>Marketplace listings</span><strong>{stats.listings}</strong></article>
-      <article><span>Pending payments</span><strong>{stats.pending}</strong></article>
+      <article><span>Legacy pending payments</span><strong>{stats.pending}</strong></article>
     </div>
     <section className="sa-section">
       <div className="sa-section-head"><div><h2>Company oversight</h2><p>Latest 100 company workspaces.</p></div></div>
