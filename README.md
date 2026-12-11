@@ -1,35 +1,23 @@
-# OreConnect — verified mining marketplace
+# OreConnect — mining industry business network
 
-React + Vite + Tailwind landing page with a ShipX-style hero.
+React + Vite application for mining companies, contractors, suppliers, service providers, logistics operators and buyers.
 
 ## Run locally
+
 ```bash
 npm install
-npm run dev     # http://localhost:5173
-npm run build   # output in dist/
+npm run dev
+npm run build
 ```
 
-## Upload to GitHub
-1. Create an empty repository on github.com.
-2. Upload everything in this folder (drag and drop works), or:
-```bash
-git init && git add . && git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/YOUR-NAME/oreconnect.git
-git push -u origin main
-```
+## Deployment
 
-## Edit content
-All text, prices, listings and images live in `src/data.js`. Colours and fonts are in `tailwind.config.js`.
+The frontend is deployed through Vercel. Supabase database changes and Edge Functions are deployed separately; a Vercel deployment does not apply Supabase SQL or deploy Edge Functions.
 
-## Deploy
-Import the repo on Vercel or Netlify — build command `npm run build`, output folder `dist`.
+## Current subscription and verification policy
 
-## Supabase setup
-1. Create a project at supabase.com.
-2. Open **SQL Editor**, paste `supabase/migrations/001_schema.sql`, click **Run**. This creates all tables, security rules and the private `documents` storage.
-3. Copy `.env.example` to `.env` and paste your Project URL and anon key (Project Settings → API).
-4. On Vercel/Netlify add the same two values as environment variables.
+OreConnect has exactly two plans: Free ($0 permanently) and Pro ($49.99/month). The former $74.99 price is cancelled. Pro is one combined package; no extra tiers or add-ons are offered. Subscription checkout is disabled until secure Visa/Mastercard checkout is ready. EcoCash subscription payments are disabled.
 
-Folders: `src/` app pages · `src/lib/supabase.js` database connection · `supabase/migrations/` database setup · `public/` images and icons.
-Commission defaults are in the `commission_rules` table — change them there.
+Standard company verification is free and requires administrator review. Do not request a verification payment.
+
+Review `SUPABASE_SQL/20261211_free_pro_and_free_verification.sql` before applying it to the existing OreConnect Supabase project through SQL Editor. It preserves legacy plan, subscription and payment records while configuring permanent Free entitlements and free standard verification.
