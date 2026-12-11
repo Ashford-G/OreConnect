@@ -1,0 +1,341 @@
+/* ========================================================================== 
+   OreConnect light mode — limestone, stone and readable amber accents.
+   Loaded after existing presentation layers. Dark mode and application logic
+   are unchanged. All overrides require the existing light-mode selection.
+   ========================================================================== */
+
+:root[data-theme="light"],
+.app-shell[data-theme="light"] {
+  color-scheme: light;
+
+  /* Page, sidebar, main panel and cards */
+  --oc-light-page: #F5F3EE;
+  --oc-light-sidebar: #ECE8DF;
+  --oc-light-panel: #FAF9F6;
+  --oc-light-card: #FFFFFF;
+  --oc-light-line: #DDD7CA;
+  --oc-light-card-border: #E2DCCF;
+  --oc-light-shadow: 0 1px 3px rgba(60, 50, 30, 0.08);
+
+  /* Text */
+  --oc-light-heading: #1C1F23;
+  --oc-light-body: #3A3F45;
+  --oc-light-helper: #6B6F73;
+  --oc-light-card-text: #5A5F64;
+
+  /* Gold fills and readable gold wording are deliberately separate */
+  --oc-light-gold: #E0A800;
+  --oc-light-gold-text: #9A6B00;
+  --oc-light-selected: #FBF1D6;
+  --oc-light-selected-text: #7A5500;
+  --oc-light-icon-bg: #F1ECE0;
+  --oc-light-icon: #8A6A1F;
+
+  /* Status pairs */
+  --oc-light-verified: #2E7D4F;
+  --oc-light-verified-bg: #E3F1E8;
+  --oc-light-error: #B3261E;
+  --oc-light-error-bg: #FBE4E2;
+  --oc-light-info: #3F5566;
+  --oc-light-info-bg: #E8EEF2;
+}
+
+/* Override inherited workspace tokens only while light mode is selected. */
+.app-shell.authenticated[data-theme="light"] {
+  --db: var(--oc-light-page);
+  --panel: var(--oc-light-card);
+  --raised: var(--oc-light-panel);
+  --line: var(--oc-light-line);
+  --ink: var(--oc-light-heading);
+  --body: var(--oc-light-body);
+  --muted: var(--oc-light-helper);
+  --gold: var(--oc-light-gold);
+  --gold-hover: var(--oc-light-gold-text);
+  --gold-soft: var(--oc-light-selected);
+  --bg-ivory: var(--oc-light-page);
+  --bg-surface: var(--oc-light-card);
+  --bg-subtle: var(--oc-light-icon-bg);
+  --bg-hover: var(--oc-light-panel);
+  --ink-primary: var(--oc-light-heading);
+  --ink-secondary: var(--oc-light-body);
+  --ink-muted: var(--oc-light-helper);
+  --border: var(--oc-light-line);
+  --border-strong: var(--oc-light-card-border);
+  --forest-soft: var(--oc-light-verified-bg);
+  --forest-text: var(--oc-light-verified);
+  --danger-bg: var(--oc-light-error-bg);
+  --danger-text: var(--oc-light-error);
+  --info-bg: var(--oc-light-info-bg);
+  --info-text: var(--oc-light-info);
+  --info-border: var(--oc-light-line);
+  --sx-paper: var(--oc-light-card);
+  --sx-ivory: var(--oc-light-page);
+  --sx-line: var(--oc-light-line);
+  --sx-muted: var(--oc-light-helper);
+  --shadow-sm: var(--oc-light-shadow);
+}
+
+:root[data-theme="light"],
+:root[data-theme="light"] body,
+:root[data-theme="light"] #root,
+.app-shell.authenticated[data-theme="light"],
+.app-shell.authenticated[data-theme="light"] .app-body {
+  background: var(--oc-light-page) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .main-content {
+  background: var(--oc-light-panel) !important;
+  color: var(--oc-light-body) !important;
+}
+
+/* Navigation */
+.app-shell.authenticated[data-theme="light"] .sidebar {
+  background: var(--oc-light-sidebar) !important;
+  color: var(--oc-light-body) !important;
+  border-color: var(--oc-light-line) !important;
+  box-shadow: none !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .sidebar :is(p, span, small, label, strong, b, em, a, button, svg),
+.app-shell.authenticated[data-theme="light"] .nav-link {
+  color: var(--oc-light-body) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .sidebar-label,
+.app-shell.authenticated[data-theme="light"] .sidebar-card button,
+.app-shell.authenticated[data-theme="light"] .sidebar-card button *,
+.app-shell.authenticated[data-theme="light"] .sidebar-logout {
+  color: var(--oc-light-gold-text) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .nav-link:hover {
+  background: var(--oc-light-panel) !important;
+  border-color: var(--oc-light-line) !important;
+  color: var(--oc-light-heading) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .nav-link.active,
+.app-shell.authenticated[data-theme="light"] .nav-link:active {
+  background: var(--oc-light-selected) !important;
+  border-color: var(--oc-light-gold) !important;
+  box-shadow: inset 3px 0 var(--oc-light-gold) !important;
+  color: var(--oc-light-selected-text) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .nav-link.active *,
+.app-shell.authenticated[data-theme="light"] .nav-link:active * {
+  color: var(--oc-light-selected-text) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .sidebar-divider {
+  border-color: var(--oc-light-line) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .sidebar-card {
+  background: var(--oc-light-panel) !important;
+  border-color: var(--oc-light-card-border) !important;
+  color: var(--oc-light-heading) !important;
+  box-shadow: var(--oc-light-shadow) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .sidebar-card strong {
+  color: var(--oc-light-heading) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .sidebar-card p,
+.app-shell.authenticated[data-theme="light"] .sidebar-foot {
+  color: var(--oc-light-helper) !important;
+}
+
+/* Card and feature surfaces; image covers and the charcoal header stay intact. */
+.app-shell.authenticated[data-theme="light"] :is(
+  .panel, .card, .stat-card, .metric-card, .action-card, .overview-card,
+  .workspace-card, .directory-card, .listing-card, .rfq-card, .company-card,
+  .company-row, .company-banner, .welcome-panel, .dealbook-card,
+  .subscription-card, .sidebar-card, .modal-card, .modal-content,
+  .table-wrap, .table-container, .empty-state, .filter-panel, .toolbar,
+  .detail-card, .form-card, .summary-card, .tab-panel, .workspace-panel,
+  .cm-shell, .cm-profile-top, .cm-form, .cm-private-form, .cm-gallery-section,
+  .cm-team-section, .cm-tabs, .cm-member-list, .cm-member, .cm-photo,
+  .cm-invite-form, .cm-role-note, .cm-gallery-empty, .cm-empty,
+  .cg-shell, .cg-tabs, .cg-content, .cg-step-note, .cg-payment-card,
+  .cg-upload, .cg-doc, .cg-submit-row, .cg-admin-doc, .cg-empty,
+  .company-profile-hero, .company-profile-identity,
+  .sub-plan, .sub-payment, .sub-pay-form, .sub-empty,
+  .dealbook-metric, .dealbook-table-wrap, .dealbook-modal, .dealbook-entry-form,
+  .sa-section, .ore-message-panel, .ore-chat-layout, .ore-chat-list,
+  .ore-chat-thread, .ore-chat-compose, .ore-thread-heading, .ore-start-chat,
+  .ore-message
+) {
+  background: var(--oc-light-card) !important;
+  color: var(--oc-light-card-text) !important;
+  border-color: var(--oc-light-card-border) !important;
+  box-shadow: var(--oc-light-shadow) !important;
+}
+
+/* Extra nesting matches the existing feature-specific dark overrides. */
+.app-shell.authenticated[data-theme="light"] :is(.cm-shell, .cg-shell, .sub-center, .dealbook-page, .main-content) :is(
+  .cm-profile-top, .cm-form, .cm-private-form, .cm-gallery-section,
+  .cm-team-section, .cm-tabs, .cm-member-list, .cm-member, .cm-photo,
+  .cm-invite-form, .cm-role-note, .cm-gallery-empty, .cm-empty,
+  .cg-tabs, .cg-content, .cg-step-note, .cg-payment-card, .cg-upload,
+  .cg-doc, .cg-submit-row, .cg-admin-doc, .cg-empty,
+  .sub-plan, .sub-payment, .sub-pay-form, .sub-empty,
+  .dealbook-metric, .dealbook-table-wrap, .dealbook-modal, .dealbook-entry-form,
+  .table-wrap, .table-container, .empty-state, .filter-panel, .toolbar,
+  .detail-card, .form-card, .summary-card, .tab-panel, .workspace-panel
+) {
+  background: var(--oc-light-card) !important;
+  border-color: var(--oc-light-card-border) !important;
+}
+
+/* Typography: remove the old transparent/white heading treatment. */
+.app-shell.authenticated[data-theme="light"] :is(.main-content, .modal-card, .cm-shell, .cg-shell, .sub-center, .dealbook-page) :is(h1, h2, h3, h4, h5, h6, strong, b) {
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor;
+  color: var(--oc-light-heading) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] :is(.main-content, .modal-card, .cm-shell, .cg-shell, .sub-center, .dealbook-page) :is(p, label, li, td, th, span, small) {
+  color: var(--oc-light-body) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] :is(.action-card, .metric-card, .company-banner, .welcome-panel, .company-row) :is(p, span, small) {
+  color: var(--oc-light-card-text) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] :is(.page-heading, .panel-heading, .section-heading) p,
+.app-shell.authenticated[data-theme="light"] .main-content :is(.muted, .small, .helper-text, .field-hint, .description, .card-meta, .company-type, .listing-desc, .cm-muted, .ore-message-note) {
+  color: var(--oc-light-helper) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .main-content :is(.eyebrow, .gold, .text-gold, .action-arrow, .sub-eyebrow, .sub-link, .sa-eyebrow) {
+  color: var(--oc-light-gold-text) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .main-content :is(.metric-icon, .action-icon, .welcome-icon, .company-avatar),
+.app-shell.authenticated[data-theme="light"] .main-content :is(.metric-icon, .action-icon, .welcome-icon, .company-avatar) * {
+  background: var(--oc-light-icon-bg) !important;
+  color: var(--oc-light-icon) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .metric-card::before {
+  background: var(--oc-light-gold) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .action-card:hover {
+  background: var(--oc-light-card) !important;
+  border-color: var(--oc-light-gold) !important;
+  box-shadow: var(--oc-light-shadow) !important;
+}
+
+/* Controls */
+.app-shell.authenticated[data-theme="light"] :is(.main-content, .modal-card, .cm-shell, .cg-shell, .sub-center, .dealbook-page) :is(input, select, textarea, .search-box, .ore-chat-search) {
+  background: var(--oc-light-card) !important;
+  color: var(--oc-light-body) !important;
+  border-color: var(--oc-light-line) !important;
+  caret-color: var(--oc-light-heading);
+}
+
+.app-shell.authenticated[data-theme="light"] .field {
+  background: transparent !important;
+  color: var(--oc-light-body) !important;
+  border-color: var(--oc-light-line) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] :is(.main-content, .modal-card, .cm-shell, .cg-shell, .sub-center, .dealbook-page) :is(input, textarea)::placeholder {
+  color: var(--oc-light-helper) !important;
+  opacity: 1 !important;
+}
+
+.app-shell.authenticated[data-theme="light"] :is(.main-content, .modal-card, .cm-shell, .cg-shell, .sub-center, .dealbook-page) :is(.btn-primary, .cm-btn.primary, .cg-btn.primary, .sub-button:not(.secondary), .button-primary),
+.app-shell.authenticated[data-theme="light"] :is(.main-content, .modal-card, .cm-shell, .cg-shell, .sub-center, .dealbook-page) :is(.btn-primary, .cm-btn.primary, .cg-btn.primary, .sub-button:not(.secondary), .button-primary) * {
+  background: var(--oc-light-gold) !important;
+  border-color: var(--oc-light-gold) !important;
+  color: var(--oc-light-heading) !important;
+  box-shadow: var(--oc-light-shadow) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] :is(.main-content, .modal-card, .cm-shell, .cg-shell, .sub-center, .dealbook-page) :is(.btn-secondary, .cm-btn:not(.primary), .cg-btn:not(.primary), .sub-button.secondary),
+.app-shell.authenticated[data-theme="light"] :is(.main-content, .modal-card, .cm-shell, .cg-shell, .sub-center, .dealbook-page) :is(.btn-secondary, .cm-btn:not(.primary), .cg-btn:not(.primary), .sub-button.secondary) * {
+  background: var(--oc-light-card) !important;
+  color: var(--oc-light-body) !important;
+  border-color: var(--oc-light-line) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--oc-light-gold-text) !important;
+  outline-offset: 2px !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .main-content :is(th, thead th) {
+  background: var(--oc-light-sidebar) !important;
+  color: var(--oc-light-heading) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] :is(.main-content, .dealbook-page) :is(td, th, .panel-heading, .ore-mail-heading, .ore-mail-folders) {
+  border-color: var(--oc-light-line) !important;
+}
+
+/* Status labels take precedence over generic card text, including banners. */
+.app-shell.authenticated[data-theme="light"] :is(.main-content, .company-banner, .cm-shell, .cg-shell, .sub-center, .dealbook-page) :is(
+  .status-verified, .status-approved, .status-published, .status-open,
+  .status-accepted, .status-completed, .sub-status.approved,
+  .dealbook-status.completed, .sa-pill.active
+) {
+  background: var(--oc-light-verified-bg) !important;
+  color: var(--oc-light-verified) !important;
+  border-color: var(--oc-light-verified-bg) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] :is(.main-content, .company-banner, .cm-shell, .cg-shell, .sub-center, .dealbook-page) :is(
+  .status-pending, .status-unverified, .status-under_review, .status-submitted,
+  .status-draft, .sub-status.pending
+) {
+  background: var(--oc-light-selected) !important;
+  color: var(--oc-light-gold-text) !important;
+  border-color: var(--oc-light-selected) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] :is(.main-content, .company-banner, .cm-shell, .cg-shell, .sub-center, .dealbook-page) :is(
+  .status-rejected, .status-cancelled, .status-closed, .sub-status.rejected,
+  .dealbook-status.cancelled, .sa-pill.suspended
+) {
+  background: var(--oc-light-error-bg) !important;
+  color: var(--oc-light-error) !important;
+  border-color: var(--oc-light-error-bg) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .notice.info,
+.app-shell.authenticated[data-theme="light"] .notice.info * {
+  background: var(--oc-light-info-bg) !important;
+  color: var(--oc-light-info) !important;
+  border-color: var(--oc-light-line) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .notice.success,
+.app-shell.authenticated[data-theme="light"] .notice.success * {
+  background: var(--oc-light-verified-bg) !important;
+  color: var(--oc-light-verified) !important;
+}
+
+.app-shell.authenticated[data-theme="light"] .notice.error,
+.app-shell.authenticated[data-theme="light"] .notice.error * {
+  background: var(--oc-light-error-bg) !important;
+  color: var(--oc-light-error) !important;
+}
+
+/* Preserve readable captions on real company cover images. */
+.app-shell.authenticated[data-theme="light"] .cm-shell .cm-cover :is(h1, h2, h3, p, span, small, strong, b),
+.app-shell.authenticated[data-theme="light"] .company-profile-cover :is(h1, h2, h3, p, span, small, strong, b) {
+  color: #FFFFFF !important;
+}
+
+/* Remove the inherited charcoal footer strip and match page dividers. */
+.app-shell.authenticated[data-theme="light"] .sidebar-foot {
+  background: transparent !important;
+}
+
+.app-shell.authenticated[data-theme="light"] :is(.page-heading, .panel-heading, .section-heading, .mobile-brand-row) {
+  border-color: var(--oc-light-line) !important;
+}

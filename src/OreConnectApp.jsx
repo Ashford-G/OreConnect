@@ -5,6 +5,7 @@ import { hasSupabaseConfig } from "./lib/supabase";
 import "./oreconnect-brand.css";
 import "./oreconnect-3d.css";
 import "./oreconnect-auth-dark.css";
+import "./oreconnect-light.css";
 
 export default function OreConnectApp() {
   return (
