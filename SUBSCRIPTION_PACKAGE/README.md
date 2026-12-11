@@ -1,37 +1,20 @@
-# OreConnect Subscription Upgrade
+# OreConnect subscriptions — current launch policy
 
-This package contains the subscription frontend integrated into the current OreConnect source.
+This folder contains an older subscription implementation and is retained for historical reference. It is not the active subscription screen. The active screen is `src/components/SubscriptionCenter.jsx`.
 
-## Included
-- src/components/SubscriptionCenter.jsx: customer subscription and admin payment-review screen.
-- src/components/subscription-center.css: isolated styles for the subscription screens.
-- Updated src/App.jsx: adds a Subscriptions navigation item and renders the new screen.
-- BACKEND_STATUS.md: describes the live Supabase implementation and what is already configured.
+## Current plans
 
-## Live Supabase backend
-The subscription database changes have already been applied directly to OreConnect's Supabase project. Do not run a duplicate migration manually. The active RPCs are is_platform_admin, submit_subscription_payment, review_subscription_payment and has_company_subscription_access.
+OreConnect has exactly two plans:
 
-The private admin registry has RLS enabled and forced, with a narrowly scoped policy for the postgres function owner only. The three designated admin users were tested using authenticated-role checks and each returned true.
+- **Free — $0 permanently.** Basic company profile, directory and marketplace access, basic messaging, RFQs/quotations, up to 5 active listings and up to 2 team accounts. Standard company verification is free.
+- **Pro — $49.99/month.** One combined paid package containing the complete Pro feature set, including unlimited active listings, up to 30 team accounts, team roles, full procurement workflows, Dealbook, media gallery, advanced reporting, multiple sites, extended audit logs, priority support and custom onboarding.
 
-## Payment workflow
-1. A company manager selects a monthly USD plan.
-2. The app displays EcoCash number 0786231767.
-3. The manager submits the EcoCash reference and optional proof.
-4. The payment appears in the Admin > Subscriptions queue.
-5. An admin verifies the transaction in the actual EcoCash account/statement and clicks Approve or Reject.
-6. Approval activates the plan for one month. A rejected payment does not grant access.
+The former $74.99 price is cancelled. There are no other plans, add-ons or tiers.
 
-A proof upload is optional. A screenshot or payment reference alone is not proof that funds were received.
+## Payment status
 
-## Pricing
-- Starter: $19/month
-- Professional: $39/month
-- Enterprise: $99/month
-- Eligible company owners receive one three-day trial.
+Subscription checkout is disabled until secure Visa/Mastercard checkout is configured and verified. EcoCash subscription payments and manual payment approval are not available. Do not request or collect payment details. Historical payment records remain read-only for audit purposes.
 
-## Important
-- This is a manual EcoCash review process, not an automated EcoCash API integration.
-- Company verification remains separate from paid subscription.
-- Enterprise capabilities that are not yet built remain marked unavailable in feature metadata.
-- Do not advertise or enforce feature gates until end-to-end tests have been completed.
-- The app has been production-built successfully. Real payment submission, private file upload, and admin approval still require live authenticated testing.
+## Backend update
+
+The SQL file in `SUPABASE_SQL/20261211_free_pro_and_free_verification.sql` updates the live subscription entitlements and makes standard company verification free. Review it and apply it to the existing OreConnect Supabase project using the Supabase SQL Editor. Do not rerun the original subscription migrations or delete historical rows.

@@ -1,21 +1,22 @@
-# Backend deployment status (live Supabase)
+# OreConnect backend subscription status — launch policy
 
-The following is already configured in the live project:
+This file replaces the earlier backend status notes, which described a legacy three-tier EcoCash workflow.
 
-- USD plans: Starter $19, Professional $39, Enterprise $99, monthly.
-- Three-day introductory trial record and automatic company-creation trial trigger.
-- One-trial-per-account and one-trial-per-company uniqueness controls.
-- subscription_payments table with pending/approved/rejected statuses.
-- Private subscription-payment-proofs storage bucket with company/admin access policies.
-- Server-side payment submission and admin review RPCs.
-- Admin bypass through private.platform_admins.
-- RLS enabled on private.platform_admins, with FORCE ROW LEVEL SECURITY.
-- The admin table has no grants to anon or authenticated; only its owner has table privileges.
-- A single RLS policy grants access only to the postgres owner role, which is needed for the SECURITY DEFINER admin-check function to continue working under FORCE RLS.
-- Subscription tables have RLS enabled; direct authenticated writes to subscription state have been revoked. Customers submit via the checked RPC; admins approve via the checked RPC.
+## Current launch configuration
 
-All three platform admin accounts were tested under the authenticated database role and each returned true.
+- Two plans only: Free ($0 permanently) and Pro ($49.99/month).
+- The former $74.99 Pro price is cancelled.
+- Free access must not expire after a trial period.
+- Pro includes the combined feature set; no add-ons or additional tiers.
+- Subscription checkout remains disabled until secure Visa/Mastercard checkout is configured and verified.
+- EcoCash subscription payment functions are disabled.
+- Standard company verification is free and remains subject to administrator review.
+- Legacy payment and verification-attempt rows are retained; they are not proof of a new subscription or a requirement for free verification.
 
-The Supabase security advisor still reports three SECURITY DEFINER RPC warnings because signed-in users can call the RPC endpoints. These functions are intentionally callable: they validate company-manager permissions or platform-admin status internally before performing writes. Continue reviewing these warnings and test all authorization paths before launch.
+## Required database behavior
 
-Additional Auth security controls such as leaked-password protection, MFA requirements, and CAPTCHA have intentionally not been changed. The owner plans to enable the remaining launch security controls after upgrading to Pro.
+The active entitlement functions must return Free entitlements when a company has no current Pro subscription. Active Pro subscriptions use the Pro feature set. Expired trials and legacy plans must fall back to Free rather than blocking company access.
+
+The `submit_company_verification` RPC must require an authorised company manager and at least one pending verification document, but must not require a paid verification attempt.
+
+Apply `SUPABASE_SQL/20261211_free_pro_and_free_verification.sql` to the existing OreConnect project after reviewing it. This is a manual SQL update; Vercel deployment does not apply Supabase SQL automatically.
