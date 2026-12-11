@@ -227,7 +227,7 @@
   .cm-role-note, .cm-secure, .cm-form-heading, .cm-member-list, .cm-gallery-empty,
   .dealbook-entry-form, .dealbook-entry-list, .dealbook-filters, .dealbook-empty,
   .dealbook-status-edit, .dealbook-overlay, .sub-plan, .sub-current, .sub-payment,
-  .sub-pay-form, .sub-review, .sub-stats, .sub-admin-note, .sub-empty, .sub-message,
+  .sub-pay-form, .sub-review, .sub-stats, .sub-admin-note, .sub-empty, .sub-message, .sub-payment-notice,
   .sub-filters, .sub-payment-grid, .sub-payment-top
 ) {
   background-color: var(--oc-theme-surface-raised) !important;
@@ -239,7 +239,7 @@
   .cm-role-note, .cm-secure, .cm-form-heading, .cm-member-list, .cm-gallery-empty,
   .dealbook-entry-form, .dealbook-entry-list, .dealbook-filters, .dealbook-empty,
   .dealbook-status-edit, .dealbook-overlay, .sub-plan, .sub-current, .sub-payment,
-  .sub-pay-form, .sub-review, .sub-stats, .sub-admin-note, .sub-empty, .sub-message,
+  .sub-pay-form, .sub-review, .sub-stats, .sub-admin-note, .sub-empty, .sub-message, .sub-payment-notice,
   .sub-filters, .sub-payment-grid, .sub-payment-top
 ) :is(h1, h2, h3, h4, p, span, small, label, strong, b, em, li, dt, dd, th, td, a, div) {
   color: var(--oc-theme-text) !important;
