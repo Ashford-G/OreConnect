@@ -400,3 +400,108 @@
 }
 .app-shell.authenticated .dealbook-page .dealbook-status.completed { color: #315b3d !important; }
 .app-shell.authenticated .dealbook-page .dealbook-status.cancelled { color: #87453d !important; }
+
+/* --------------------------------------------------------------------------
+   Subscription dark mode: keep every text/surface pair in the selected theme.
+   Extra specificity overrides the legacy white-card rules above without
+   changing light mode, membership behaviour or payment handling.
+   -------------------------------------------------------------------------- */
+.app-shell.authenticated[data-theme="dark"] .sub-center {
+  --text: var(--oc-theme-text, #F2F4F5);
+  --muted: var(--oc-theme-muted, #C0C7CC);
+  --surface: var(--oc-theme-surface-raised, #252C32);
+  --border: var(--oc-theme-border, #46515A);
+  color: var(--text) !important;
+}
+
+.app-shell.authenticated[data-theme="dark"] .sub-center :is(
+  .sub-stats > div, .sub-current > div, .sub-payment, .sub-plan,
+  .sub-pay-form, .sub-empty, .sub-payment-notice
+) {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.app-shell.authenticated[data-theme="dark"] .sub-center :is(
+  .sub-heading h2, .sub-plan h3, .sub-pay-form h3, .sub-payment-top strong,
+  .sub-current strong, .sub-stats strong, .sub-plan > strong, .sub-payment-grid b,
+  h2, h3, p, span, strong, b, li, label, small, div, del
+) {
+  color: var(--text) !important;
+}
+
+.app-shell.authenticated[data-theme="dark"] .sub-center :is(
+  .sub-heading p, .sub-plan p, .sub-pay-form p, .sub-stats span,
+  .sub-current span, .sub-payment small, .sub-plan strong small,
+  .sub-cancelled-price, .sub-cancelled-price del, .sub-admin-note,
+  .sub-empty, .sub-security-note, .sub-security-note span,
+  .sub-payment-notice p, .sub-legacy-heading span
+) {
+  color: var(--muted) !important;
+}
+
+.app-shell.authenticated[data-theme="dark"] .sub-center :is(
+  .sub-eyebrow, .sub-plan > span, .sub-link
+) {
+  color: #FFC93C !important;
+}
+
+.app-shell.authenticated[data-theme="dark"] .sub-center .sub-plan.featured {
+  border-color: #BD8A35 !important;
+}
+
+.app-shell.authenticated[data-theme="dark"] .sub-center :is(
+  .sub-review input, .sub-pay-form input, .sub-pay-form select
+) {
+  background: var(--oc-theme-control, #1B2227) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  caret-color: #FFC93C;
+}
+
+.app-shell.authenticated[data-theme="dark"] .sub-center :is(
+  .sub-review input, .sub-pay-form input
+)::placeholder {
+  color: var(--muted) !important;
+  opacity: 1 !important;
+}
+
+/* Disabled checkout remains disabled, but its explanation stays readable. */
+.app-shell.authenticated[data-theme="dark"] .sub-center .sub-button,
+.app-shell.authenticated[data-theme="dark"] .sub-center .sub-button:disabled,
+.app-shell.authenticated[data-theme="dark"] .sub-center .sub-button * {
+  background: #FFC93C !important;
+  color: #282D31 !important;
+  opacity: 1;
+}
+
+.app-shell.authenticated[data-theme="dark"] .sub-center .sub-button.secondary,
+.app-shell.authenticated[data-theme="dark"] .sub-center .sub-button.secondary * {
+  background: #39434B !important;
+  color: #F2F4F5 !important;
+}
+
+/* Restore semantic badge colours after the general subscription text rule. */
+.app-shell.authenticated[data-theme="dark"] .sub-center .sub-status {
+  background: #39434B !important;
+  color: #F2F4F5 !important;
+}
+.app-shell.authenticated[data-theme="dark"] .sub-center .sub-status.pending {
+  background: #FFF4D6 !important;
+  color: #805500 !important;
+}
+.app-shell.authenticated[data-theme="dark"] .sub-center .sub-status.approved {
+  background: #DCFAE6 !important;
+  color: #05603A !important;
+}
+.app-shell.authenticated[data-theme="dark"] .sub-center .sub-status.rejected,
+.app-shell.authenticated[data-theme="dark"] .sub-center .sub-cancelled-price b {
+  background: #FEE4E2 !important;
+  color: #912018 !important;
+}
+.app-shell.authenticated[data-theme="dark"] .sub-center .sub-message,
+.app-shell.authenticated[data-theme="dark"] .sub-center .sub-message * {
+  background: #FEF7E8 !important;
+  color: #805B16 !important;
+}
