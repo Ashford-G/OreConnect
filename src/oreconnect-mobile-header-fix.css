@@ -1,19 +1,26 @@
-/* OreConnect mobile header fit — visual-only responsive correction. */
-@media (max-width: 640px) {
+/* OreConnect mobile-device header fit.
+   Use input capabilities as well as viewport width: browser zoom-out increases
+   the CSS viewport and can otherwise disable ordinary max-width breakpoints. */
+@media (pointer: coarse) and (hover: none), (max-width: 900px) {
   .app-shell .topbar {
     box-sizing: border-box;
+    display: flex;
+    flex-wrap: nowrap;
     width: 100%;
     min-width: 0;
     gap: 8px;
     padding-inline: 10px !important;
+    overflow: hidden;
   }
 
   .app-shell .topbar .brand {
     flex: 0 1 auto;
     min-width: 0;
+    max-width: 42%;
     gap: 7px;
-    font-size: clamp(15px, 4.2vw, 18px);
+    font-size: clamp(14px, 4.2vw, 18px);
     white-space: nowrap;
+    overflow: hidden;
   }
 
   .app-shell .topbar .brand-logo {
@@ -24,16 +31,26 @@
 
   .app-shell .topbar .brand > span:last-child {
     min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .app-shell .topbar .topbar-right {
+    display: flex;
     flex: 0 1 auto;
     min-width: 0;
+    margin-left: auto;
     gap: 6px;
+    justify-content: flex-end;
+  }
+
+  .app-shell .topbar .user-chip {
+    display: none !important;
   }
 
   .app-shell .topbar .theme-toggle {
+    display: inline-flex;
     flex: 0 0 36px;
     width: 36px;
     min-width: 36px;
@@ -46,9 +63,9 @@
   }
 
   .app-shell .topbar .company-switch {
-    flex: 1 1 auto;
-    width: clamp(72px, 26vw, 104px);
-    min-width: 0;
+    flex: 0 1 104px;
+    width: 104px;
+    min-width: 64px;
     max-width: 104px;
     padding-inline: 6px;
     overflow: hidden;
@@ -57,11 +74,12 @@
   }
 
   .app-shell .topbar .mobile-menu {
+    display: inline-flex;
     flex: 0 0 36px;
     width: 36px;
     min-width: 36px;
     height: 36px;
-    margin-left: 0;
+    margin: 0;
   }
 }
 
