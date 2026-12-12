@@ -25,7 +25,6 @@ import "./oreconnect-typography.css";
 import "./oreconnect-text-contrast.css";
 import "./oreconnect-redesign.css";
 import "./oreconnect-theme.css";
-import "./oreconnect-public-dark-fix.css";
 
 const BUSINESS_TYPES = [
   ["mine_operator", "Mine operator"],
@@ -160,7 +159,7 @@ function App() {
         .select("id,company_id,category,title,description,price,currency,quantity,unit,location,status,created_at,companies(id,legal_name,trading_name,business_type,city,province,verification_status)")
         .eq("status", "published").order("created_at", { ascending: false }).limit(60),
       supabase.from("rfqs")
-        .select("id,buyer_company_id,category,title,description,quantity,unit,delivery_location,required_by,budget_min,budget_max,currency,status,created_at,companies(id,legal_name,trading_name,city,province,verification_status)")
+        .select("id,buyer_company_id,category,title,description,quantity,unit,delivery_location,required_by,budget_min,budget_max,currency,status,created_at,companies!rfqs_buyer_company_id_fkey(id,legal_name,trading_name,city,province,verification_status)")
         .eq("visibility", "public").in("status", ["open", "under_review"])
         .order("created_at", { ascending: false }).limit(60),
     ]);
