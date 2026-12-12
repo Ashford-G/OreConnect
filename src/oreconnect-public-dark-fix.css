@@ -23,3 +23,13 @@
 .app-shell[data-theme="dark"] .sx-search input::placeholder{color:#9eaaa3 !important}
 .app-shell[data-theme="dark"] .sx-search .sx-pill-dark{background:#e6b64a !important;color:#18231f !important;border-color:transparent !important}
 .app-shell[data-theme="dark"] .sx-search .sx-pill-dark *{color:#18231f !important}
+
+/* Dark theme hero image (light theme keeps /oreconnect-hero.jpg) */
+.app-shell[data-theme="dark"] .sx-hero{
+  background:
+    linear-gradient(180deg, rgba(8,12,16,.70) 0%, rgba(8,12,16,.30) 40%, rgba(8,12,16,.85) 100%),
+    url("/oreconnect-hero-dark.jpg") 30% 60% / cover no-repeat !important;
+}
+.app-shell[data-theme="dark"] .oc-hero-image{
+  background: url("/oreconnect-hero-dark.jpg") 30% center / cover no-repeat !important;
+}
