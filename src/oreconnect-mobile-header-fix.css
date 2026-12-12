@@ -118,3 +118,93 @@
     font-size: 10px;
   }
 }
+
+/* Keep the whole workspace within its layout viewport at every zoom level.
+   Shrink the grid items, not the header; wide tables remain locally scrollable. */
+.oc3d-root > .app-shell.authenticated {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.app-shell.authenticated > .topbar {
+  position: sticky;
+  top: 0;
+  align-self: stretch;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 68px;
+  height: auto;
+  box-sizing: border-box;
+  background: var(--oc-header-surface, #14191C) !important;
+  overflow: visible;
+}
+.app-shell.authenticated > .app-body,
+.app-shell.authenticated > .app-body > .main-content,
+.app-shell.authenticated .main-content > *,
+.app-shell.authenticated .dealbook-page,
+.app-shell.authenticated .ore-message-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+.app-shell.authenticated :is(.dealbook-table-wrap, .table-wrap, .table-container) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.app-shell.authenticated .dealbook-filters :is(label, input, select) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Mobile input capabilities survive pinch zoom even if the CSS viewport grows.
+   Match the mobile sidebar behaviour too, so hidden desktop navigation cannot
+   create a second column or expand the workspace beyond the header. */
+@media (pointer: coarse) and (hover: none), (max-width: 900px) {
+  .app-shell.authenticated > .app-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell.authenticated > .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding-block: 10px;
+  }
+  .app-shell.authenticated > .topbar .brand {
+    width: auto;
+    max-width: 100%;
+  }
+  .app-shell.authenticated > .topbar .topbar-right {
+    flex-shrink: 0;
+  }
+  .app-shell.authenticated > .app-body > .sidebar {
+    position: fixed;
+    top: 68px;
+    bottom: 0;
+    left: 0;
+    width: min(264px, 85vw);
+    max-width: 100%;
+    z-index: 50;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 180ms ease;
+  }
+  .app-shell.authenticated > .app-body > .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+}
+
+@media (pointer: coarse) and (hover: none), (max-width: 900px) {
+  .app-shell.authenticated .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 68px 0 0;
+    z-index: 40;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    background: rgba(17, 25, 21, 0.42);
+    cursor: pointer;
+  }
+}

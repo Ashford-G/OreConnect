@@ -505,3 +505,175 @@
   background: #FEF7E8 !important;
   color: #805B16 !important;
 }
+
+/* Dealbook dark mode: pair every surface with its matching readable ink. */
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page {
+  --dealbook-surface: var(--oc-theme-surface-raised, #252C32);
+  --dealbook-control: var(--oc-theme-control, #1B2227);
+  --dealbook-ink: var(--oc-theme-text, #F2F4F5);
+  --dealbook-muted: var(--oc-theme-muted, #C0C7CC);
+  --dealbook-line: var(--oc-theme-border, #46515A);
+  --dealbook-hover: var(--oc-theme-hover, #30383F);
+  --dealbook-accent: #FFC93C;
+  color: var(--dealbook-ink) !important;
+  min-width: 0;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page :is(
+  .dealbook-metric, .dealbook-table-wrap, .dealbook-modal, .dealbook-entry-form
+) {
+  background: var(--dealbook-surface) !important;
+  color: var(--dealbook-ink) !important;
+  border-color: var(--dealbook-line) !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page :is(
+  h1, h2, h3, h4, p, label, small, strong, span, b, td, th
+) {
+  color: var(--dealbook-ink) !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page :is(
+  .dealbook-head p, .dealbook-metric small, .dealbook-metric span,
+  .dealbook-table td small, .dealbook-modal-head p, .dealbook-entry-list small,
+  .dealbook-empty p, .dealbook-field span
+) {
+  color: var(--dealbook-muted) !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page :is(
+  .eyebrow, .dealbook-metric svg, .dealbook-empty > svg,
+  .dealbook-row-actions button, .dealbook-upload
+) {
+  color: var(--dealbook-accent) !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .dealbook-table th {
+  background: var(--oc-theme-table-head, #303940) !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page :is(
+  .dealbook-table td, .dealbook-entry-list, .dealbook-entry-list > div,
+  .dealbook-upload
+) {
+  border-color: var(--dealbook-line) !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .dealbook-table tbody tr:hover {
+  background: var(--dealbook-hover) !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page :is(
+  .dealbook-filters label, input, select, textarea
+) {
+  background: var(--dealbook-control) !important;
+  color: var(--dealbook-ink) !important;
+  border-color: var(--dealbook-line) !important;
+  caret-color: var(--dealbook-accent);
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .dealbook-filters label {
+  min-width: 0;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .dealbook-filters input {
+  min-width: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page :is(
+  input, textarea
+)::placeholder {
+  color: var(--dealbook-muted) !important;
+  opacity: 1 !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page select option {
+  background: var(--dealbook-control);
+  color: var(--dealbook-ink);
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .button-secondary {
+  background: var(--dealbook-hover) !important;
+  color: var(--dealbook-ink) !important;
+  border-color: var(--dealbook-line) !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .button-primary,
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .button-primary * {
+  background: var(--dealbook-accent) !important;
+  color: var(--oc-light-heading, #1C1F23) !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .dealbook-modal-head > button {
+  background: transparent;
+  color: var(--dealbook-ink) !important;
+  border-color: var(--dealbook-line);
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .dealbook-status {
+  background: var(--dealbook-hover) !important;
+  color: var(--dealbook-ink) !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .dealbook-status.completed {
+  background: #DCFAE6 !important;
+  color: #05603A !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .dealbook-status.cancelled {
+  background: #FEE4E2 !important;
+  color: #912018 !important;
+}
+
+/* Legal footer and cookie preferences: theme the surfaces as well as the text. */
+.app-shell[data-theme="dark"] :is(.ore-legal-footer, .oc-cookie-card) {
+  --legal-surface: var(--oc-theme-surface-raised, #252C32);
+  --legal-ink: var(--oc-theme-text, #F2F4F5);
+  --legal-muted: var(--oc-theme-muted, #C0C7CC);
+  --legal-line: var(--oc-theme-border, #46515A);
+  --legal-accent: #FFC93C;
+  background: var(--legal-surface) !important;
+  color: var(--legal-ink) !important;
+  border-color: var(--legal-line) !important;
+  color-scheme: dark;
+}
+.app-shell[data-theme="dark"] .ore-legal-footer > span,
+.app-shell[data-theme="dark"] .oc-cookie-card :is(p, small) {
+  color: var(--legal-muted) !important;
+}
+.app-shell[data-theme="dark"] .ore-legal-footer :is(a, button),
+.app-shell[data-theme="dark"] .oc-cookie-copy a {
+  color: var(--legal-accent) !important;
+  opacity: 1;
+}
+.app-shell[data-theme="dark"] .oc-cookie-card :is(strong, b, label) {
+  color: var(--legal-ink) !important;
+}
+.app-shell[data-theme="dark"] .oc-cookie-card :is(.oc-cookie-options label, .oc-cookie-icon) {
+  background: var(--oc-theme-hover, #30383F) !important;
+}
+.app-shell[data-theme="dark"] .oc-cookie-card .oc-cookie-icon {
+  color: var(--legal-accent) !important;
+}
+.app-shell[data-theme="dark"] .oc-cookie-actions button {
+  background: var(--oc-theme-control, #1B2227) !important;
+  color: var(--legal-ink) !important;
+  border-color: var(--legal-line) !important;
+}
+.app-shell[data-theme="dark"] .oc-cookie-actions .oc-cookie-primary {
+  background: var(--legal-accent) !important;
+  color: var(--oc-light-heading, #1C1F23) !important;
+  border-color: var(--legal-accent) !important;
+}
+.app-shell[data-theme="light"] :is(.ore-legal-footer, .oc-cookie-card) {
+  background: var(--oc-light-card, #FFFFFF) !important;
+  color: var(--oc-light-heading, #1C1F23) !important;
+  border-color: var(--oc-light-line, #DDD7CA) !important;
+}
+.app-shell[data-theme="light"] .ore-legal-footer > span,
+.app-shell[data-theme="light"] .oc-cookie-card :is(p, small) {
+  color: var(--oc-light-body, #3A3F45) !important;
+}
+.app-shell[data-theme="light"] .ore-legal-footer :is(a, button),
+.app-shell[data-theme="light"] .oc-cookie-copy a {
+  color: var(--oc-light-selected-text, #7A5500) !important;
+}
+
+/* The screenshot also shows a pale folder strip inside the dark Messages card. */
+.app-shell.authenticated[data-theme="dark"] .ore-mail-folders {
+  background: var(--oc-theme-surface, #20262B) !important;
+  border-color: var(--oc-theme-border, #46515A) !important;
+}
+.app-shell.authenticated[data-theme="dark"] .ore-mail-folders button {
+  color: var(--oc-theme-text, #F2F4F5) !important;
+}
+.app-shell.authenticated[data-theme="dark"] .ore-mail-folders button.active {
+  background: var(--oc-theme-hover, #30383F) !important;
+  color: #FFC93C !important;
+  border-color: var(--oc-theme-border, #46515A) !important;
+}
