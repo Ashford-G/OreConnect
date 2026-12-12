@@ -25,6 +25,7 @@ import "./oreconnect-typography.css";
 import "./oreconnect-text-contrast.css";
 import "./oreconnect-redesign.css";
 import "./oreconnect-theme.css";
+import "./oreconnect-public-dark-fix.css";
 
 const BUSINESS_TYPES = [
   ["mine_operator", "Mine operator"],

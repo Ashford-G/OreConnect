@@ -1,0 +1,25 @@
+/* Dark mode readability fix: public company preview + Discover search box (signed-out home). */
+.app-shell[data-theme="dark"] .sx-company-preview{background:#1c252c !important;border-color:rgba(255,255,255,.14) !important}
+.app-shell[data-theme="dark"] .sx-company-preview-content .sx-eyebrow{color:#e6b64a !important}
+.app-shell[data-theme="dark"] .sx-company-preview-content h2{color:#f5f3ec !important}
+.app-shell[data-theme="dark"] .sx-company-preview-type{color:#e6b64a !important}
+.app-shell[data-theme="dark"] .sx-company-preview-description{color:#c9d1cc !important}
+.app-shell[data-theme="dark"] .sx-company-preview-facts>div{background:#243039 !important;border-color:rgba(255,255,255,.12) !important}
+.app-shell[data-theme="dark"] .sx-company-preview-facts small{color:#9eaaa3 !important}
+.app-shell[data-theme="dark"] .sx-company-preview-facts strong{color:#f5f3ec !important}
+.app-shell[data-theme="dark"] .sx-company-preview-locked{background:rgba(230,182,74,.1) !important;border-color:rgba(230,182,74,.35) !important}
+.app-shell[data-theme="dark"] .sx-company-preview-locked strong{color:#f5f3ec !important}
+.app-shell[data-theme="dark"] .sx-company-preview-locked p{color:#c9d1cc !important}
+.app-shell[data-theme="dark"] .sx-company-preview-actions .sx-pill-dark{background:#f5f3ec !important;color:#172820 !important}
+.app-shell[data-theme="dark"] .sx-company-preview-actions .sx-pill-gold{background:#e6b64a !important;color:#18231f !important}
+.app-shell[data-theme="dark"] .sx-company-preview-cover .sx-status{max-width:calc(100% - 60px);margin-right:44px}
+
+.app-shell[data-theme="dark"] .sx-search{background:#1c252c !important;background-image:none !important;border-color:rgba(255,255,255,.12) !important;color:#f5f3ec !important}
+.app-shell[data-theme="dark"] .sx-search .sx-eyebrow{color:#e6b64a !important}
+.app-shell[data-theme="dark"] .sx-search h2{color:#f5f3ec !important}
+.app-shell[data-theme="dark"] .sx-search-controls{background:transparent !important}
+.app-shell[data-theme="dark"] :is(.sx-search .sx-input,.sx-search select){background:#243039 !important;color:#f5f3ec !important;border-color:rgba(255,255,255,.16) !important}
+.app-shell[data-theme="dark"] .sx-search input{background:transparent !important;color:#f5f3ec !important}
+.app-shell[data-theme="dark"] .sx-search input::placeholder{color:#9eaaa3 !important}
+.app-shell[data-theme="dark"] .sx-search .sx-pill-dark{background:#e6b64a !important;color:#18231f !important;border-color:transparent !important}
+.app-shell[data-theme="dark"] .sx-search .sx-pill-dark *{color:#18231f !important}
