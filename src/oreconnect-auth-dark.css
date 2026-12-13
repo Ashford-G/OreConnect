@@ -677,3 +677,59 @@
   color: #FFC93C !important;
   border-color: var(--oc-theme-border, #46515A) !important;
 }
+
+/* Deal chooser shared by money received, outstanding invoices and expenses. */
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .dealbook-deal-picker-list button {
+  background: var(--dealbook-control, #1B2227) !important;
+  color: var(--dealbook-ink, #F2F4F5) !important;
+  border-color: var(--dealbook-line, #46515A) !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .dealbook-deal-picker-list button:is(:hover, :focus-visible) {
+  background: var(--dealbook-hover, #30383F) !important;
+  border-color: var(--dealbook-accent, #FFC93C) !important;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .dealbook-deal-picker-list button:focus-visible {
+  outline: 2px solid var(--dealbook-accent, #FFC93C);
+  outline-offset: 3px;
+}
+.app-shell.authenticated[data-theme="dark"] .main-content .dealbook-page .dealbook-deal-picker-list small {
+  color: var(--dealbook-muted, #C0C7CC) !important;
+}
+
+/* Discover is also on the public home: keep its fix in the loaded theme layer. */
+.app-shell[data-theme="dark"] .sx-search {
+  background: var(--oc-theme-surface-raised, #252C32) !important;
+  background-image: none !important;
+  color: var(--oc-theme-text, #F2F4F5) !important;
+  border-color: var(--oc-theme-border, #46515A) !important;
+  color-scheme: dark;
+}
+.app-shell[data-theme="dark"] .sx-search :is(h2, p, label) {
+  color: var(--oc-theme-text, #F2F4F5) !important;
+}
+.app-shell[data-theme="dark"] .sx-search .sx-eyebrow {
+  color: #FFC93C !important;
+}
+.app-shell[data-theme="dark"] .sx-search .sx-search-controls {
+  background: transparent !important;
+}
+.app-shell[data-theme="dark"] .sx-search :is(.sx-input, select, select option) {
+  background: var(--oc-theme-control, #1B2227) !important;
+  color: var(--oc-theme-text, #F2F4F5) !important;
+  border-color: var(--oc-theme-border, #46515A) !important;
+}
+.app-shell[data-theme="dark"] .sx-search input {
+  background: transparent !important;
+  color: var(--oc-theme-text, #F2F4F5) !important;
+  caret-color: #FFC93C;
+}
+.app-shell[data-theme="dark"] .sx-search input::placeholder {
+  color: var(--oc-theme-muted, #C0C7CC) !important;
+  opacity: 1 !important;
+}
+.app-shell[data-theme="dark"] .sx-search .sx-pill-dark,
+.app-shell[data-theme="dark"] .sx-search .sx-pill-dark * {
+  background: #FFC93C !important;
+  color: #1C1F23 !important;
+  border-color: #FFC93C !important;
+}
