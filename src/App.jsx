@@ -77,6 +77,7 @@ function App() {
   const [activeCompanyId, setActiveCompanyId] = useState("");
   const [listings, setListings] = useState([]);
   const [rfqs, setRfqs] = useState([]);
+  const [publicLoadErrors, setPublicLoadErrors] = useState({});
   const [quotes, setQuotes] = useState([]);
   const [orders, setOrders] = useState([]);
   const [orderEvents, setOrderEvents] = useState([]);
@@ -156,13 +157,19 @@ function App() {
         .select("id,legal_name,trading_name,business_type,country_code,province,city,address,registration_number,description,website,logo_path,cover_path,verification_status,created_at")
         .eq("is_active", true).order("created_at", { ascending: false }).limit(60),
       supabase.from("listings")
-        .select("id,company_id,category,title,description,price,currency,quantity,unit,location,status,created_at,companies(id,legal_name,trading_name,business_type,city,province,verification_status)")
+        .select("id,company_id,category,title,description,price,currency,quantity,unit,location,status,created_at,companies!listings_company_id_fkey(id,legal_name,trading_name,business_type,city,province,verification_status)")
         .eq("status", "published").order("created_at", { ascending: false }).limit(60),
       supabase.from("rfqs")
         .select("id,buyer_company_id,category,title,description,quantity,unit,delivery_location,required_by,budget_min,budget_max,currency,status,created_at,companies!rfqs_buyer_company_id_fkey(id,legal_name,trading_name,city,province,verification_status)")
         .eq("visibility", "public").in("status", ["open", "under_review"])
         .order("created_at", { ascending: false }).limit(60),
     ]);
+
+    setPublicLoadErrors({
+      companies: companyResult.error?.message || "",
+      listings: listingResult.error?.message || "",
+      rfqs: rfqResult.error?.message || "",
+    });
 
     if (!companyResult.error) {
       const companiesData = companyResult.data || [];
@@ -184,6 +191,9 @@ function App() {
     }
     if (!listingResult.error) setListings(listingResult.data || []);
     if (!rfqResult.error) setRfqs(rfqResult.data || []);
+    if (companyResult.error) flash(`Company directory could not be loaded: ${messageOf(companyResult.error)}`, "error");
+    if (listingResult.error) flash(`Marketplace listings could not be loaded: ${messageOf(listingResult.error)}`, "error");
+    if (rfqResult.error) flash(`Procurement requests could not be loaded: ${messageOf(rfqResult.error)}`, "error");
   }, []);
 
   const loadPrivate = useCallback(async (userId) => {
@@ -742,14 +752,14 @@ function App() {
   });
 
   const filteredListings = listings.filter((item) => {
-    const text = `${item.title} ${item.description || ""} ${item.companies?.trading_name || ""} ${item.location || ""}`.toLowerCase();
+    const text = `${item.title} ${item.description || ""} ${item.companies?.trading_name || ""} ${item.companies?.legal_name || ""} ${item.location || ""} ${item.companies?.city || ""} ${item.companies?.province || ""}`.toLowerCase();
 
     return text.includes(query.toLowerCase()) &&
       (!categoryFilter || item.category === categoryFilter);
   });
 
   const filteredRfqs = rfqs.filter((item) => {
-    const text = `${item.title} ${item.description || ""} ${item.companies?.trading_name || ""} ${item.delivery_location || ""}`.toLowerCase();
+    const text = `${item.title} ${item.description || ""} ${item.companies?.trading_name || ""} ${item.companies?.legal_name || ""} ${item.delivery_location || ""} ${item.companies?.city || ""} ${item.companies?.province || ""}`.toLowerCase();
 
     return text.includes(query.toLowerCase()) &&
       (!categoryFilter || item.category === categoryFilter);
@@ -941,6 +951,7 @@ function App() {
               companies={filteredCompanies}
               listings={filteredListings}
               rfqs={filteredRfqs}
+              loadErrors={publicLoadErrors}
               query={query}
               setQuery={setQuery}
               categoryFilter={categoryFilter}
