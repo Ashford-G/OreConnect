@@ -152,6 +152,7 @@ export default function PublicMarketplaceHome({
   companies = [],
   listings = [],
   rfqs = [],
+  loadErrors = {},
   query = "",
   setQuery = () => {},
   categoryFilter = "",
@@ -296,23 +297,23 @@ export default function PublicMarketplaceHome({
           </div>
           <div className="sx-grid">
             {companies.slice(0, 6).map((c) => <CompanyCard key={c.id} company={c} onView={() => setPreviewCompany(c)} />)}
-            {companies.length === 0 && <Empty title="No companies found.">No company profiles match your search yet. Register your business to establish its presence.</Empty>}
+            {companies.length === 0 && <Empty title={loadErrors.companies ? "Company directory could not be loaded." : "No companies found."}>{loadErrors.companies || "No company profiles match your search yet. Register your business to establish its presence."}</Empty>}
           </div>
         </section>
 
         <section className="sx-split">
           <div id="marketplace">
-            <div className="sx-heading"><div><span className="sx-eyebrow"><Package size={13} /> Marketplace</span><h2>Latest listings</h2></div></div>
+            <div className="sx-heading"><div><span className="sx-eyebrow"><Package size={13} /> Marketplace</span><h2>Latest listings</h2></div><button type="button" className="sx-link" onClick={onRefresh}>Refresh <RefreshCw size={14} /></button></div>
             <div className="sx-stack">
               {listings.slice(0, 4).map((x) => <ListingRow key={x.id} item={x} />)}
-              {listings.length === 0 && <Empty title="No listings available yet.">Approved public listings will appear here when businesses publish them.</Empty>}
+              {listings.length === 0 && <Empty title={loadErrors.listings ? "Listings could not be loaded." : "No listings available yet."}>{loadErrors.listings || "Approved public listings will appear here when businesses publish them."}</Empty>}
             </div>
           </div>
           <div id="procurement">
-            <div className="sx-heading"><div><span className="sx-eyebrow"><ClipboardList size={13} /> Procurement</span><h2>Open requests</h2></div></div>
+            <div className="sx-heading"><div><span className="sx-eyebrow"><ClipboardList size={13} /> Procurement</span><h2>Open requests</h2></div><button type="button" className="sx-link" onClick={onRefresh}>Refresh <RefreshCw size={14} /></button></div>
             <div className="sx-stack">
               {rfqs.slice(0, 4).map((x) => <RequestRow key={x.id} item={x} />)}
-              {rfqs.length === 0 && <Empty title="No open requests at the moment.">Public requests for quotation will appear here as buyers publish them.</Empty>}
+              {rfqs.length === 0 && <Empty title={loadErrors.rfqs ? "Procurement requests could not be loaded." : "No open requests at the moment."}>{loadErrors.rfqs || "Public requests for quotation will appear here as buyers publish them."}</Empty>}
             </div>
           </div>
         </section>
