@@ -1,0 +1,121 @@
+/* OreConnect — About page. Colours follow the brand: gray, silver, yellow. */
+.oab-page {
+  --oab-ink: #1c2023;
+  --oab-muted: #596168;
+  --oab-card: #ffffff;
+  --oab-tile: #f1f2f3;
+  --oab-line: rgba(28, 32, 35, 0.12);
+  --oab-accent: #8a6100;
+  --oab-yellow: #ffc93c;
+  --oab-email: #1d5fbf;
+  --oab-email-bg: #e7f0fd;
+  --oab-whatsapp: #128045;
+  --oab-whatsapp-bg: #e2f6ea;
+  --oab-call: #8a6100;
+  --oab-call-bg: #fff3cf;
+  color: var(--oab-ink);
+  width: 100%;
+}
+.oab-page[data-theme="dark"] {
+  --oab-ink: #f4f5f5;
+  --oab-muted: #b3babf;
+  --oab-card: #1d2225;
+  --oab-tile: #2a3035;
+  --oab-line: rgba(255, 255, 255, 0.14);
+  --oab-accent: #ffc93c;
+  --oab-email: #8ab8ff;
+  --oab-email-bg: rgba(90, 150, 255, 0.16);
+  --oab-whatsapp: #5fdc95;
+  --oab-whatsapp-bg: rgba(60, 200, 120, 0.16);
+  --oab-call: #ffc93c;
+  --oab-call-bg: rgba(255, 201, 60, 0.16);
+}
+.oab-page.oab-standalone { padding: 16px; min-height: 100vh; background: #d9dadc; }
+.oab-page.oab-standalone[data-theme="dark"] { background: #101416; }
+.oab-page > .ocn-wrap { margin: 4px auto 12px; width: min(1120px, 100%); }
+
+.oab-page .oab-inner { width: min(1040px, 100%); margin: 0 auto; padding: 8px 0 40px; display: grid; gap: 20px; }
+
+.oab-page .oab-hero { padding: 36px 4px 12px; }
+.oab-page .oab-eyebrow {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--oab-accent) !important; margin-bottom: 14px;
+}
+.oab-page .oab-hero h1 {
+  margin: 0; max-width: 20ch; font-size: clamp(30px, 5.4vw, 52px); line-height: 1.08;
+  letter-spacing: -0.03em; color: var(--oab-ink) !important;
+}
+.oab-page .oab-hero p {
+  margin: 18px 0 0; max-width: 62ch; font-size: 17px; line-height: 1.65; color: var(--oab-muted) !important;
+}
+.oab-page .oab-cta {
+  margin-top: 24px; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px;
+  border: 0; border-radius: 999px; background: var(--oab-yellow) !important; color: #1c2023 !important;
+  font-size: 15px; font-weight: 700; cursor: pointer; transition: transform 0.15s ease, filter 0.15s ease;
+}
+.oab-page .oab-cta:hover { filter: brightness(0.95); transform: translateY(-1px); }
+
+.oab-page .oab-section {
+  padding: 28px; border-radius: 22px; background: var(--oab-card) !important; border: 1px solid var(--oab-line);
+}
+.oab-page .oab-section h2 {
+  margin: 0 0 18px; font-size: clamp(21px, 3vw, 27px); line-height: 1.2; letter-spacing: -0.02em;
+  color: var(--oab-ink) !important;
+}
+
+.oab-page .oab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(172px, 1fr)); gap: 12px; }
+.oab-page .oab-card { padding: 18px; border-radius: 16px; background: var(--oab-tile) !important; border: 0; }
+.oab-page .oab-card-icon {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 11px;
+  background: var(--oab-yellow); color: #1c2023 !important; margin-bottom: 14px;
+}
+.oab-page .oab-card-icon svg { color: #1c2023 !important; }
+.oab-page .oab-card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--oab-ink) !important; }
+.oab-page .oab-card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--oab-muted) !important; }
+
+.oab-page .oab-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.oab-page .oab-chips li {
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--oab-line); background: var(--oab-tile);
+  font-size: 14px; font-weight: 600; color: var(--oab-ink) !important;
+}
+.oab-page .oab-note { margin: 18px 0 0; font-size: 13px; line-height: 1.55; color: var(--oab-muted) !important; }
+
+.oab-page .oab-contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+.oab-page .oab-contact-copy h2 { margin-bottom: 12px; }
+.oab-page .oab-contact-copy p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--oab-muted) !important; }
+.oab-page .oab-contact-list { display: grid; gap: 10px; }
+.oab-page .oab-contact-item {
+  display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 12px 16px; border-radius: 16px;
+  border: 1px solid var(--oab-line); background: var(--oab-tile) !important; text-decoration: none !important;
+  color: var(--oab-ink) !important; transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.oab-page .oab-contact-item:hover { transform: translateY(-1px); border-color: var(--oab-item); }
+.oab-page .oab-contact-item:focus-visible { outline: 3px solid var(--oab-item); outline-offset: 2px; }
+.oab-page .oab-contact-item > svg { flex: none; color: var(--oab-item) !important; }
+.oab-page .oab-contact-icon {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px;
+  background: var(--oab-item-bg); color: var(--oab-item) !important;
+}
+.oab-page .oab-contact-icon svg { color: var(--oab-item) !important; }
+.oab-page .oab-contact-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.oab-page .oab-contact-text small {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--oab-item) !important;
+}
+.oab-page .oab-contact-text strong {
+  font-size: 16px; font-weight: 700; color: var(--oab-ink) !important; overflow-wrap: anywhere;
+}
+.oab-page .oab-email { --oab-item: var(--oab-email); --oab-item-bg: var(--oab-email-bg); }
+.oab-page .oab-whatsapp { --oab-item: var(--oab-whatsapp); --oab-item-bg: var(--oab-whatsapp-bg); }
+.oab-page .oab-call { --oab-item: var(--oab-call); --oab-item-bg: var(--oab-call-bg); }
+.oab-page .oab-intl { margin: 4px 2px 0; font-size: 13px; color: var(--oab-muted) !important; }
+
+@media (max-width: 760px) {
+  .oab-page.oab-standalone { padding: 10px; }
+  .oab-page .oab-hero { padding: 22px 2px 6px; }
+  .oab-page .oab-hero p { font-size: 16px; }
+  .oab-page .oab-section { padding: 20px 16px; border-radius: 18px; }
+  .oab-page .oab-contact { grid-template-columns: 1fr; gap: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oab-page .oab-cta, .oab-page .oab-contact-item { transition: none; }
+}

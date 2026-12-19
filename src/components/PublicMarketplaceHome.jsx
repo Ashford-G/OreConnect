@@ -10,6 +10,7 @@ import {
   X,
   BadgeCheck,
   MapPin,
+  Info,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import OreNav from "./OreNav";
@@ -161,6 +162,7 @@ export default function PublicMarketplaceHome({
   onSignIn = () => {},
   onSignUp = () => {},
   onRefresh = () => {},
+  onAbout = () => {},
   theme = "light",
   onToggleTheme,
 }) {
@@ -185,6 +187,7 @@ export default function PublicMarketplaceHome({
           { id: "marketplace", label: "Marketplace", description: "Equipment, supplies and services for sale", Icon: Package, onSelect: () => go("marketplace") },
           { id: "procurement", label: "Procurement", description: "Open buying requests from mines", Icon: ClipboardList, onSelect: () => go("procurement") },
           { id: "search", label: "Search", description: "Look up a supplier, product or service", Icon: Search, onSelect: () => go("discover") },
+          { id: "about", label: "About OreConnect", description: "Who we are and how to contact us", Icon: Info, onSelect: onAbout },
         ]}
         featuresNote={(
           <button type="button" className="ocn-panel-note" onClick={onSignUp}>
@@ -337,6 +340,7 @@ export default function PublicMarketplaceHome({
           <div className="sx-brand dark"><img src="/oreconnect-logo.png" alt="" /><span>OreConnect</span></div>
           <small>Company verification is subject to review. Payments and escrow are not currently processed.</small>
           <nav className="sx-legal-links" aria-label="Legal">
+            <a href="#about" onClick={(e) => { e.preventDefault(); onAbout(); }}>About & contact</a>
             <a href="/legal/privacy.html">Privacy Policy</a>
             <a href="/legal/terms.html">Terms & Conditions</a>
             <a href="/legal/privacy.html#cookies">Cookie information</a>
