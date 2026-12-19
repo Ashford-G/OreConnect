@@ -12,6 +12,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
+import OreNav from "./OreNav";
 import "./public-company-preview.css";
 
 const CATEGORIES = [
@@ -160,6 +161,8 @@ export default function PublicMarketplaceHome({
   onSignIn = () => {},
   onSignUp = () => {},
   onRefresh = () => {},
+  theme = "light",
+  onToggleTheme,
 }) {
   const [previewCompany, setPreviewCompany] = useState(null);
   const latest = listings[0] || null;
@@ -172,24 +175,28 @@ export default function PublicMarketplaceHome({
 
   return (
     <div className="sx-shell">
+      <OreNav
+        theme={theme}
+        onToggleTheme={onToggleTheme}
+        onHome={() => go("top")}
+        homeActive
+        features={[
+          { id: "directory", label: "Company directory", description: "Find verified mining businesses", Icon: Building2, onSelect: () => go("directory") },
+          { id: "marketplace", label: "Marketplace", description: "Equipment, supplies and services for sale", Icon: Package, onSelect: () => go("marketplace") },
+          { id: "procurement", label: "Procurement", description: "Open buying requests from mines", Icon: ClipboardList, onSelect: () => go("procurement") },
+          { id: "search", label: "Search", description: "Look up a supplier, product or service", Icon: Search, onSelect: () => go("discover") },
+        ]}
+        featuresNote={(
+          <button type="button" className="ocn-panel-note" onClick={onSignUp}>
+            <span><strong>Messages, Dealbook and your own workspace</strong><small>Free with a business account</small></span>
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </button>
+        )}
+        secondaryAction={{ label: "Sign in", onClick: onSignIn }}
+        primaryAction={{ label: "Get started", shortLabel: "Join", onClick: onSignUp }}
+      />
       {/* HERO — full-bleed photo card, ShipX layout */}
       <section className="sx-hero" id="top">
-        <header className="sx-nav">
-          <a href="#top" className="sx-brand">
-            <img src="/oreconnect-logo.png" alt="" />
-            <span>OreConnect</span>
-          </a>
-          <nav aria-label="Primary navigation">
-            <a href="#directory">Directory</a>
-            <a href="#marketplace">Marketplace</a>
-            <a href="#procurement">Procurement</a>
-            <button type="button" onClick={onSignIn}>Sign in</button>
-          </nav>
-          <button type="button" className="sx-pill-gold" onClick={onSignUp}>
-            Get started
-          </button>
-        </header>
-
         <div className="sx-hero-body">
           <div className="sx-hero-copy">
             <h1>

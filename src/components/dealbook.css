@@ -1,8 +1,280 @@
-.dealbook-page{max-width:1440px}.dealbook-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.dealbook-head h1{font:500 clamp(2.2rem,4vw,3.3rem)/1.1 var(--font-display,Georgia,serif);letter-spacing:-.04em;margin:8px 0}.dealbook-head p{color:var(--muted,#777);margin:0;line-height:1.5}.dealbook-actions,.dealbook-filters{display:flex;gap:10px;flex-wrap:wrap}.dealbook-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}.dealbook-metric{display:flex;flex-direction:column;gap:7px;padding:17px;border:1px solid var(--border,#e7e4dc);border-radius:13px;background:#fff}.dealbook-metric svg{color:#947a46}.dealbook-metric small{font-size:12px;color:#777}.dealbook-metric strong{font-size:clamp(1.1rem,2vw,1.55rem);overflow-wrap:anywhere}.dealbook-metric span{font-size:10px;color:#999}.dealbook-filters{margin:18px 0}.dealbook-filters label{display:flex;align-items:center;gap:8px;flex:1;min-width:220px;padding:0 12px;border:1px solid #deddd6;border-radius:9px;color:#888}.dealbook-filters input{border:0!important;outline:0!important;box-shadow:none!important;width:100%;padding:11px 0!important}.dealbook-filters select,.dealbook-status-edit select{padding:10px;border:1px solid #deddd6;border-radius:9px;background:#fff}.dealbook-table-wrap{overflow:auto;border:1px solid var(--border,#e7e4dc);border-radius:13px;background:#fff}.dealbook-table{width:100%;min-width:820px;border-collapse:collapse}.dealbook-table th{padding:13px 15px;background:#faf9f6;color:#777;text-align:left;font-size:10px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}.dealbook-table td{padding:15px;border-top:1px solid #efede8;font-size:12px;white-space:nowrap}.dealbook-table tbody tr{cursor:pointer}.dealbook-table tbody tr:hover{background:#faf9f5}.dealbook-table td:first-child b,.dealbook-table td:first-child small{display:block}.dealbook-table td:first-child small{color:#888;font-size:10px;margin-top:4px}.dealbook-status{padding:5px 8px;border-radius:20px;background:#f2f0e9;font-size:10px;text-transform:capitalize}.dealbook-status.completed{background:#eaf3ec;color:#42674d}.dealbook-status.cancelled{background:#f8ecea;color:#99554c}.dealbook-empty{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;color:#777;gap:10px}.dealbook-empty h2{font:500 25px var(--font-display,Georgia,serif);color:#292b28;margin:3px}.dealbook-overlay{position:fixed;inset:0;z-index:1000;background:#111a;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.dealbook-modal{width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:16px;padding:23px;box-shadow:0 20px 70px #0003}.dealbook-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}.dealbook-modal-head h2{font:500 28px var(--font-display,Georgia,serif);margin:5px 0}.dealbook-modal-head p{color:#777;margin:0}.dealbook-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.dealbook-field{display:flex;flex-direction:column;gap:6px;min-width:0}.dealbook-field span{font-size:11px;color:#62665f;font-weight:600}.dealbook-field input,.dealbook-field select,.dealbook-field textarea{width:100%;min-width:0;border:1px solid #deddd6;border-radius:8px;padding:10px 11px;font:inherit;font-size:13px;background:#fff}.dealbook-field textarea{min-height:40px}.dealbook-modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.dealbook-entry-list{border-top:1px solid #eee;margin:15px 0;padding-top:14px}.dealbook-entry-list h3,.dealbook-entry-form h3{font-size:14px}.dealbook-entry-list>div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eee}.dealbook-entry-list span b,.dealbook-entry-list small{display:block}.dealbook-entry-list small{font-size:10px;color:#888;margin-top:4px}.dealbook-status-edit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0;font-size:12px}.dealbook-entry-form{background:#faf9f6;padding:15px;border-radius:10px;margin-top:18px}@media(max-width:800px){.dealbook-head{align-items:flex-start;flex-direction:column}.dealbook-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.dealbook-page{padding-left:14px;padding-right:14px}.dealbook-head .dealbook-actions{width:100%}.dealbook-actions .button{flex:1;justify-content:center;font-size:12px}.dealbook-filters{flex-direction:column}.dealbook-filters select{width:100%}.dealbook-form{grid-template-columns:1fr}.dealbook-modal{padding:17px}}
-.dealbook-record-actions,.dealbook-row-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.dealbook-row-actions button{border:0;background:transparent;color:#806a3f;font-size:11px;cursor:pointer;text-decoration:underline}
-.dealbook-upload{display:inline-flex;align-items:center;gap:9px;margin-top:10px;padding:10px 12px;border:1px dashed #b7ad96;border-radius:9px;color:#6e5d3d;font-size:12px;cursor:pointer}
-.dealbook-upload input{max-width:190px;font-size:11px}
+/* Dealbook — page and pop-ups. Colours come from the variables below so the
+   whole feature follows the light / dark switch. */
+.dealbook-page, .dbk-layer {
+  --dbk-surface: #ffffff;
+  --dbk-soft: #f4f5f6;
+  --dbk-ink: #15181a;
+  --dbk-muted: #5f676d;
+  --dbk-line: #e2e4e6;
+  --dbk-line-strong: #c9cdd1;
+  --dbk-gold: #ffc93c;
+  --dbk-gold-ink: #15181a;
+  --dbk-blue: #1d5fd6;
+  --dbk-blue-soft: #e8f0fe;
+  --dbk-red: #c0362c;
+  --dbk-red-soft: #fdecea;
+  --dbk-green: #1f7a45;
+  --dbk-green-soft: #e6f4ec;
+  --dbk-amber: #96650a;
+  --dbk-amber-soft: #fff3d1;
+  --dbk-teal: #0f766e;
+  --dbk-teal-soft: #e0f5f2;
+  --dbk-scrim: rgba(12, 15, 17, 0.55);
+  --dbk-shadow: 0 30px 80px -20px rgba(12, 15, 17, 0.45);
+}
+.dealbook-page { max-width: 1440px; }
+.app-shell[data-theme="dark"] .dealbook-page,
+:root[data-theme="dark"] .dbk-layer {
+  --dbk-surface: #1d2225;
+  --dbk-soft: #272d31;
+  --dbk-ink: #f4f5f5;
+  --dbk-muted: #a9b0b5;
+  --dbk-line: rgba(255, 255, 255, 0.12);
+  --dbk-line-strong: rgba(255, 255, 255, 0.24);
+  --dbk-blue: #8fb8ff;
+  --dbk-blue-soft: rgba(96, 150, 255, 0.16);
+  --dbk-red: #ff9289;
+  --dbk-red-soft: rgba(255, 110, 99, 0.15);
+  --dbk-green: #7fdca4;
+  --dbk-green-soft: rgba(80, 200, 130, 0.15);
+  --dbk-amber: #ffd56a;
+  --dbk-amber-soft: rgba(255, 201, 60, 0.15);
+  --dbk-teal: #6fdccf;
+  --dbk-teal-soft: rgba(60, 200, 185, 0.15);
+  --dbk-scrim: rgba(0, 0, 0, 0.68);
+  --dbk-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+}
 
-/* Clickable financial summary cards */
-.dealbook-metric-button{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}.dealbook-metric-button:hover,.dealbook-metric-button:focus-visible{border-color:#c6a34a;box-shadow:0 0 0 2px #c6a34a33;outline:none;transform:translateY(-1px)}.dealbook-metric-button:focus-visible{outline:2px solid #c6a34a;outline-offset:3px}.dealbook-metric-button span{line-height:1.4}.dealbook-deal-picker-list{display:grid;gap:8px}.dealbook-deal-picker-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:13px;border:1px solid var(--border,#deddd6);border-radius:10px;background:var(--surface,#fff);color:inherit;text-align:left;cursor:pointer}.dealbook-deal-picker-list button:hover{border-color:#c6a34a}.dealbook-deal-picker-list b,.dealbook-deal-picker-list small{display:block}.dealbook-deal-picker-list small{margin-top:4px;color:var(--muted,#777);font-size:11px}.dealbook-deal-picker-list strong{white-space:nowrap}@media(max-width:560px){.dealbook-metric-button{min-height:150px;padding:16px}.dealbook-deal-picker-list button{align-items:flex-start;flex-direction:column}}
+/* ---------- Page ---------- */
+.dealbook-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+.dealbook-head h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.05; margin: 8px 0; }
+.dealbook-head p { color: var(--dbk-muted); margin: 0; line-height: 1.55; }
+.dealbook-actions, .dealbook-filters { display: flex; gap: 10px; flex-wrap: wrap; }
+.dealbook-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.dealbook-page .dealbook-metric {
+  display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 18px;
+  border: 1px solid var(--dbk-line); border-radius: 18px; background: var(--dbk-surface);
+  color: var(--dbk-ink); text-align: left; font: inherit; cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.dealbook-page .dealbook-metric:hover { border-color: var(--dbk-gold); box-shadow: 0 0 0 3px rgba(255, 201, 60, 0.25); transform: translateY(-1px); }
+.dealbook-page .dealbook-metric:focus-visible { outline: 2px solid var(--dbk-gold); outline-offset: 3px; }
+.dealbook-page .dealbook-metric svg { color: var(--dbk-amber) !important; }
+.dealbook-page .dealbook-metric small { font-size: 13px; color: var(--dbk-muted) !important; }
+.dealbook-page .dealbook-metric strong { font-family: var(--oc-font-heading, "Inter", sans-serif) !important; font-size: clamp(1.15rem, 2vw, 1.6rem); letter-spacing: -0.03em; overflow-wrap: anywhere; color: var(--dbk-ink) !important; font-variant-numeric: tabular-nums; }
+.dealbook-page .dealbook-metric span { font-size: 12px; line-height: 1.4; color: var(--dbk-muted) !important; }
+.dealbook-filters { margin: 18px 0; }
+.dealbook-page .dealbook-filters label { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 220px; padding: 0 14px; border: 1px solid var(--dbk-line-strong); border-radius: 12px; background: var(--dbk-surface); color: var(--dbk-muted); }
+.dealbook-page .dealbook-filters input { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; width: 100%; min-height: 44px; padding: 0 !important; color: var(--dbk-ink) !important; }
+.dealbook-page .dealbook-filters select { min-height: 46px; padding: 0 12px; border: 1px solid var(--dbk-line-strong); border-radius: 12px; background-color: var(--dbk-surface); color: var(--dbk-ink); }
+.dealbook-table-wrap { overflow: auto; border: 1px solid var(--dbk-line); border-radius: 18px; background: var(--dbk-surface); }
+.dealbook-table { width: 100%; min-width: 820px; border-collapse: collapse; }
+.dealbook-page .dealbook-table th { padding: 14px 16px; background: var(--dbk-soft); color: var(--dbk-muted) !important; text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.dealbook-page .dealbook-table td { padding: 16px; border-top: 1px solid var(--dbk-line); font-size: 14px; white-space: nowrap; color: var(--dbk-ink) !important; font-variant-numeric: tabular-nums; }
+.dealbook-table tbody tr { cursor: pointer; transition: background-color 0.12s ease; }
+.dealbook-table tbody tr:hover { background: var(--dbk-soft); }
+.dealbook-table td:first-child b, .dealbook-table td:first-child small { display: block; }
+.dealbook-page .dealbook-table td:first-child small { color: var(--dbk-muted) !important; font-size: 12px; margin-top: 4px; }
+.dealbook-page .dealbook-status, .dbk-scope .dbk-pill {
+  display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+  background: var(--dbk-amber-soft); color: var(--dbk-amber) !important;
+  font-size: 12px; font-weight: 600; text-transform: capitalize; white-space: nowrap;
+}
+.dbk-scope :is(.dealbook-status, .dbk-pill).open { background: var(--dbk-blue-soft); color: var(--dbk-blue) !important; }
+.dbk-scope :is(.dealbook-status, .dbk-pill).completed { background: var(--dbk-green-soft); color: var(--dbk-green) !important; }
+.dbk-scope :is(.dealbook-status, .dbk-pill).cancelled { background: var(--dbk-red-soft); color: var(--dbk-red) !important; }
+.dealbook-page .dealbook-empty { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; color: var(--dbk-muted); gap: 10px; }
+.dealbook-page .dealbook-empty h2 { font-size: 24px; color: var(--dbk-ink) !important; margin: 3px; }
+
+/* ---------- Buttons ---------- */
+.dbk-scope .dbk-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 18px; border: 1px solid transparent; border-radius: 12px;
+  font-size: 14.5px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer;
+  box-shadow: none; text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+}
+.dbk-scope .dbk-btn svg { flex: none; color: currentColor !important; }
+.dbk-scope .dbk-btn:active { transform: scale(0.98); }
+.dbk-scope .dbk-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.dbk-scope :is(.dbk-btn, .dbk-icon-btn, .dbk-close, .dbk-segment button, .dbk-pick-list button):focus-visible,
+.dbk-scope .dbk-upload:focus-within { outline: 2px solid var(--dbk-gold); outline-offset: 2px; }
+.dbk-scope .dbk-btn-small { min-height: 38px; padding: 0 14px; font-size: 14px; }
+.dbk-scope .dbk-btn-primary { background: var(--dbk-gold) !important; border-color: var(--dbk-gold) !important; color: var(--dbk-gold-ink) !important; }
+.dbk-scope .dbk-btn-primary:hover:not(:disabled) { background: #f2b91f !important; border-color: #f2b91f !important; }
+.dbk-scope .dbk-btn-ghost { background: var(--dbk-surface) !important; border-color: var(--dbk-line-strong) !important; color: var(--dbk-ink) !important; }
+.dbk-scope .dbk-btn-ghost:hover:not(:disabled) { background: var(--dbk-soft) !important; }
+.dbk-scope .dbk-btn-edit { background: var(--dbk-blue-soft) !important; border-color: transparent !important; color: var(--dbk-blue) !important; }
+.dbk-scope .dbk-btn-edit:hover { border-color: var(--dbk-blue) !important; }
+.dbk-scope .dbk-btn-danger { background: var(--dbk-red-soft) !important; border-color: transparent !important; color: var(--dbk-red) !important; }
+.dbk-scope .dbk-btn-danger:hover { border-color: var(--dbk-red) !important; }
+.dbk-scope .dbk-btn-danger-solid { background: #c0362c !important; border-color: #c0362c !important; color: #ffffff !important; }
+.dbk-scope .dbk-btn-danger-solid:hover:not(:disabled) { background: #a72c23 !important; }
+
+/* ---------- Pop-ups ----------
+   Rendered straight into <body> so they always cover the whole screen,
+   including the navigation bar. */
+.dbk-layer :is(h2, h3, h4) { font-family: var(--oc-font-heading, "Inter", sans-serif) !important; letter-spacing: -0.04em; font-weight: 700; }
+.dbk-layer :is(p, span, small, b, strong, label, input, select, textarea, button) { font-family: var(--oc-font-body, "Open Sans", sans-serif); }
+.dbk-scope .dbk-overlay {
+  position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: var(--dbk-scrim); backdrop-filter: blur(6px);
+  animation: dbk-fade 0.18s ease-out;
+}
+.dbk-scope .dbk-overlay-top { z-index: 1010; }
+.dbk-scope .dbk-sheet {
+  display: flex; flex-direction: column; width: min(720px, 100%); max-height: min(860px, calc(100dvh - 40px));
+  margin: 0; padding: 0; overflow: hidden;
+  border: 1px solid var(--dbk-line); border-radius: 24px; background: var(--dbk-surface); color: var(--dbk-ink);
+  box-shadow: var(--dbk-shadow); animation: dbk-rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dbk-scope .dbk-sheet-narrow { width: min(520px, 100%); }
+@keyframes dbk-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dbk-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dbk-scope :is(.dbk-overlay, .dbk-sheet, .dbk-confirm) { animation: none; } }
+
+.dbk-scope .dbk-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 22px 24px 18px; border-bottom: 1px solid var(--dbk-line); }
+.dbk-scope .dbk-head-copy { min-width: 0; }
+.dbk-scope .dbk-head h2 { margin: 0; font-size: clamp(24px, 4vw, 30px); line-height: 1.1; color: var(--dbk-ink) !important; overflow-wrap: anywhere; }
+.dbk-scope .dbk-head p { margin: 6px 0 0; color: var(--dbk-muted) !important; font-size: 15px; }
+.dbk-scope .dbk-kicker { display: block; margin-bottom: 6px; color: var(--dbk-amber) !important; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.dbk-scope .dbk-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.dbk-scope .dbk-ref { padding: 4px 10px; border-radius: 8px; background: var(--dbk-soft); color: var(--dbk-muted) !important; font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important; font-size: 12px; letter-spacing: 0.04em; }
+.dbk-scope .dbk-close {
+  display: grid; place-items: center; width: 40px; height: 40px; flex: none; padding: 0;
+  border: 0; border-radius: 50%; background: var(--dbk-soft) !important; color: var(--dbk-ink) !important; cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.dbk-scope .dbk-close svg { color: currentColor !important; }
+.dbk-scope .dbk-close:hover { background: var(--dbk-line-strong) !important; }
+.dbk-scope .dbk-body { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px 24px; overscroll-behavior: contain; }
+.dbk-scope .dbk-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 24px; border-top: 1px solid var(--dbk-line); background: var(--dbk-surface); }
+
+.dbk-scope .dbk-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.dbk-scope .dbk-stats > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px 14px; border-radius: 14px; background: var(--dbk-soft); }
+.dbk-scope .dbk-stats small { color: var(--dbk-muted) !important; font-size: 12px; }
+.dbk-scope .dbk-stats strong { font-family: var(--oc-font-heading, "Inter", sans-serif) !important; font-size: 17px; letter-spacing: -0.02em; color: var(--dbk-ink) !important; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dbk-scope .dbk-stats strong.is-good { color: var(--dbk-green) !important; }
+.dbk-scope .dbk-stats strong.is-warn { color: var(--dbk-amber) !important; }
+
+.dbk-scope .dbk-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.dbk-scope .dbk-toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.dbk-scope .dbk-status { display: flex; align-items: center; gap: 10px; }
+.dbk-scope .dbk-status span { color: var(--dbk-muted) !important; font-size: 13px; font-weight: 600; }
+
+.dbk-scope .dbk-section { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--dbk-line); }
+.dbk-scope .dbk-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; margin-bottom: 10px; }
+.dbk-scope .dbk-section-head h3, .dbk-scope .dbk-entry-form h4, .dbk-scope .dbk-confirm h3 { margin: 0; font-size: 17px; line-height: 1.25; color: var(--dbk-ink) !important; }
+.dbk-scope .dbk-empty-line { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--dbk-soft); color: var(--dbk-muted) !important; font-size: 14.5px; }
+
+.dbk-scope .dbk-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.dbk-scope .dbk-list li { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 12px; border: 1px solid var(--dbk-line); border-radius: 14px; background: var(--dbk-surface); }
+.dbk-scope .dbk-tile { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--dbk-soft); color: var(--dbk-ink) !important; }
+.dbk-scope .dbk-tile svg { color: currentColor !important; }
+.dbk-scope .dbk-tile.invoice { background: var(--dbk-amber-soft); color: var(--dbk-amber) !important; }
+.dbk-scope .dbk-tile.payment { background: var(--dbk-green-soft); color: var(--dbk-green) !important; }
+.dbk-scope .dbk-tile.expense { background: var(--dbk-red-soft); color: var(--dbk-red) !important; }
+.dbk-scope .dbk-tile.file { background: var(--dbk-teal-soft); color: var(--dbk-teal) !important; }
+.dbk-scope .dbk-row-main { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; text-align: left; }
+.dbk-scope .dbk-row-main b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dbk-ink) !important; font-size: 14.5px; font-weight: 600 !important; letter-spacing: 0; }
+.dbk-scope .dbk-row-main small { color: var(--dbk-muted) !important; font-size: 12.5px; line-height: 1.4; }
+.dbk-scope .dbk-amount { flex: none; color: var(--dbk-ink) !important; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.dbk-scope .dbk-row-actions { display: flex; gap: 6px; flex: none; }
+.dbk-scope .dbk-icon-btn {
+  display: grid; place-items: center; width: 38px; height: 38px; padding: 0;
+  border: 1px solid transparent; border-radius: 10px; cursor: pointer;
+  background: var(--dbk-soft) !important; color: var(--dbk-ink) !important;
+  transition: border-color 0.15s ease;
+}
+.dbk-scope .dbk-icon-btn svg { color: currentColor !important; }
+.dbk-scope .dbk-icon-btn.edit { background: var(--dbk-blue-soft) !important; color: var(--dbk-blue) !important; }
+.dbk-scope .dbk-icon-btn.danger { background: var(--dbk-red-soft) !important; color: var(--dbk-red) !important; }
+.dbk-scope .dbk-icon-btn.file { background: var(--dbk-teal-soft) !important; color: var(--dbk-teal) !important; }
+.dbk-scope .dbk-icon-btn:hover { border-color: currentColor; }
+
+.dbk-scope .dbk-upload {
+  position: relative; display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 14px;
+  border: 1.5px dashed var(--dbk-teal); border-radius: 14px; background: var(--dbk-teal-soft); cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.dbk-scope .dbk-upload .dbk-tile { background: var(--dbk-surface); }
+.dbk-scope .dbk-upload b { color: var(--dbk-teal) !important; white-space: normal; }
+.dbk-scope .dbk-upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.dbk-scope .dbk-upload.is-busy { opacity: 0.6; cursor: progress; }
+
+.dbk-scope .dbk-entry-form { margin-bottom: 12px; padding: 16px; border: 1px solid var(--dbk-line); border-radius: 16px; background: var(--dbk-soft); }
+.dbk-scope .dbk-entry-form h4 { margin-bottom: 12px; }
+.dbk-scope .dbk-segment { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-bottom: 14px; padding: 4px; border-radius: 12px; background: var(--dbk-surface); border: 1px solid var(--dbk-line); }
+.dbk-scope .dbk-segment button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 6px;
+  border: 0; border-radius: 9px; background: transparent !important; color: var(--dbk-muted) !important;
+  font-size: 13.5px; font-weight: 600; line-height: 1.15; cursor: pointer;
+}
+.dbk-scope .dbk-segment button svg { flex: none; color: currentColor !important; }
+.dbk-scope .dbk-segment button.is-on.invoice { background: var(--dbk-amber-soft) !important; color: var(--dbk-amber) !important; }
+.dbk-scope .dbk-segment button.is-on.payment { background: var(--dbk-green-soft) !important; color: var(--dbk-green) !important; }
+.dbk-scope .dbk-segment button.is-on.expense { background: var(--dbk-red-soft) !important; color: var(--dbk-red) !important; }
+
+.dbk-scope .dbk-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.dbk-scope .dbk-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dbk-scope .dbk-field.is-wide { grid-column: 1 / -1; }
+.dbk-scope .dbk-field span { color: var(--dbk-muted) !important; font-size: 13px; font-weight: 600; }
+.dbk-scope :is(.dbk-field, .dbk-status) :is(input, select, textarea) {
+  width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px; box-sizing: border-box;
+  border: 1px solid var(--dbk-line-strong) !important; border-radius: 12px;
+  background-color: var(--dbk-surface) !important; color: var(--dbk-ink) !important;
+  font-size: 16px; line-height: 1.3; box-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.dbk-scope .dbk-status select { width: auto; min-height: 42px; padding: 0 12px; font-size: 14.5px; }
+.dbk-scope .dbk-field textarea { min-height: 84px; resize: vertical; }
+.dbk-scope .dbk-field :is(input, textarea)::placeholder { color: var(--dbk-muted); opacity: 0.75; }
+.dbk-scope :is(.dbk-field, .dbk-status) :is(input, select, textarea):focus { outline: none; border-color: var(--dbk-gold) !important; box-shadow: 0 0 0 3px rgba(255, 201, 60, 0.3); }
+.app-shell[data-theme="dark"] .dbk-scope .dbk-field input[type="date"] { color-scheme: dark; }
+.dbk-scope .dbk-form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+.dbk-scope .dbk-pick-list { display: grid; gap: 8px; }
+.dbk-scope .dbk-pick-list button {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px;
+  border: 1px solid var(--dbk-line); border-radius: 14px; background: var(--dbk-surface) !important; color: var(--dbk-ink) !important;
+  cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.dbk-scope .dbk-pick-list button:hover { border-color: var(--dbk-gold); background: var(--dbk-soft) !important; }
+.dbk-scope .dbk-pick-list strong { flex: none; color: var(--dbk-ink) !important; font-variant-numeric: tabular-nums; }
+.dbk-scope .dbk-pick-list svg { flex: none; color: var(--dbk-muted) !important; }
+
+.dbk-scope .dbk-confirm {
+  width: min(400px, 100%); padding: 24px; border: 1px solid var(--dbk-line); border-radius: 22px;
+  background: var(--dbk-surface); box-shadow: var(--dbk-shadow); animation: dbk-rise 0.2s ease-out;
+}
+.dbk-scope .dbk-confirm h3 { margin-top: 14px; font-size: 20px; }
+.dbk-scope .dbk-confirm p { margin: 8px 0 0; color: var(--dbk-muted) !important; font-size: 15px; line-height: 1.55; }
+.dbk-scope .dbk-confirm .dbk-form-actions { margin-top: 22px; }
+
+@media (max-width: 800px) {
+  .dealbook-head { align-items: flex-start; flex-direction: column; }
+  .dealbook-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .dealbook-page { padding-left: 14px; padding-right: 14px; }
+  .dealbook-head .dealbook-actions { width: 100%; }
+  .dealbook-page .dealbook-actions .dbk-btn { flex: 1 1 auto; padding: 0 12px; }
+  .dealbook-filters { flex-direction: column; }
+  .dealbook-page .dealbook-filters select { width: 100%; }
+  /* Pop-ups slide up from the bottom like a native sheet */
+  .dbk-scope .dbk-overlay { align-items: flex-end; padding: 0; }
+  .dbk-scope .dbk-overlay-top { align-items: center; padding: 16px; }
+  .dbk-scope .dbk-sheet { width: 100%; max-height: 92dvh; border-radius: 24px 24px 0 0; border-bottom: 0; }
+  .dbk-scope .dbk-head { padding: 20px 18px 16px; }
+  .dbk-scope .dbk-body { padding: 16px 18px calc(22px + env(safe-area-inset-bottom)); }
+  .dbk-scope .dbk-foot { padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); }
+  .dbk-scope .dbk-foot .dbk-btn, .dbk-scope .dbk-form-actions .dbk-btn, .dbk-scope .dbk-toolbar-actions .dbk-btn { flex: 1; }
+  .dbk-scope .dbk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dbk-scope .dbk-toolbar { flex-direction: column; align-items: stretch; }
+  .dbk-scope .dbk-status { justify-content: space-between; }
+  .dbk-scope .dbk-form { grid-template-columns: 1fr; }
+  .dbk-scope .dbk-list li { flex-wrap: wrap; }
+  .dbk-scope .dbk-list li .dbk-row-main { flex-basis: calc(100% - 60px); }
+  .dbk-scope .dbk-list li .dbk-amount { margin-left: 52px; flex: 1; }
+  .dbk-scope .dbk-list li .dbk-row-actions { margin-left: auto; }
+}
