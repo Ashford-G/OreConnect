@@ -4,3 +4,11 @@
 .ore-message-edit-input{display:block;width:100%;min-width:190px;min-height:76px;resize:vertical;border:1px solid var(--sx-border,#cbd5cc);border-radius:8px;padding:9px;background:#fff;color:#1c2922;font:inherit;font-size:13px}
 .ore-message-edit-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .ore-message-edit-actions .btn{font-size:11px;padding:6px 9px}
+
+.ore-message-company-results{display:flex;flex-direction:column;max-height:230px;overflow-y:auto;margin-top:6px;border:1px solid var(--sx-border,#cbd5cc);border-radius:9px;background:var(--sx-card,#fff);box-shadow:0 8px 22px rgba(15,23,42,.10)}
+.ore-message-company-option{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:9px 11px;border:0;border-bottom:1px solid var(--sx-border,#e5e7eb);background:transparent;color:inherit;text-align:left;cursor:pointer}
+.ore-message-company-option:last-child{border-bottom:0}
+.ore-message-company-option:hover,.ore-message-company-option.selected{background:var(--sx-soft,#f1f5f2)}
+.ore-message-company-option strong{font-size:12px;font-weight:700}
+.ore-message-company-option span,.ore-message-company-empty{font-size:11px;color:var(--sx-muted,#64748b)}
+.ore-message-company-empty{padding:11px 12px}

@@ -5,7 +5,7 @@ import "./oreconnect-message-edit.css";
 
 const label = (c) => c?.trading_name || c?.legal_name || "Mining company";
 const dateTime = (v) => v ? new Date(v).toLocaleString() : "";
-const supplierTypes = ["mining_contractor", "equipment_supplier", "consumables_supplier", "logistics_provider", "assay_lab", "professional_services", "rental_provider", "other"];
+const supplierTypes = ["mine_operator", "mining_contractor", "equipment_supplier", "consumables_supplier", "logistics_provider", "assay_lab", "professional_services", "rental_provider", "other"];
 
 export default function MessagingPanel({ session, companies, activeCompany, rfqs = [], quotes = [], flash, initialConversationId = "" }) {
   const [conversations, setConversations] = useState([]);
@@ -24,6 +24,7 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
   const [partnerRole, setPartnerRole] = useState("supplier");
   const [partnerId, setPartnerId] = useState("");
   const [partnerSearch, setPartnerSearch] = useState("");
+  const [directoryLoading, setDirectoryLoading] = useState(false);
   const [folder, setFolder] = useState("inbox");
   const [conversationSearch, setConversationSearch] = useState("");
   const [showNewMessage, setShowNewMessage] = useState(false);
@@ -42,6 +43,14 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
 
   const companyMap = useMemo(() => Object.fromEntries(companies.map((c) => [c.id, c])), [companies]);
   const partnerOptions = useMemo(() => directory.filter((c) => c.id !== activeCompany?.id && (partnerRole === "buyer" ? c.business_type === "buyer_offtaker" : supplierTypes.includes(c.business_type))), [directory, activeCompany?.id, partnerRole]);
+  const matchingPartnerOptions = useMemo(() => {
+    const term = partnerSearch.trim().toLowerCase();
+    if (!term) return [];
+    return partnerOptions.filter((company) =>
+      [company.trading_name, company.legal_name, company.city]
+        .filter(Boolean).some((value) => value.toLowerCase().includes(term))
+    ).slice(0, 12);
+  }, [partnerOptions, partnerSearch]);
 
   const loadConversations = useCallback(async () => {
     if (!activeCompany?.id) return;
@@ -77,10 +86,13 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
   }, [activeCompany?.id, selected, flash, initialConversationId]);
 
   const loadDirectory = useCallback(async () => {
+    setDirectoryLoading(true);
     const { data, error } = await supabase.from("companies").select("id,legal_name,trading_name,business_type,city,verification_status")
-      .eq("is_active", true).order("created_at", { ascending: false }).limit(150);
-    if (!error) setDirectory(data || []);
-  }, []);
+      .eq("is_active", true).order("created_at", { ascending: false }).limit(1000);
+    if (error) flash?.(error.message || "Company directory could not be loaded.", "error");
+    else setDirectory(data || []);
+    setDirectoryLoading(false);
+  }, [flash]);
 
   const loadMessages = useCallback(async () => {
     if (!selected) { setMessages([]); return; }
@@ -207,26 +219,27 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
       <label>Company
         <input
           type="search"
-          list="ore-message-company-options"
           value={partnerSearch}
           onChange={(e) => {
-            const value = e.target.value;
-            setPartnerSearch(value);
-            const match = partnerOptions.find((company) =>
-              `${label(company)}${company.city ? ` · ${company.city}` : ""}`.toLowerCase() === value.trim().toLowerCase()
-              || label(company).toLowerCase() === value.trim().toLowerCase()
-            );
-            setPartnerId(match?.id || "");
+            setPartnerSearch(e.target.value);
+            setPartnerId("");
           }}
           placeholder="Search company name…"
           autoComplete="off"
           aria-label="Search buyer or supplier company"
+          aria-expanded={!!partnerSearch.trim()}
+          aria-controls="ore-message-company-results"
         />
-        <datalist id="ore-message-company-options">
-          {partnerOptions.map((p) => (
-            <option key={p.id} value={`${label(p)}${p.city ? ` · ${p.city}` : ""}`} />
-          ))}
-        </datalist>
+        {partnerSearch.trim() && <div className="ore-message-company-results" id="ore-message-company-results" role="listbox" aria-label="Matching companies">
+          {directoryLoading ? <div className="ore-message-company-empty">Loading companies…</div> : matchingPartnerOptions.length ? matchingPartnerOptions.map((company) => (
+            <button type="button" role="option" aria-selected={partnerId === company.id} key={company.id}
+              className={partnerId === company.id ? "ore-message-company-option selected" : "ore-message-company-option"}
+              onClick={() => { setPartnerId(company.id); setPartnerSearch(label(company)); }}>
+              <strong>{label(company)}</strong>
+              <span>{[company.business_type?.replaceAll("_", " "), company.city].filter(Boolean).join(" · ")}</span>
+            </button>
+          )) : <div className="ore-message-company-empty">No matching companies found. Try another name or company type.</div>}
+        </div>}
       </label>
       <button className="btn btn-primary btn-small" disabled={starting || !partnerId}><MessageSquare size={14}/>{starting ? "Opening…" : "Open conversation"}</button>
     </form>}
