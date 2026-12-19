@@ -1,0 +1,353 @@
+/* OreConnect modern layer — floating navigation bar, single-column workspace
+   and visible outline buttons in both themes. Loaded last on purpose. */
+
+/* ---------- Navigation bar ---------- */
+.ocn-wrap {
+  --ocn-bg: rgba(255, 255, 255, 0.92);
+  --ocn-panel: #ffffff;
+  --ocn-ink: #15181a;
+  --ocn-muted: #5f676d;
+  --ocn-line: rgba(21, 24, 26, 0.1);
+  --ocn-hover: rgba(21, 24, 26, 0.06);
+  --ocn-tile: #f1f2f3;
+  --ocn-cta-bg: #15181a;
+  --ocn-cta-ink: #ffffff;
+  --ocn-accent: #b57f00;
+  --ocn-danger: #c0362c;
+  --ocn-shadow: 0 14px 40px -12px rgba(15, 20, 25, 0.28), 0 2px 6px rgba(15, 20, 25, 0.06);
+  position: sticky;
+  top: 12px;
+  z-index: 60;
+  width: min(1120px, calc(100% - 24px));
+  margin: 12px auto 0;
+  box-sizing: border-box;
+}
+.ocn-wrap[data-theme="dark"] {
+  --ocn-bg: rgba(27, 31, 34, 0.9);
+  --ocn-panel: #1d2225;
+  --ocn-ink: #f4f5f5;
+  --ocn-muted: #a9b0b5;
+  --ocn-line: rgba(255, 255, 255, 0.14);
+  --ocn-hover: rgba(255, 255, 255, 0.09);
+  --ocn-tile: #2a3035;
+  --ocn-cta-bg: #ffffff;
+  --ocn-cta-ink: #15181a;
+  --ocn-accent: #ffc93c;
+  --ocn-danger: #ff8a80;
+  --ocn-shadow: 0 16px 44px -12px rgba(0, 0, 0, 0.7);
+}
+.sx-shell > .ocn-wrap { margin-top: 4px; margin-bottom: 12px; width: min(1120px, 100%); }
+
+.ocn-wrap .ocn-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 8px 10px 8px 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--ocn-line);
+  border-radius: 20px;
+  background: var(--ocn-bg);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: var(--ocn-shadow);
+}
+.ocn-wrap .ocn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  text-decoration: none;
+  color: var(--ocn-ink) !important;
+}
+.ocn-wrap .ocn-brand img { width: 30px; height: 30px; flex: none; }
+.ocn-wrap .ocn-brand span,
+.ocn-wrap .ocn-brand b {
+  font-family: var(--oc-font-heading, "Inter", sans-serif) !important;
+  font-size: 18px;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em;
+  color: var(--ocn-ink) !important;
+  white-space: nowrap;
+}
+.ocn-wrap .ocn-brand b { color: var(--ocn-accent) !important; }
+
+.ocn-wrap .ocn-links { display: flex; align-items: center; gap: 2px; margin: 0 auto; }
+.ocn-wrap .ocn-right { display: flex; align-items: center; gap: 6px; flex: none; }
+
+.ocn-wrap .ocn-link,
+.ocn-wrap .ocn-icon,
+.ocn-wrap .ocn-account {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent !important;
+  color: var(--ocn-ink) !important;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.ocn-wrap .ocn-link { position: relative; color: var(--ocn-muted) !important; }
+.ocn-wrap .ocn-link svg, .ocn-wrap .ocn-icon svg, .ocn-wrap .ocn-account svg { color: currentColor !important; transition: transform 0.18s ease; }
+.ocn-wrap svg.is-flipped { transform: rotate(180deg); }
+.ocn-wrap :is(.ocn-link, .ocn-icon, .ocn-account):hover { background: var(--ocn-hover) !important; color: var(--ocn-ink) !important; }
+.ocn-wrap .ocn-link.is-active { color: var(--ocn-ink) !important; }
+.ocn-wrap .ocn-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ocn-ink);
+}
+.ocn-wrap :is(.ocn-link, .ocn-icon, .ocn-account, .ocn-cta, .ocn-feature, .ocn-menu button, .ocn-panel-note):focus-visible {
+  outline: 2px solid var(--ocn-accent);
+  outline-offset: 2px;
+}
+.ocn-wrap .ocn-icon { width: 40px; padding: 0; border: 1px solid var(--ocn-line); }
+.ocn-wrap .ocn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ocn-cta-bg) !important;
+  color: var(--ocn-cta-ink) !important;
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.ocn-wrap .ocn-cta span { color: inherit !important; }
+.ocn-wrap .ocn-cta:hover { opacity: 0.88; }
+.ocn-wrap .ocn-cta:active { transform: scale(0.97); }
+.ocn-wrap .ocn-cta-short { display: none; }
+.ocn-wrap .ocn-feature.ocn-mobile-only { display: none; }
+
+.ocn-wrap .ocn-account { padding: 0 10px 0 5px; border: 1px solid var(--ocn-line); border-radius: 999px; gap: 8px; }
+.ocn-wrap .ocn-account-name { max-width: 150px; overflow: hidden; text-overflow: ellipsis; color: var(--ocn-ink) !important; }
+.ocn-wrap .ocn-avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: #ffc93c;
+  color: #15181a !important;
+  font-family: var(--oc-font-heading, "Inter", sans-serif) !important;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Drop-down panels */
+.ocn-wrap .ocn-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  padding: 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--ocn-line);
+  border-radius: 20px;
+  background: var(--ocn-panel);
+  box-shadow: var(--ocn-shadow);
+  animation: ocn-drop 0.16s ease-out;
+}
+@keyframes ocn-drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ocn-wrap .ocn-panel { animation: none; } }
+.ocn-wrap .ocn-panel-label {
+  margin: 2px 8px 10px;
+  color: var(--ocn-muted) !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ocn-wrap .ocn-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.ocn-wrap .ocn-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent !important;
+  color: var(--ocn-ink) !important;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.ocn-wrap .ocn-feature:hover, .ocn-wrap .ocn-feature.is-active { background: var(--ocn-hover) !important; }
+.ocn-wrap .ocn-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--ocn-tile);
+  color: var(--ocn-ink) !important;
+}
+.ocn-wrap .ocn-feature-icon svg { color: currentColor !important; }
+.ocn-wrap .ocn-feature.is-active .ocn-feature-icon { background: #ffc93c; color: #15181a !important; }
+.ocn-wrap .ocn-feature-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ocn-wrap :is(.ocn-feature-copy, .ocn-panel-note, .ocn-account-head) strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ocn-ink) !important;
+  font-size: 14.5px;
+  font-weight: 600 !important;
+  letter-spacing: 0;
+}
+.ocn-wrap :is(.ocn-feature-copy, .ocn-panel-note, .ocn-account-head) small {
+  display: block;
+  color: var(--ocn-muted) !important;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.ocn-wrap .ocn-feature-copy em {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ffc93c;
+  color: #15181a !important;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+.ocn-wrap .ocn-panel-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--ocn-line);
+  border-radius: 14px;
+  background: var(--ocn-tile) !important;
+  color: var(--ocn-ink) !important;
+  text-align: left;
+  cursor: pointer;
+}
+.ocn-wrap .ocn-panel-note svg { flex: none; color: var(--ocn-ink) !important; }
+
+.ocn-wrap .ocn-account-panel { left: auto; width: min(320px, 100%); }
+.ocn-wrap .ocn-account-head { display: flex; align-items: center; gap: 12px; padding: 4px 6px 14px; }
+.ocn-wrap .ocn-account-head > span:last-child { min-width: 0; }
+.ocn-wrap .ocn-account-head small { overflow: hidden; text-overflow: ellipsis; }
+.ocn-wrap .ocn-company { display: flex; flex-direction: column; gap: 6px; padding: 0 6px 12px; }
+.ocn-wrap .ocn-company span { color: var(--ocn-muted) !important; font-size: 12px; font-weight: 600; }
+.ocn-wrap .ocn-company select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ocn-line) !important;
+  border-radius: 12px;
+  background-color: var(--ocn-tile) !important;
+  color: var(--ocn-ink) !important;
+  font-size: 14.5px;
+}
+.ocn-wrap .ocn-menu { display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid var(--ocn-line); }
+.ocn-wrap .ocn-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent !important;
+  color: var(--ocn-ink) !important;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.ocn-wrap .ocn-menu button svg { color: currentColor !important; }
+.ocn-wrap .ocn-menu button:hover { background: var(--ocn-hover) !important; }
+.ocn-wrap .ocn-menu button.is-danger { color: var(--ocn-danger) !important; }
+
+@media (min-width: 761px) {
+  .ocn-wrap .ocn-features { left: 50%; right: auto; width: min(620px, 100%); transform: translateX(-50%); animation: none; }
+}
+@media (max-width: 760px) {
+  .ocn-wrap { top: 8px; width: calc(100% - 16px); margin-top: 8px; }
+  .sx-shell > .ocn-wrap { width: 100%; }
+  .ocn-wrap .ocn-bar { gap: 4px; padding: 7px 8px 7px 12px; border-radius: 18px; }
+  .ocn-wrap .ocn-links { margin: 0 0 0 auto; }
+  .ocn-wrap .ocn-link-home, .ocn-wrap .ocn-secondary, .ocn-wrap .ocn-account-name, .ocn-wrap .ocn-account > svg { display: none; }
+  .ocn-wrap .ocn-account { width: 40px; padding: 0; border: 0; }
+  .ocn-wrap .ocn-cta { height: 38px; padding: 0 13px; }
+  .ocn-wrap .ocn-icon { width: 38px; height: 38px; }
+  .ocn-wrap .ocn-brand { flex: none; gap: 7px; }
+  .ocn-wrap .ocn-link { padding: 0 7px; }
+  .ocn-wrap .ocn-link.is-active::after { left: 7px; right: 7px; }
+  .ocn-wrap .ocn-brand img { width: 28px; height: 28px; }
+  .ocn-wrap .ocn-brand span, .ocn-wrap .ocn-brand b { font-size: 16.5px; }
+  .ocn-wrap .ocn-right { gap: 4px; }
+  .ocn-wrap .ocn-cta-full { display: none; }
+  .ocn-wrap .ocn-cta-short { display: inline; }
+  .ocn-wrap .ocn-feature.ocn-mobile-only { display: flex; }
+  .ocn-wrap .ocn-feature-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  .ocn-wrap .ocn-brand span, .ocn-wrap .ocn-brand b { font-size: 15px; }
+  .ocn-wrap .ocn-brand img { width: 26px; height: 26px; }
+  .ocn-wrap .ocn-link { padding: 0 5px; font-size: 14px; }
+  .ocn-wrap .ocn-bar { padding-left: 10px; }
+}
+
+/* ---------- Workspace layout without the old side menu ---------- */
+.app-shell.oc-topnav > .app-body {
+  display: block !important;
+  min-height: 0;
+}
+.app-shell.oc-topnav .mobile-brand-row { display: none !important; }
+.app-shell.oc-topnav.authenticated .main-content { padding-top: 28px; }
+
+/* ---------- Outline buttons that stay visible in both themes ---------- */
+.app-shell .sx-heading .sx-link,
+.app-shell .section-heading .icon-btn.bordered {
+  flex: none;
+  min-height: 40px;
+  border: 1px solid rgba(21, 24, 26, 0.28) !important;
+  background: rgba(255, 255, 255, 0.7) !important;
+  color: #15181a !important;
+  font-weight: 600;
+  cursor: pointer;
+}
+.app-shell .sx-heading .sx-link svg,
+.app-shell .section-heading .icon-btn.bordered svg { color: currentColor !important; }
+.app-shell .sx-heading .sx-link:hover,
+.app-shell .section-heading .icon-btn.bordered:hover { background: #ffc93c !important; border-color: #ffc93c !important; color: #15181a !important; }
+.app-shell[data-theme="dark"] .sx-heading .sx-link,
+.app-shell[data-theme="dark"] .section-heading .icon-btn.bordered {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+.app-shell[data-theme="dark"] .sx-heading .sx-link:hover,
+.app-shell[data-theme="dark"] .section-heading .icon-btn.bordered:hover { background: #ffc93c !important; border-color: #ffc93c !important; color: #15181a !important; }
+
+/* Keep section titles clear of the floating bar when jumping to them */
+.sx-shell [id] { scroll-margin-top: 92px; }

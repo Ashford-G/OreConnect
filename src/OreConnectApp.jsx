@@ -7,6 +7,7 @@ import "./oreconnect-3d.css";
 import "./oreconnect-auth-dark.css";
 import "./oreconnect-light.css";
 import "./oreconnect-mobile-header-fix.css";
+import "./oreconnect-modern.css";
 
 export default function OreConnectApp() {
   return (

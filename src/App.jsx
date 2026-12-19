@@ -12,6 +12,7 @@ import "./app.css";
 import PublicMarketplaceHome from "./components/PublicMarketplaceHome";
 import WorkspaceErrorBoundary from "./components/WorkspaceErrorBoundary";
 import CookieConsent from "./components/CookieConsent";
+import OreNav from "./components/OreNav";
 const MessagingPanel = lazy(() => import("./MessagingPanel"));
 const CompanyManagement = lazy(() => import("./components/CompanyManagement"));
 const CompanyGovernance = lazy(() => import("./components/CompanyGovernance"));
@@ -788,143 +789,51 @@ function App() {
     ...(isPlatformAdmin ? [["super_admin", "Super Admin", ShieldCheck]] : []),
   ];
 
+  const navDescriptions = {
+    directory: "Find verified mining businesses",
+    listings: "Equipment, supplies and services for sale",
+    rfqs: "Post or answer buying requests",
+    messages: "Talk directly with other companies",
+    workspace: "Your companies, quotes and orders",
+    dealbook: "Record deals, invoices and payments",
+    subscriptions: "Your plan and billing records",
+    super_admin: "Platform administration",
+  };
+
   return (
-    <div className={`app-shell ${session ? "authenticated" : "public-mode"}`} data-theme={theme}>
-      <header className="topbar">
-        <a
-          className="brand"
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            setTab("overview");
-            setMobileNav(false);
+    <div className={`app-shell oc-topnav ${session ? "authenticated" : "public-mode"}`} data-theme={theme}>
+      {session && (
+        <OreNav
+          theme={theme}
+          onToggleTheme={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+          onHome={() => setTab("overview")}
+          homeActive={tab === "overview"}
+          features={navItems.filter(([id]) => id !== "overview").map(([id, label, Icon]) => ({
+            id,
+            label,
+            Icon,
+            description: navDescriptions[id],
+            active: tab === id,
+            badge: id === "workspace" && orders.length > 0 ? orders.length : null,
+            onSelect: () => setTab(id),
+          }))}
+          account={{
+            name: profile?.full_name || session.user.email,
+            email: session.user.email,
+            companyName: activeCompany ? companyLabel(activeCompany) : "",
+            companies: companies.map((company) => ({ id: company.id, label: companyLabel(company) })),
+            activeCompanyId,
+            onCompanyChange: setActiveCompanyId,
+            actions: [
+              { label: "Add a company", Icon: Plus, onClick: () => setShowCompany(true) },
+              { label: "Company verification", Icon: ShieldCheck, onClick: () => setTab("workspace") },
+              { label: "Log out", Icon: LogOut, onClick: signOut, danger: true },
+            ],
           }}
-        >
-          <img className="brand-logo" src="/oreconnect-logo.png" alt="" />
-          <span>Ore<span>Connect</span></span>
-        </a>
-
-        <div className="topbar-right">
-          <button
-            className="theme-toggle"
-            type="button"
-            onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            aria-pressed={theme === "dark"}
-            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {theme === "dark" ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
-            <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
-          </button>
-          {session ? (
-            <>
-              {companies.length > 0 && (
-                <select
-                  className="company-switch"
-                  value={activeCompanyId}
-                  onChange={(e) => setActiveCompanyId(e.target.value)}
-                  aria-label="Active company"
-                >
-                  {companies.map((company) => (
-                    <option key={company.id} value={company.id}>
-                      {companyLabel(company)}
-                    </option>
-                  ))}
-                </select>
-              )}
-
-              <span className="user-chip">
-                <UserRound size={15} />
-                {profile?.full_name || session.user.email}
-              </span>
-
-            </>
-          ) : (
-            <button
-              className="btn btn-primary"
-              onClick={() => {
-                setAuthMode("signin");
-                setShowAuth(true);
-              }}
-            >
-              Sign in <LogIn size={16} />
-            </button>
-          )}
-
-          {session && (
-            <button
-              className="icon-btn mobile-menu"
-              type="button"
-              onClick={() => setMobileNav((open) => !open)}
-              aria-label={mobileNav ? "Close navigation" : "Open navigation"}
-              aria-expanded={mobileNav}
-              aria-controls="oreconnect-primary-navigation"
-            >
-              {mobileNav ? <X /> : <Menu />}
-            </button>
-          )}
-        </div>
-      </header>
+        />
+      )}
 
       <div className="app-body">
-        <aside
-          id="oreconnect-primary-navigation"
-          className={`sidebar ${mobileNav ? "sidebar-open" : ""}`}
-          aria-label="Primary navigation"
-        >
-          <div className="sidebar-label">WORKSPACE</div>
-
-          {navItems.map(([id, label, Icon]) => (
-            <button
-              key={id}
-              className={`nav-link ${tab === id ? "active" : ""}`}
-              onClick={() => {
-                setTab(id);
-                setMobileNav(false);
-              }}
-            >
-              <Icon size={18} />
-              {label}
-              {id === "workspace" && orders.length > 0 && (
-                <span className="nav-count">{orders.length}</span>
-              )}
-            </button>
-          ))}
-
-          <div className="sidebar-divider" />
-          <div className="sidebar-label">YOUR BUSINESS</div>
-
-          <button className="nav-link" onClick={() => { setShowCompany(true); setMobileNav(false); }}>
-            <Plus size={18} /> Add a company
-          </button>
-
-          {session && (
-            <button className="nav-link sidebar-logout" type="button" onClick={signOut}>
-              <LogOut size={18} /> Log Out
-            </button>
-          )}
-
-          <div className="sidebar-card">
-            <ShieldCheck size={20} />
-            <strong>Trust starts with verification</strong>
-            <p>Complete your company profile and submit documents for review.</p>
-            <button onClick={() => { setTab("workspace"); setMobileNav(false); }}>
-              View verification <ArrowRight size={14} />
-            </button>
-          </div>
-
-          <p className="sidebar-foot">ORECONNECT · ZIMBABWE</p>
-        </aside>
-
-        {session && mobileNav && (
-          <button
-            className="sidebar-backdrop"
-            type="button"
-            aria-label="Close navigation"
-            onClick={() => setMobileNav(false)}
-          />
-        )}
-
         <main className="main-content">
           <div className="mobile-brand-row">
             <span>ORECONNECT / {tab.replaceAll("_", " ")}</span>
@@ -967,6 +876,8 @@ function App() {
                 setShowAuth(true);
               }}
               onRefresh={loadPublic}
+              theme={theme}
+              onToggleTheme={() => setTheme((current) => current === "dark" ? "light" : "dark")}
             />
           ) : (
             <>

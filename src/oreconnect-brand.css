@@ -1,5 +1,5 @@
-/* OreConnect unified brand system — Gray / Silver / Yellow + General Sans */
-@import url("https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap");
+/* OreConnect unified brand system — Gray / Silver / Yellow + Inter (headings) / Open Sans (text) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap");
 
 :root {
   --oc-gray: #282D31;
@@ -12,11 +12,13 @@
   --oc-border: #BEC2C5;
   --oc-shadow: 0 12px 34px rgba(40,45,49,.09);
 
-  --font-serif: "General Sans", sans-serif;
-  --font-sans: "General Sans", sans-serif;
-  --font-display: "General Sans", sans-serif;
-  --sx-serif: "General Sans", sans-serif;
-  --sx-sans: "General Sans", sans-serif;
+  --oc-font-heading: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --oc-font-body: "Open Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--oc-font-heading);
+  --font-sans: var(--oc-font-body);
+  --font-display: var(--oc-font-heading);
+  --sx-serif: var(--oc-font-heading);
+  --sx-sans: var(--oc-font-body);
 
   --bg-ivory: var(--oc-silver);
   --bg-surface: var(--oc-paper);
@@ -48,7 +50,7 @@
 
 html, body, #root, #root *, #root *::before, #root *::after,
 button, input, select, textarea, option, label, a, table, th, td {
-  font-family: "General Sans", sans-serif !important;
+  font-family: var(--oc-font-body) !important;
 }
 
 html, body {
@@ -62,13 +64,19 @@ html, body {
 body { margin: 0; }
 #root { min-height: 100vh; background: var(--oc-silver); }
 h1, h2, h3, h4, h5, h6, strong, b, .page-heading h1, .panel-heading h2 {
-  font-family: "General Sans", sans-serif !important;
   font-weight: 700 !important;
-  letter-spacing: -0.035em;
   color: var(--oc-gray);
 }
+/* Headings use Inter, set tight; everything else uses Open Sans. */
+#root :is(h1, h2, h3, h4, h5, h6),
+#root :is(h1, h2, h3, h4, h5, h6) * {
+  font-family: var(--oc-font-heading) !important;
+  letter-spacing: -0.04em;
+}
+#root :is(h1, h2) { font-weight: 800 !important; }
+#root :is(p, li, td, input, textarea, select) { letter-spacing: 0; }
 p, span, label, input, textarea, select, button, a, li, td, th {
-  font-family: "General Sans", sans-serif !important;
+  font-family: var(--oc-font-body) !important;
 }
 ::selection { background: var(--oc-yellow); color: var(--oc-gray); }
 
@@ -226,7 +234,7 @@ input::placeholder, textarea::placeholder { color: #7C8389 !important; }
 }
 .cm-cover-copy h2, .cm-cover-copy p, .cm-cover-copy *,
 .cm-image-action, .cm-profile-title strong, .cm-form-heading h3,
-.cg-heading h3, .cg-doc-info strong { font-family: "General Sans", sans-serif !important; }
+.cg-heading h3, .cg-doc-info strong { font-family: var(--oc-font-body) !important; }
 .cm-btn.primary, .cg-btn.primary {
   background: var(--oc-yellow) !important;
   color: var(--oc-gray) !important;
@@ -240,7 +248,7 @@ input::placeholder, textarea::placeholder { color: #7C8389 !important; }
 /* Messaging and legal / consent surfaces */
 .ore-message-panel, .message-panel, .conversation-list, .message-composer,
 .cookie-banner, .cookie-consent, .legal-page, .legal-content {
-  font-family: "General Sans", sans-serif !important;
+  font-family: var(--oc-font-body) !important;
 }
 .cookie-banner, .cookie-consent {
   background: var(--oc-gray) !important;
