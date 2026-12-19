@@ -5,7 +5,7 @@ import {
   Activity, ArrowRight, BadgeCheck, Building2, CheckCircle2, ChevronDown,
   CircleHelp, ClipboardList, FilePlus2, HardHat, LayoutDashboard, LogIn,
   LogOut, Menu, MessageSquare, Package, Plus, Search, ShieldCheck, Truck,
-  UserRound, X, RefreshCw, FileSpreadsheet, Sun, Moon
+  UserRound, X, RefreshCw, FileSpreadsheet, Sun, Moon, Info
 } from "lucide-react";
 import { hasSupabaseConfig, supabase } from "./lib/supabase";
 import "./app.css";
@@ -13,6 +13,7 @@ import PublicMarketplaceHome from "./components/PublicMarketplaceHome";
 import WorkspaceErrorBoundary from "./components/WorkspaceErrorBoundary";
 import CookieConsent from "./components/CookieConsent";
 import OreNav from "./components/OreNav";
+import AboutPage from "./components/AboutPage";
 const MessagingPanel = lazy(() => import("./MessagingPanel"));
 const CompanyManagement = lazy(() => import("./components/CompanyManagement"));
 const CompanyGovernance = lazy(() => import("./components/CompanyGovernance"));
@@ -84,6 +85,7 @@ function App() {
   const [orderEvents, setOrderEvents] = useState([]);
   const [directory, setDirectory] = useState([]);
   const [tab, setTab] = useState("overview");
+  const [showAbout, setShowAbout] = useState(false);
   const [query, setQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
   const [loading, setLoading] = useState(true);
@@ -787,6 +789,7 @@ function App() {
     ["dealbook", "Dealbook", FileSpreadsheet],
     ["subscriptions", "Subscriptions", ShieldCheck],
     ...(isPlatformAdmin ? [["super_admin", "Super Admin", ShieldCheck]] : []),
+    ["about", "About OreConnect", Info],
   ];
 
   const navDescriptions = {
@@ -798,6 +801,23 @@ function App() {
     dealbook: "Record deals, invoices and payments",
     subscriptions: "Your plan and billing records",
     super_admin: "Platform administration",
+    about: "Who we are and how to contact us",
+  };
+
+  const toggleTheme = () => setTheme((current) => current === "dark" ? "light" : "dark");
+  const openSignIn = () => { setAuthMode("signin"); setConfirmationPending(false); setShowAuth(true); };
+  const openSignUp = () => { setAuthMode("signup"); setConfirmationPending(false); setShowAuth(true); };
+  const openAbout = () => {
+    if (session) setTab("about"); else setShowAbout(true);
+    window.scrollTo({ top: 0 });
+  };
+  // Leave the public About page and jump to a section of the public home page.
+  const leaveAbout = (sectionId) => {
+    setShowAbout(false);
+    window.setTimeout(() => {
+      if (sectionId) document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+      else window.scrollTo({ top: 0 });
+    }, 60);
   };
 
   return (
@@ -855,7 +875,28 @@ function App() {
             </div>
           )}
 
-          {!session ? (
+          {!session && showAbout ? (
+            <AboutPage
+              theme={theme}
+              onGetStarted={openSignUp}
+              nav={(
+                <OreNav
+                  theme={theme}
+                  onToggleTheme={toggleTheme}
+                  onHome={() => leaveAbout()}
+                  features={[
+                    { id: "directory", label: "Company directory", description: "Find verified mining businesses", Icon: Building2, onSelect: () => leaveAbout("directory") },
+                    { id: "marketplace", label: "Marketplace", description: "Equipment, supplies and services for sale", Icon: Package, onSelect: () => leaveAbout("marketplace") },
+                    { id: "procurement", label: "Procurement", description: "Open buying requests from mines", Icon: ClipboardList, onSelect: () => leaveAbout("procurement") },
+                    { id: "search", label: "Search", description: "Look up a supplier, product or service", Icon: Search, onSelect: () => leaveAbout("discover") },
+                    { id: "about", label: "About OreConnect", description: navDescriptions.about, Icon: Info, active: true, onSelect: openAbout },
+                  ]}
+                  secondaryAction={{ label: "Sign in", onClick: openSignIn }}
+                  primaryAction={{ label: "Get started", shortLabel: "Join", onClick: openSignUp }}
+                />
+              )}
+            />
+          ) : !session ? (
             <PublicMarketplaceHome
               companies={filteredCompanies}
               listings={filteredListings}
@@ -865,19 +906,12 @@ function App() {
               setQuery={setQuery}
               categoryFilter={categoryFilter}
               setCategoryFilter={setCategoryFilter}
-              onSignIn={() => {
-                setAuthMode("signin");
-                setConfirmationPending(false);
-                setShowAuth(true);
-              }}
-              onSignUp={() => {
-                setAuthMode("signup");
-                setConfirmationPending(false);
-                setShowAuth(true);
-              }}
+              onSignIn={openSignIn}
+              onSignUp={openSignUp}
+              onAbout={openAbout}
               onRefresh={loadPublic}
               theme={theme}
-              onToggleTheme={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+              onToggleTheme={toggleTheme}
             />
           ) : (
             <>
@@ -984,6 +1018,8 @@ function App() {
                   <SuperAdminDashboard onNavigate={setTab} onNotice={(type, text) => flash(text, type)} />
                 </Suspense>
               )}
+
+              {tab === "about" && <AboutPage theme={theme} />}
 
               {tab === "dealbook" && (
                 <Suspense fallback={<div className="loading-inline">Loading Dealbook…</div>}>
@@ -1334,6 +1370,7 @@ function App() {
       <footer className="ore-legal-footer">
         <span>© {new Date().getFullYear()} OreConnect</span>
         <nav aria-label="Legal">
+          <button type="button" onClick={openAbout}>About & contact</button>
           <a href="/legal/privacy.html">Privacy Policy</a>
           <a href="/legal/terms.html">Terms & Conditions</a>
           <button type="button" onClick={() => window.dispatchEvent(new Event("oreconnect:cookie-settings"))}>Cookie settings</button>
