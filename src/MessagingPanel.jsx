@@ -23,6 +23,7 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
   const [directory, setDirectory] = useState([]);
   const [partnerRole, setPartnerRole] = useState("supplier");
   const [partnerId, setPartnerId] = useState("");
+  const [partnerSearch, setPartnerSearch] = useState("");
   const [folder, setFolder] = useState("inbox");
   const [conversationSearch, setConversationSearch] = useState("");
   const [showNewMessage, setShowNewMessage] = useState(false);
@@ -116,7 +117,7 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
     return () => { supabase.removeChannel(channel); };
   }, [activeCompany?.id, selected, loadConversations]);
 
-  useEffect(() => { setPartnerId(""); }, [partnerRole]);
+  useEffect(() => { setPartnerId(""); setPartnerSearch(""); }, [partnerRole]);
 
   const startConversation = async (event) => {
     event.preventDefault();
@@ -203,7 +204,30 @@ export default function MessagingPanel({ session, companies, activeCompany, rfqs
     {showNewMessage && <form className="ore-start-chat ore-new-message" onSubmit={startConversation}>
       <strong>Start a new conversation</strong>
       <label>Company type<select value={partnerRole} onChange={(e) => setPartnerRole(e.target.value)}><option value="supplier">Suppliers & service providers</option><option value="buyer">Buyers / offtakers</option></select></label>
-      <label>Company<select value={partnerId} onChange={(e) => setPartnerId(e.target.value)}><option value="">Choose buyer or supplier</option>{partnerOptions.map((p) => <option key={p.id} value={p.id}>{label(p)}{p.city ? ` · ${p.city}` : ""}</option>)}</select></label>
+      <label>Company
+        <input
+          type="search"
+          list="ore-message-company-options"
+          value={partnerSearch}
+          onChange={(e) => {
+            const value = e.target.value;
+            setPartnerSearch(value);
+            const match = partnerOptions.find((company) =>
+              `${label(company)}${company.city ? ` · ${company.city}` : ""}`.toLowerCase() === value.trim().toLowerCase()
+              || label(company).toLowerCase() === value.trim().toLowerCase()
+            );
+            setPartnerId(match?.id || "");
+          }}
+          placeholder="Search company name…"
+          autoComplete="off"
+          aria-label="Search buyer or supplier company"
+        />
+        <datalist id="ore-message-company-options">
+          {partnerOptions.map((p) => (
+            <option key={p.id} value={`${label(p)}${p.city ? ` · ${p.city}` : ""}`} />
+          ))}
+        </datalist>
+      </label>
       <button className="btn btn-primary btn-small" disabled={starting || !partnerId}><MessageSquare size={14}/>{starting ? "Opening…" : "Open conversation"}</button>
     </form>}
     <div className="ore-chat-layout"><aside className="ore-chat-list">

@@ -1984,10 +1984,6 @@ function Workspace({ session, profile, companies, activeCompany, quotes, orders,
         ))}
       </div>
 
-      <Suspense fallback={<div className="loading-inline">Loading messages…</div>}>
-        <MessagingPanel session={session} companies={companies} activeCompany={activeCompany} rfqs={rfqs} quotes={quotes} flash={onNotice} />
-      </Suspense>
-
       <div className="notice info">
         <CircleHelp size={18} />
         <span>Accepting a quotation creates an order record only. OreConnect is not processing payments, holding funds or providing escrow at this stage.</span>
