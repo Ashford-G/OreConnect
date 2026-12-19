@@ -1,33 +1,11 @@
-OreConnect update — 19 December 2026
-====================================
+OreConnect - About page update (changed files only)
 
-How to install
---------------
-Copy every file in this folder into your OreConnect project, keeping the same
-folder positions, and choose "replace" when asked. No new packages are needed.
+Copy these 4 files over the same paths in your project:
+  src/App.jsx                                (changed)
+  src/components/PublicMarketplaceHome.jsx   (changed)
+  src/components/AboutPage.jsx               (new)
+  src/components/about-page.css              (new)
 
-Changed files (replace the existing ones)
-  index.html                                  new fonts (Inter + Open Sans)
-  src/App.jsx                                 new menu bar, old side menu removed
-  src/OreConnectApp.jsx                       loads the new style file
-  src/oreconnect-brand.css                    Inter for headings, Open Sans for text
-  src/components/Dealbook.jsx                 rebuilt Dealbook pop-ups
-  src/components/dealbook.css                 Dealbook styling for light and dark mode
-  src/components/PublicMarketplaceHome.jsx    new menu bar on the public home page
-
-New files (add them)
-  src/components/OreNav.jsx                   the menu bar with the Features button
-  src/oreconnect-modern.css                   menu bar styling + visible Refresh buttons
-
-What changed
-------------
-1. Menu bar: a floating bar with only the logo, Home, Features, the light/dark
-   switch and your account. Every feature opens from the Features button.
-   Company switch, Add a company, Company verification and Log out are under
-   the account button.
-2. Dealbook pop-ups: new layout that slides up on phones and covers the whole
-   screen. Edit deal is blue, Delete deal is red, Add entry is gold and Attach
-   a file is teal. Delete now asks in an in-app confirmation box instead of the
-   browser's own pop-up.
-3. Refresh buttons are clearly visible in both light and dark mode.
-4. Fonts: Inter for headings, Open Sans for paragraphs and other text.
+This goes on top of the first update (OreConnect-update.zip: new
+navigation bar, Dealbook pop-ups, fonts, Refresh buttons).
+No database or backend files are included or changed.
